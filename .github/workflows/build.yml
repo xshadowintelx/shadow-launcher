@@ -1,7 +1,7 @@
 name: Build launcher
 
 # Запуск вручную (Actions -> Build launcher -> Run workflow)
-# или автоматически при создании тега вида v0.1.0.
+# или автоматически при создании тега вида v0.1.0
 on:
   workflow_dispatch:
   push:
