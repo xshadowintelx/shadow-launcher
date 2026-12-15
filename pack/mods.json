@@ -1,0 +1,333 @@
+[
+  {
+    "title": "Shulker Tooltip",
+    "file": "ShulkerTooltip-1.13.1.jar"
+  },
+  {
+    "title": "Better Advancements",
+    "file": "BetterAdvancements-Forge-1.20.1-0.6.0.73.jar"
+  },
+  {
+    "title": "Snowy Spirit",
+    "file": "snowyspirit-1.20-3.0.12.jar"
+  },
+  {
+    "title": "MezzConfig",
+    "file": "mezz_config-1.20.1-forge-0.7.4.jar"
+  },
+  {
+    "title": "Clumps",
+    "file": "Clumps-forge-1.20.1-12.0.0.4.jar"
+  },
+  {
+    "title": "Create: Steam 'n' Rails",
+    "file": "Steam_Rails-1.7.4+forge-mc1.20.1.jar"
+  },
+  {
+    "title": "[Let's Do] Farm & Charm",
+    "file": "letsdo-farm_and_charm-forge-1.0.14.jar"
+  },
+  {
+    "title": "Lithostitched",
+    "file": "lithostitched-forge-1.20.1-1.4.12.jar"
+  },
+  {
+    "title": "Storage Drawers",
+    "file": "StorageDrawers-forge-1.20.1-12.15.1.jar"
+  },
+  {
+    "title": "Waystones",
+    "file": "waystones-forge-1.20.1-14.1.21.jar"
+  },
+  {
+    "title": "Xaero's Minimap",
+    "file": "xaerominimap-forge-1.20.1-26.6.0.jar"
+  },
+  {
+    "title": "Supplementaries",
+    "file": "supplementaries-1.20-3.1.45-forge.jar"
+  },
+  {
+    "title": "Create",
+    "file": "create-1.20.1-6.0.8.jar"
+  },
+  {
+    "title": "Patchouli",
+    "file": "Patchouli-1.20.1-85-FORGE.jar"
+  },
+  {
+    "title": "Athena",
+    "file": "athena-forge-1.20.1-3.1.2.jar"
+  },
+  {
+    "title": "Adorable Hamster Pets",
+    "file": "adorablehamsterpets-3.7.0-1.20.1+forge.jar"
+  },
+  {
+    "title": "Macaw's Furniture",
+    "file": "mcw-furniture-3.4.1-mc1.20.1forge.jar"
+  },
+  {
+    "title": "TerraBlender",
+    "file": "TerraBlender-forge-1.20.1-3.0.1.11.jar"
+  },
+  {
+    "title": "Biomes O' Plenty",
+    "file": "BiomesOPlenty-1.20.1-18.0.0.592.jar"
+  },
+  {
+    "title": "Create: Copycats+",
+    "file": "copycats-3.0.10+mc.1.20.1-forge.jar"
+  },
+  {
+    "title": "When Dungeons Arise",
+    "file": "DungeonsArise-1.20.x-2.1.58-release.jar"
+  },
+  {
+    "title": "Controlling",
+    "file": "Controlling-forge-1.20.1-12.0.2.jar"
+  },
+  {
+    "title": "Create: Central Kitchen",
+    "file": "create_central_kitchen-1.20.1-for-create-6.0.8-1.5.1.jar"
+  },
+  {
+    "title": "Primal Winter Reimagined",
+    "file": "primalwinter-forge-1.20.1.jar"
+  },
+  {
+    "title": "Chipped",
+    "file": "chipped-forge-1.20.1-3.0.7.jar"
+  },
+  {
+    "title": "Create: The Factory Must Grow",
+    "file": "tfmg-1.0.2f.jar"
+  },
+  {
+    "title": "AppleSkin",
+    "file": "appleskin-forge-mc1.20.1-2.5.1.jar"
+  },
+  {
+    "title": "Create Deco",
+    "file": "createdeco-2.0.3-1.20.1-forge.jar"
+  },
+  {
+    "title": "Entity Culling",
+    "file": "entityculling-forge-1.12.3-mc1.20.1.jar"
+  },
+  {
+    "title": "Create: Enchantment Industry",
+    "file": "create_enchantment_industry-1.4.1-for-create-6.0.8.jar"
+  },
+  {
+    "title": "Create Big Cannons",
+    "file": "createbigcannons-5.10.0+mc.1.20.1-forge.jar"
+  },
+  {
+    "title": "Inventory Sorter (Configurable)",
+    "file": "inventorysorter-1.20.1-23.1.9.jar"
+  },
+  {
+    "title": "FerriteCore",
+    "file": "ferritecore-6.0.1-forge.jar"
+  },
+  {
+    "title": "Jade",
+    "file": "Jade-1.20.1-Forge-11.13.3.jar"
+  },
+  {
+    "title": "Balm",
+    "file": "balm-forge-1.20.1-7.3.44.jar"
+  },
+  {
+    "title": "Cold Sweat",
+    "file": "ColdSweat-2.4.5.jar"
+  },
+  {
+    "title": "Weather Storms & Tornadoes",
+    "file": "weather2-1.20.1-2.8.3.jar"
+  },
+  {
+    "title": "CoroUtil",
+    "file": "coroutil-forge-1.20.1-1.3.7.jar"
+  },
+  {
+    "title": "YUNG's Better Mineshafts",
+    "file": "YungsBetterMineshafts-1.20-Forge-4.0.4.jar"
+  },
+  {
+    "title": "YUNG's Better Dungeons",
+    "file": "YungsBetterDungeons-1.20-Forge-4.0.4.jar"
+  },
+  {
+    "title": "GeckoLib",
+    "file": "geckolib-forge-1.20.1-4.8.6.jar"
+  },
+  {
+    "title": "Christmas Culinary & Decorations",
+    "file": "christmas_culinary_decorations-2.0.0-forge-1.20.1.jar"
+  },
+  {
+    "title": "Nature's Compass",
+    "file": "NaturesCompass-1.20.1-1.12.0-forge.jar"
+  },
+  {
+    "title": "Create: New Age",
+    "file": "create-new-age-1.2.0+forge-mc1.20.1.jar"
+  },
+  {
+    "title": "Just Enough Resources (JER)",
+    "file": "JustEnoughResources-1.20.1-1.4.0.247.jar"
+  },
+  {
+    "title": "Bookshelf",
+    "file": "Bookshelf-Forge-1.20.1-20.2.15.jar"
+  },
+  {
+    "title": "Architectury API",
+    "file": "architectury-9.2.14-forge.jar"
+  },
+  {
+    "title": "Ritchie's Projectile Library",
+    "file": "ritchiesprojectilelib-2.1.1+mc.1.20.1-forge.jar"
+  },
+  {
+    "title": "Lootr",
+    "file": "lootr-forge-1.20-0.7.35.94.jar"
+  },
+  {
+    "title": "Moonlight Lib",
+    "file": "moonlight-1.20-2.16.39-forge.jar"
+  },
+  {
+    "title": "[Let's Do] Bakery - Farm&Charm Compat",
+    "file": "letsdo-bakery-forge-2.0.6.jar"
+  },
+  {
+    "title": "YUNG's API",
+    "file": "YungsApi-1.20-Forge-4.0.6.jar"
+  },
+  {
+    "title": "ChoiceTheorem's Overhauled Village",
+    "file": "[forge]ctov-3.4.14.jar"
+  },
+  {
+    "title": "New Year's Delight (A Farmer's Delight Add-on)",
+    "file": "nydelight-1.1.0.jar"
+  },
+  {
+    "title": "Kotlin for Forge",
+    "file": "kotlinforforge-4.12.0-all.jar"
+  },
+  {
+    "title": "Fzzy Config",
+    "file": "fzzy_config-0.7.7+1.20.1+forge.jar"
+  },
+  {
+    "title": "Decorative Blocks",
+    "file": "decorative_blocks-forge-1.20.1-4.1.3.jar"
+  },
+  {
+    "title": "Handcrafted",
+    "file": "handcrafted-forge-1.20.1-3.0.6.jar"
+  },
+  {
+    "title": "Crafting Tweaks",
+    "file": "craftingtweaks-forge-1.20.1-18.2.9.jar"
+  },
+  {
+    "title": "Just Enough Items",
+    "file": "jei-1.20.1-forge-15.75.0.244.jar"
+  },
+  {
+    "title": "SuperMartijn642's Config Lib",
+    "file": "supermartijn642configlib-1.1.8-forge-mc1.20.jar"
+  },
+  {
+    "title": "Macaw's Holidays",
+    "file": "mcw-holidays-1.1.2-mc1.20.1forge.jar"
+  },
+  {
+    "title": "Resourceful Lib",
+    "file": "resourcefullib-forge-1.20.1-2.1.29.jar"
+  },
+  {
+    "title": "Create: Interiors",
+    "file": "interiors-1.20.1-forge-0.6.0.jar"
+  },
+  {
+    "title": "Searchables",
+    "file": "Searchables-forge-1.20.1-1.0.3.jar"
+  },
+  {
+    "title": "Create: Framed",
+    "file": "createframed-1.7.1.jar"
+  },
+  {
+    "title": "[Let's Do] Candlelight - Farm&Charm compat",
+    "file": "letsdo-candlelight-forge-2.0.5.jar"
+  },
+  {
+    "title": "Create Crafts & Additions",
+    "file": "createaddition-1.20.1-1.3.3.jar"
+  },
+  {
+    "title": "[Let's Do] Brewery - Farm&Charm Compat",
+    "file": "letsdo-brewery-forge-2.0.6.jar"
+  },
+  {
+    "title": "Enchantment Descriptions",
+    "file": "EnchantmentDescriptions-Forge-1.20.1-17.1.21.jar"
+  },
+  {
+    "title": "Create: Bells & Whistles",
+    "file": "bellsandwhistles-0.4.5-1.20.x-Create6.0+.jar"
+  },
+  {
+    "title": "Amendments",
+    "file": "amendments-1.20-2.2.6.jar"
+  },
+  {
+    "title": "Mouse Tweaks",
+    "file": "MouseTweaks-forge-mc1.20.1-2.25.1.jar"
+  },
+  {
+    "title": "[Let's Do Addon] Corn Expansion",
+    "file": "cornexpansion-forge-1.0.4.jar"
+  },
+  {
+    "title": "Farmer's Delight",
+    "file": "FarmersDelight-1.20.1-1.3.4.jar"
+  },
+  {
+    "title": "Create Slice & Dice",
+    "file": "sliceanddice-forge-3.6.0.jar"
+  },
+  {
+    "title": "Create: Connected",
+    "file": "create_connected-1.2.4-mc1.20.1-all.jar"
+  },
+  {
+    "title": "SuperMartijn642's Core Lib",
+    "file": "supermartijn642corelib-1.1.28-forge-mc1.20.1.jar"
+  },
+  {
+    "title": "Rechiseled"
+  },
+  {
+    "title": "FramedBlocks",
+    "file": "FramedBlocks-9.4.3.jar"
+  },
+  {
+    "title": "Embeddium",
+    "file": "embeddium-0.3.31+mc1.20.1.jar"
+  },
+  {
+    "title": "ModernFix",
+    "file": "modernfix-forge-5.28.9+mc1.20.1.jar"
+  },
+  {
+    "title": "Xaero's World Map",
+    "file": "xaeroworldmap-forge-1.20.1-1.47.0.jar"
+  }
+]
