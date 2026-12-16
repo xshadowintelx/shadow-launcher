@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sakura Launcher</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="sakura">
+<canvas id="bg"></canvas>
+<div class="shade"></div>
+
+<header class="top reveal" style="--i:0">
+  <div class="brand"><div class="logo"><span class="mark">✿</span><b>sakura</b><em>launcher</em></div><div class="credit">designed by shadowintel</div></div>
+  <nav id="nav">
+    <button data-tab="home" class="active">Играть</button>
+    <button data-tab="packs" class="adv hidden">Модпаки</button>
+    <button data-tab="skins">Скины</button>
+    <button data-tab="settings">Настройки</button>
+  </nav>
+  <button id="themeBtn" class="season" title="Сменить сезон">
+    <span class="s-sakura">✿</span><span class="s-winter">❄</span>
+  </button>
+</header>
+
+<main>
+  <!-- ГЛАВНАЯ -->
+  <section id="tab-home" class="tab active">
+    <div class="home">
+      <div class="colL">
+        <div id="banner" class="banner reveal hidden" style="--i:1">
+          <div class="shine"></div>
+          <div class="tag">НОВОСТИ</div>
+          <div id="slides"></div>
+          <div id="dots" class="dots"></div>
+        </div>
+
+        <div class="card play-card reveal" style="--i:2">
+          <div class="head">
+            <h1 id="packName">Загрузка…</h1>
+            <span id="verChip" class="chip">—</span>
+          </div>
+          <p class="sub" id="packSub">Получаю информацию о сборке…</p>
+
+          <label class="field">
+            <span>Ник в игре</span>
+            <input id="nick" maxlength="16" placeholder="Например, Hanami_01" autocomplete="off" spellcheck="false">
+            <small id="nickHint">3–16 символов: английские буквы, цифры, «_»</small>
+          </label>
+
+          <button id="play" class="play"><span>Играть</span></button>
+
+          <div id="progressBox" class="progress hidden">
+            <div class="bar"><div id="barFill"></div></div>
+            <div id="progressText">…</div>
+          </div>
+          <div id="error" class="error hidden"></div>
+
+          <div class="links">
+            <button id="repair" class="ghost">Починить</button>
+            <button id="folder" class="ghost">Папка игры</button>
+            <button id="tg" class="ghost hidden">Telegram</button>
+          </div>
+        </div>
+
+        <div class="card phrase-card reveal" style="--i:3">
+          <div class="head"><h2>Весточки от друга</h2><button id="nextPhrase" class="icon" title="Другая фраза">↻</button></div>
+          <div class="quote"><span class="q">“</span><p id="phrase"></p></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- СКИНЫ -->
+  <section id="tab-skins" class="tab">
+    <div class="skins">
+      <div class="card skin-view reveal" style="--i:1">
+        <h2>Мой скин</h2>
+        <div class="figure"><canvas id="figure" width="16" height="32"></canvas></div>
+        <div id="skinName" class="skin-name">Скин не выбран</div>
+        <small class="skin-note" id="skinNick"></small>
+        <button id="skinClear" class="ghost" disabled>Снять скин</button>
+      </div>
+      <div class="card skin-lib reveal" style="--i:2">
+        <div class="head"><h2>Библиотека</h2>
+          <button id="skinAdd" class="addbtn">＋ Добавить скин</button>
+          <input type="file" id="skinFile" accept="image/png" hidden></div>
+        <div id="skinGrid" class="skin-grid"></div>
+        <div id="skinMsg" class="skin-msg"></div>
+        <div class="skin-help">
+          <p>Скин показывает мод <b>CustomSkinLoader</b>, он уже входит в сборку. Выбранный скин попадёт в игру при запуске.</p>
+          <p>Чтобы друзья видели твой скин: отправь файл <b id="shareName">ник.png</b> владельцу сборки — он положит его в папку <b>skins</b> репозитория, и скин появится у всех.</p>
+          <button id="skinShare" class="ghost">Открыть файл для друзей</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- НАСТРОЙКИ -->
+  <section id="tab-settings" class="tab">
+    <div class="card wide">
+      <h2>Настройки</h2>
+
+      <div class="srow">
+        <div><b>Оперативная память</b><small>Для этой сборки рекомендуется 6–8 ГБ</small></div>
+        <div class="ramBox"><input id="ram" type="range" min="2048" max="16384" step="512"><span id="ramVal">6 ГБ</span></div>
+      </div>
+
+      <div class="srow">
+        <div><b>Дискретная видеокарта</b><small>Java всегда запускается на мощной видеокарте (Windows 10 и новее)</small></div>
+        <label class="switch"><input type="checkbox" id="optGpu"><i></i></label>
+      </div>
+
+      <div class="srow">
+        <div><b>Цвет лаунчера</b><small>Палитра интерфейса и ASCII-сакуры (в зимнем режиме цвета холодные)</small></div>
+        <div id="palettes" class="palettes"></div>
+      </div>
+
+      <div class="srow">
+        <div><b>Зимний режим</b><small>Снег вместо лепестков, холодные цвета</small></div>
+        <label class="switch"><input type="checkbox" id="optWinter"><i></i></label>
+      </div>
+
+      <div class="srow">
+        <div><b>Анимация фона</b><small>Выключите, если лаунчер тормозит на слабом компьютере</small></div>
+        <label class="switch"><input type="checkbox" id="optAnim"><i></i></label>
+      </div>
+
+      <div class="srow">
+        <div><b>Расширенный режим</b><small>Любые версии Minecraft, загрузчики Forge, Fabric и NeoForge и свои модпаки</small></div>
+        <label class="switch"><input type="checkbox" id="optAdv"><i></i></label>
+      </div>
+      <div class="about">Sakura Launcher 0.3.0 · designed by shadowintel</div>
+    </div>
+  </section>
+
+  <!-- ВЕРСИИ (этап 2) -->
+  <!-- МОДПАКИ (этап 2) -->
+  <section id="tab-packs" class="tab">
+    <div class="builder">
+      <div class="card b-head reveal" style="--i:1">
+        <input id="pkName" class="b-in" placeholder="Название сборки" maxlength="40" autocomplete="off">
+        <input id="pkMc" class="b-in b-mc" list="mcList" value="1.20.1" maxlength="12" autocomplete="off" title="Версия Minecraft">
+        <datalist id="mcList"><option value="1.21.1"><option value="1.20.4"><option value="1.20.1"><option value="1.19.4"><option value="1.19.2"><option value="1.18.2"><option value="1.16.5"><option value="1.12.2"></datalist>
+        <div class="seg" id="pkSource" title="Откуда брать моды">
+          <button data-s="modrinth" class="on">Modrinth</button><button data-s="curseforge">CurseForge</button>
+        </div>
+        <div class="seg" id="pkLoader">
+          <button data-l="forge" class="on">Forge</button><button data-l="fabric">Fabric</button><button data-l="neoforge">NeoForge</button>
+        </div>
+      </div>
+      <div class="b-body">
+        <div class="card b-pop reveal" style="--i:2">
+          <div class="head"><h2 id="pkTitle">Популярные моды</h2>
+            <input id="pkSearch" class="b-in b-search" placeholder="Поиск мода…" autocomplete="off"></div>
+          <div id="pkGrid" class="mod-grid"></div>
+          <div class="b-foot"><span id="pkState"></span><button id="pkMore" class="ghost">Показать ещё</button></div>
+        </div>
+        <div class="card b-sel reveal" style="--i:3">
+          <h2>Выбрано: <span id="pkCount">0</span></h2>
+          <div id="pkSel" class="sel-list"></div>
+          <div id="pkMsg" class="skin-msg"></div>
+          <button id="pkCreate" class="addbtn big">Создать сборку</button>
+          <div id="pkProg" class="pk-prog"></div>
+          <div id="pkSaved" class="saved"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<script src="tree-data.js"></script>
+<script src="bg.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
