@@ -1,0 +1,776 @@
+{
+  "name": "Winter Create: Farm & Festivities",
+  "version": "1.2.0",
+  "minecraft": "1.20.1",
+  "forge": "47.4.28",
+  "java": 17,
+  "default_ram_mb": 6144,
+  "news": [
+    {
+      "date": "2026-12-16",
+      "title": "Sakura Launcher",
+      "text": "Новый дизайн, зимний режим и ASCII-сакура. Нажмите «Играть» — остальное лаунчер сделает сам."
+    }
+  ],
+  "phrases": [
+    "Криперы не взрываются — они просто очень сильно обнимаются.",
+    "Если долго смотреть в Незер, Незер начинает лагать в ответ.",
+    "Сегодня отличный день, чтобы потерять весь инвентарь в лаве.",
+    "Совет: сундук всегда нужно ставить там, где потом не вспомнишь."
+  ],
+  "links": {
+    "telegram": ""
+  },
+  "mods": [
+    {
+      "name": "Shulker Tooltip",
+      "file": "ShulkerTooltip-1.13.1.jar",
+      "url": "https://cdn.modrinth.com/data/TwL8m46w/versions/HHXK27xY/ShulkerTooltip-1.13.1.jar",
+      "sha1": "7839ef5e063185b4a0b7eae2d71a83f0d4c72b7b",
+      "size": 11801
+    },
+    {
+      "name": "Better Advancements",
+      "file": "BetterAdvancements-Forge-1.20.1-0.6.0.73.jar",
+      "url": "https://cdn.modrinth.com/data/Q2OqKxDG/versions/zKOCnRdK/BetterAdvancements-Forge-1.20.1-0.6.0.73.jar",
+      "sha1": "a62ed641fe95d9fea041dea8689f5a037aece597",
+      "size": 100436
+    },
+    {
+      "name": "Snowy Spirit",
+      "file": "snowyspirit-1.20-3.0.12.jar",
+      "url": "https://cdn.modrinth.com/data/UiFDlI7w/versions/qVcfvRob/snowyspirit-1.20-3.0.12.jar",
+      "sha1": "98c5d03a00ba29d77b0c04657d90bd1738cb990d",
+      "size": 5357128
+    },
+    {
+      "name": "MezzConfig",
+      "file": "mezz_config-1.20.1-forge-0.7.4.jar",
+      "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/MoVMSmoS/mezz_config-1.20.1-forge-0.7.4.jar",
+      "sha1": "09eb067de398e56ae691a94cbf3b25eb5c77b24c",
+      "size": 386919
+    },
+    {
+      "name": "Clumps",
+      "file": "Clumps-forge-1.20.1-12.0.0.4.jar",
+      "url": "https://cdn.modrinth.com/data/Wnxd13zP/versions/nAHGB5ls/Clumps-forge-1.20.1-12.0.0.4.jar",
+      "sha1": "8809c7aa6c71389e9c59abfe5def52c1cb8d4f1c",
+      "size": 20300
+    },
+    {
+      "name": "Create: Steam 'n' Rails",
+      "file": "Steam_Rails-1.7.4+forge-mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/ZzjhlDgM/versions/sWuWpSM1/Steam_Rails-1.7.4%2Bforge-mc1.20.1.jar",
+      "sha1": "7852606824f98e35c4d2466aac09c8b7a13a4947",
+      "size": 17058058
+    },
+    {
+      "name": "[Let's Do] Farm & Charm",
+      "file": "letsdo-farm_and_charm-forge-1.0.14.jar",
+      "url": "https://cdn.modrinth.com/data/HJetCzWo/versions/9fzY3YV6/letsdo-farm_and_charm-forge-1.0.14.jar",
+      "sha1": "4db017c18fff8356e1aa5f0e9c683f1af30bec2b",
+      "size": 2328624
+    },
+    {
+      "name": "Lithostitched",
+      "file": "lithostitched-forge-1.20.1-1.4.12.jar",
+      "url": "https://cdn.modrinth.com/data/XaDC71GB/versions/Uqt1Zm1l/lithostitched-forge-1.20.1-1.4.12.jar",
+      "sha1": "c8a23f9c1975f11a8d10110aa862251a6043db78",
+      "size": 480788
+    },
+    {
+      "name": "Storage Drawers",
+      "file": "StorageDrawers-forge-1.20.1-12.15.1.jar",
+      "url": "https://cdn.modrinth.com/data/guitPqEi/versions/53npfO5m/StorageDrawers-forge-1.20.1-12.15.1.jar",
+      "sha1": "9e6f098c376a96b699a1a883719976b0bbea9e20",
+      "size": 1205433
+    },
+    {
+      "name": "Waystones",
+      "file": "waystones-forge-1.20.1-14.1.21.jar",
+      "url": "https://cdn.modrinth.com/data/LOpKHB2A/versions/Y0IgdaoP/waystones-forge-1.20.1-14.1.21.jar",
+      "sha1": "61952fb248a9689fe46d5ffb223fcc41e31fef1a",
+      "size": 536782
+    },
+    {
+      "name": "Xaero's Minimap",
+      "file": "xaerominimap-forge-1.20.1-26.6.0.jar",
+      "url": "https://cdn.modrinth.com/data/1bokaNcj/versions/dB6E0CY9/xaerominimap-forge-1.20.1-26.6.0.jar",
+      "sha1": "ee73886f2f5f27bf28cffa7cc8f2b9b4540df2aa",
+      "size": 2196194
+    },
+    {
+      "name": "Supplementaries",
+      "file": "supplementaries-1.20-3.1.45-forge.jar",
+      "url": "https://cdn.modrinth.com/data/fFEIiSDQ/versions/geO7x6Vi/supplementaries-1.20-3.1.45-forge.jar",
+      "sha1": "cca362c149570e3926aac82be199d66aaf94928a",
+      "size": 13687393
+    },
+    {
+      "name": "Create",
+      "file": "create-1.20.1-6.0.8.jar",
+      "url": "https://cdn.modrinth.com/data/LNytGWDc/versions/8amzvn9x/create-1.20.1-6.0.8.jar",
+      "sha1": "b13d912b9247a38d66d11598c121442585a1c1e9",
+      "size": 19170905
+    },
+    {
+      "name": "Patchouli",
+      "file": "Patchouli-1.20.1-85-FORGE.jar",
+      "url": "https://cdn.modrinth.com/data/nU0bVIaL/versions/94dtOLgZ/Patchouli-1.20.1-85-FORGE.jar",
+      "sha1": "d4614507d6e4c7cb464bba5eca891978272062ef",
+      "size": 642732
+    },
+    {
+      "name": "Athena",
+      "file": "athena-forge-1.20.1-3.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/b1ZV3DIJ/versions/DULOQFj7/athena-forge-1.20.1-3.1.2.jar",
+      "sha1": "2acee24454af859988a691f0506271a465f68f7b",
+      "size": 91808
+    },
+    {
+      "name": "Adorable Hamster Pets",
+      "file": "adorablehamsterpets-3.7.0-1.20.1+forge.jar",
+      "url": "https://cdn.modrinth.com/data/LmrhZdK2/versions/4OjOhm78/adorablehamsterpets-3.7.0-1.20.1%2Bforge.jar",
+      "sha1": "5b708df570164674be180c40af4aee4ffff2f391",
+      "size": 20241023
+    },
+    {
+      "name": "Macaw's Furniture",
+      "file": "mcw-furniture-3.4.1-mc1.20.1forge.jar",
+      "url": "https://cdn.modrinth.com/data/dtWC90iB/versions/mvGf4LNK/mcw-furniture-3.4.1-mc1.20.1forge.jar",
+      "sha1": "c05189646bbde5c0d4486b93de0d707115f8445c",
+      "size": 2174615
+    },
+    {
+      "name": "TerraBlender",
+      "file": "TerraBlender-forge-1.20.1-3.0.1.11.jar",
+      "url": "https://cdn.modrinth.com/data/kkmrDlKT/versions/IfcgopfA/TerraBlender-forge-1.20.1-3.0.1.11.jar",
+      "sha1": "ee0e4263fe48320ee6a79939be7299497f695744",
+      "size": 107575
+    },
+    {
+      "name": "Biomes O' Plenty",
+      "file": "BiomesOPlenty-1.20.1-18.0.0.592.jar",
+      "url": "https://cdn.modrinth.com/data/HXF82T3G/versions/zAvWfIlG/BiomesOPlenty-1.20.1-18.0.0.592.jar",
+      "sha1": "15072eb39c35a3f845d4bb04690d4b7f1808a980",
+      "size": 21800460
+    },
+    {
+      "name": "Create: Copycats+",
+      "file": "copycats-3.0.10+mc.1.20.1-forge.jar",
+      "url": "https://cdn.modrinth.com/data/UT2M39wf/versions/LlMxIysb/copycats-3.0.10%2Bmc.1.20.1-forge.jar",
+      "sha1": "939d4ca4ac42b93c05a5fb92e629fb8cff060dc9",
+      "size": 2003713
+    },
+    {
+      "name": "When Dungeons Arise",
+      "file": "DungeonsArise-1.20.x-2.1.58-release.jar",
+      "url": "https://cdn.modrinth.com/data/8DfbfASn/versions/6hQpx5Tc/DungeonsArise-1.20.x-2.1.58-release.jar",
+      "sha1": "30b4520e4fab40a6bb6153a2c72e34bcb721f0a5",
+      "size": 8762342
+    },
+    {
+      "name": "Controlling",
+      "file": "Controlling-forge-1.20.1-12.0.2.jar",
+      "url": "https://cdn.modrinth.com/data/xv94TkTM/versions/LH6Bi6Am/Controlling-forge-1.20.1-12.0.2.jar",
+      "sha1": "6195a3d1464f8fb641d7e165163aea1a857ce08e",
+      "size": 115280
+    },
+    {
+      "name": "Create: Central Kitchen",
+      "file": "create_central_kitchen-1.20.1-for-create-6.0.8-1.5.1.jar",
+      "url": "https://cdn.modrinth.com/data/btq68HMO/versions/jMB94kRJ/create_central_kitchen-1.20.1-for-create-6.0.8-1.5.1.jar",
+      "sha1": "0b086193c1df819730ca6c06d5de3c7a8ed3b4f3",
+      "size": 1499795
+    },
+    {
+      "name": "Primal Winter Reimagined",
+      "file": "primalwinter-forge-1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/ShwyZahI/versions/klw7aJlo/primalwinter-forge-1.20.1.jar",
+      "sha1": "cc97297f66b8de8e8c7a04c0a1f261ea427470c2",
+      "size": 461705
+    },
+    {
+      "name": "Chipped",
+      "file": "chipped-forge-1.20.1-3.0.7.jar",
+      "url": "https://cdn.modrinth.com/data/BAscRYKm/versions/pi3f4er3/chipped-forge-1.20.1-3.0.7.jar",
+      "sha1": "25ee2a0846059d8f21d28b94b7e0229b60cb5499",
+      "size": 15060263
+    },
+    {
+      "name": "Create: The Factory Must Grow",
+      "file": "tfmg-1.0.2f.jar",
+      "url": "https://cdn.modrinth.com/data/USgVjXsk/versions/ZNOx0jhg/tfmg-1.0.2f.jar",
+      "sha1": "48e6b058f0d515cbb0e673d823e6e4042f9b1d37",
+      "size": 5343749
+    },
+    {
+      "name": "AppleSkin",
+      "file": "appleskin-forge-mc1.20.1-2.5.1.jar",
+      "url": "https://cdn.modrinth.com/data/EsAfCjCV/versions/XdXDExVF/appleskin-forge-mc1.20.1-2.5.1.jar",
+      "sha1": "81919356f84eab14258db98924b66c3c38e372b1",
+      "size": 47428
+    },
+    {
+      "name": "Create Deco",
+      "file": "createdeco-2.0.3-1.20.1-forge.jar",
+      "url": "https://cdn.modrinth.com/data/sMvUb4Rb/versions/e9gaSRMd/createdeco-2.0.3-1.20.1-forge.jar",
+      "sha1": "54c8ad5686b846310bca9e69982a455e668dede3",
+      "size": 3509013
+    },
+    {
+      "name": "Entity Culling",
+      "file": "entityculling-forge-1.12.3-mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/NNAgCjsB/versions/cpYS7AdN/entityculling-forge-1.12.3-mc1.20.1.jar",
+      "sha1": "07642eb0a0ad168c1299bf33ca41a8f044d9f42e",
+      "size": 1532642
+    },
+    {
+      "name": "Create: Enchantment Industry",
+      "file": "create_enchantment_industry-1.4.1-for-create-6.0.8.jar",
+      "url": "https://cdn.modrinth.com/data/JWGBpFUP/versions/caLmFTZ1/create_enchantment_industry-1.4.1-for-create-6.0.8.jar",
+      "sha1": "253b76be7c97bd658d709c0a7418b8bca43c1221",
+      "size": 503399
+    },
+    {
+      "name": "Create Big Cannons",
+      "file": "createbigcannons-5.10.0+mc.1.20.1-forge.jar",
+      "url": "https://cdn.modrinth.com/data/GWp4jCJj/versions/FQT8zeMC/createbigcannons-5.10.0%2Bmc.1.20.1-forge.jar",
+      "sha1": "943acc1b69c5e2f9f00428e9b7897d31073604f0",
+      "size": 3981746
+    },
+    {
+      "name": "Inventory Sorter (Configurable)",
+      "file": "inventorysorter-1.20.1-23.1.9.jar",
+      "url": "https://cdn.modrinth.com/data/5mTUz0VW/versions/ItiqYtL3/inventorysorter-1.20.1-23.1.9.jar",
+      "sha1": "7790b0e105ffb36cbeee4e818edc4d94d5680dd1",
+      "size": 55856
+    },
+    {
+      "name": "FerriteCore",
+      "file": "ferritecore-6.0.1-forge.jar",
+      "url": "https://cdn.modrinth.com/data/uXXizFIs/versions/DG5Fn9Sz/ferritecore-6.0.1-forge.jar",
+      "sha1": "417fb6ce8f52abf40bd9d0390371790f9576f8ba",
+      "size": 123034
+    },
+    {
+      "name": "Jade",
+      "file": "Jade-1.20.1-Forge-11.13.3.jar",
+      "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/xJQHCmWJ/Jade-1.20.1-Forge-11.13.3.jar",
+      "sha1": "d08e64e66521d69e083c8525f1fc507f1c202384",
+      "size": 553487
+    },
+    {
+      "name": "Balm",
+      "file": "balm-forge-1.20.1-7.3.44.jar",
+      "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/dDN38ae7/balm-forge-1.20.1-7.3.44.jar",
+      "sha1": "dae7e647fc54609e66e4f910931be65776352b72",
+      "size": 561741
+    },
+    {
+      "name": "Cold Sweat",
+      "file": "ColdSweat-2.4.5.jar",
+      "url": "https://cdn.modrinth.com/data/uXhSmPjd/versions/z3qJDJxm/ColdSweat-2.4.5.jar",
+      "sha1": "05705b6f16e1b0b8e912ce535a027997e3d07217",
+      "size": 2739282
+    },
+    {
+      "name": "Weather Storms & Tornadoes",
+      "file": "weather2-1.20.1-2.8.3.jar",
+      "url": "https://cdn.modrinth.com/data/dv5SFk5T/versions/ZKVtwI5D/weather2-1.20.1-2.8.3.jar",
+      "sha1": "4ec7a372945874dd734a20fa61574f08d2b6763a",
+      "size": 6852245
+    },
+    {
+      "name": "CoroUtil",
+      "file": "coroutil-forge-1.20.1-1.3.7.jar",
+      "url": "https://cdn.modrinth.com/data/rLLJ1OZM/versions/6rPDKAT8/coroutil-forge-1.20.1-1.3.7.jar",
+      "sha1": "7f5f0b62a638b6053c95919cbe8c2bea2e0c93d0",
+      "size": 64187
+    },
+    {
+      "name": "YUNG's Better Mineshafts",
+      "file": "YungsBetterMineshafts-1.20-Forge-4.0.4.jar",
+      "url": "https://cdn.modrinth.com/data/HjmxVlSr/versions/kVO57zxB/YungsBetterMineshafts-1.20-Forge-4.0.4.jar",
+      "sha1": "e2cbc574807a994bb9610184eb4bbfe29a6c0774",
+      "size": 492998
+    },
+    {
+      "name": "YUNG's Better Dungeons",
+      "file": "YungsBetterDungeons-1.20-Forge-4.0.4.jar",
+      "url": "https://cdn.modrinth.com/data/o1C1Dkj5/versions/kPiQ6v4q/YungsBetterDungeons-1.20-Forge-4.0.4.jar",
+      "sha1": "67a9e1c2ff126ab54cea8e0709d178915243039e",
+      "size": 792381
+    },
+    {
+      "name": "GeckoLib",
+      "file": "geckolib-forge-1.20.1-4.8.6.jar",
+      "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/l8N3pwg6/geckolib-forge-1.20.1-4.8.6.jar",
+      "sha1": "ca68c29d37e658d25e4281194b2b94d980268d89",
+      "size": 1045192
+    },
+    {
+      "name": "Christmas Culinary & Decorations",
+      "file": "christmas_culinary_decorations-2.0.0-forge-1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/AdAOCmSK/versions/1RNwTBIl/christmas_culinary_decorations-2.0.0-forge-1.20.1.jar",
+      "sha1": "8f6c4b89a858dda36d40c6d4bf5b01599ef3b1c6",
+      "size": 3612066
+    },
+    {
+      "name": "Nature's Compass",
+      "file": "NaturesCompass-1.20.1-1.12.0-forge.jar",
+      "url": "https://cdn.modrinth.com/data/fPetb5Kh/versions/eRSDvCjN/NaturesCompass-1.20.1-1.12.0-forge.jar",
+      "sha1": "a8589de59cdd8fed9c29610e624063a2990e422b",
+      "size": 227495
+    },
+    {
+      "name": "Create: New Age",
+      "file": "create-new-age-1.2.0+forge-mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/FTeXqI9v/versions/7vnwbouk/create-new-age-1.2.0%2Bforge-mc1.20.1.jar",
+      "sha1": "d84322b22219888a55ad0520150ad3ef784d208a",
+      "size": 1206077
+    },
+    {
+      "name": "Just Enough Resources (JER)",
+      "file": "JustEnoughResources-1.20.1-1.4.0.247.jar",
+      "url": "https://cdn.modrinth.com/data/uEfK2CXF/versions/jW52tbTk/JustEnoughResources-1.20.1-1.4.0.247.jar",
+      "sha1": "526e788a9b38afc5171fab49b64a5a54e1bb25d7",
+      "size": 276231
+    },
+    {
+      "name": "Bookshelf",
+      "file": "Bookshelf-Forge-1.20.1-20.2.15.jar",
+      "url": "https://cdn.modrinth.com/data/uy4Cnpcm/versions/7eS5OIHj/Bookshelf-Forge-1.20.1-20.2.15.jar",
+      "sha1": "9df4908f606c6dc62a358b3e04e3fdedba59a12c",
+      "size": 343925
+    },
+    {
+      "name": "Architectury API",
+      "file": "architectury-9.2.14-forge.jar",
+      "url": "https://cdn.modrinth.com/data/lhGA9TYQ/versions/1MKTLiiG/architectury-9.2.14-forge.jar",
+      "sha1": "a52918a500ff421180a1cbd1a0cabee712134ec4",
+      "size": 580602
+    },
+    {
+      "name": "Ritchie's Projectile Library",
+      "file": "ritchiesprojectilelib-2.1.1+mc.1.20.1-forge.jar",
+      "url": "https://cdn.modrinth.com/data/B3pb093D/versions/PdGBsNte/ritchiesprojectilelib-2.1.1%2Bmc.1.20.1-forge.jar",
+      "sha1": "3e13ad86b2cc4107b8a18eec1d980ed19cdc37aa",
+      "size": 78625
+    },
+    {
+      "name": "Lootr",
+      "file": "lootr-forge-1.20-0.7.35.94.jar",
+      "url": "https://cdn.modrinth.com/data/EltpO5cN/versions/mWTXC1ZX/lootr-forge-1.20-0.7.35.94.jar",
+      "sha1": "1ec77a7df8adbf3290a296bf25b8f99f37a60020",
+      "size": 463485
+    },
+    {
+      "name": "Moonlight Lib",
+      "file": "moonlight-1.20-2.16.39-forge.jar",
+      "url": "https://cdn.modrinth.com/data/twkfQtEc/versions/rF6052yd/moonlight-1.20-2.16.39-forge.jar",
+      "sha1": "12405de298c0d6c8ba53effdc5c8f28edee3aadc",
+      "size": 1423451
+    },
+    {
+      "name": "[Let's Do] Bakery - Farm&Charm Compat",
+      "file": "letsdo-bakery-forge-2.0.6.jar",
+      "url": "https://cdn.modrinth.com/data/oNB5jhlA/versions/Bz6DYFDT/letsdo-bakery-forge-2.0.6.jar",
+      "sha1": "75f35ba47c07d4af5b8b4e05fcffb74fc1583685",
+      "size": 1222186
+    },
+    {
+      "name": "YUNG's API",
+      "file": "YungsApi-1.20-Forge-4.0.6.jar",
+      "url": "https://cdn.modrinth.com/data/Ua7DFN59/versions/PJOYAmAs/YungsApi-1.20-Forge-4.0.6.jar",
+      "sha1": "af584b690f5646c6032002b58abc4591beed3833",
+      "size": 370524
+    },
+    {
+      "name": "ChoiceTheorem's Overhauled Village",
+      "file": "[forge]ctov-3.4.14.jar",
+      "url": "https://cdn.modrinth.com/data/fgmhI8kH/versions/o7mg6MeV/%5Bforge%5Dctov-3.4.14.jar",
+      "sha1": "8fa73fd4c5ae58636e159e54321651adf555ac44",
+      "size": 6772753
+    },
+    {
+      "name": "New Year's Delight (A Farmer's Delight Add-on)",
+      "file": "nydelight-1.1.0.jar",
+      "url": "https://cdn.modrinth.com/data/7IxJ2L3l/versions/cy2Vjes4/nydelight-1.1.0.jar",
+      "sha1": "57dbabefcd0a3ccf6afa764b13f0d201835eeda3",
+      "size": 218612
+    },
+    {
+      "name": "Kotlin for Forge",
+      "file": "kotlinforforge-4.12.0-all.jar",
+      "url": "https://cdn.modrinth.com/data/ordsPcFz/versions/Zsh14XeQ/kotlinforforge-4.12.0-all.jar",
+      "sha1": "962fdb760409d6d71cbf079235f1ca94e3863a22",
+      "size": 7442998
+    },
+    {
+      "name": "Fzzy Config",
+      "file": "fzzy_config-0.7.7+1.20.1+forge.jar",
+      "url": "https://cdn.modrinth.com/data/hYykXjDp/versions/53kg5uoF/fzzy_config-0.7.7%2B1.20.1%2Bforge.jar",
+      "sha1": "1a4f550dea4fb6316a96591dc46a463ee1f6602b",
+      "size": 2397175
+    },
+    {
+      "name": "Decorative Blocks",
+      "file": "decorative_blocks-forge-1.20.1-4.1.3.jar",
+      "url": "https://cdn.modrinth.com/data/t6BIRVZn/versions/nGmyeiug/decorative_blocks-forge-1.20.1-4.1.3.jar",
+      "sha1": "10263d3e99807662ff065edce0e470fe62e84b30",
+      "size": 573928
+    },
+    {
+      "name": "Handcrafted",
+      "file": "handcrafted-forge-1.20.1-3.0.6.jar",
+      "url": "https://cdn.modrinth.com/data/pJmCFF0p/versions/N7wZwOFy/handcrafted-forge-1.20.1-3.0.6.jar",
+      "sha1": "f1b9a009529134c736c59d6d192d53a4a25e5e5f",
+      "size": 7111059
+    },
+    {
+      "name": "Crafting Tweaks",
+      "file": "craftingtweaks-forge-1.20.1-18.2.9.jar",
+      "url": "https://cdn.modrinth.com/data/DMu0oBKf/versions/KOqT9kSZ/craftingtweaks-forge-1.20.1-18.2.9.jar",
+      "sha1": "0e49f431b105050fbf1b6a0e83de6e9cddccad3a",
+      "size": 230696
+    },
+    {
+      "name": "Just Enough Items",
+      "file": "jei-1.20.1-forge-15.75.0.244.jar",
+      "url": "https://cdn.modrinth.com/data/u6dRKJwZ/versions/8v3RFqan/jei-1.20.1-forge-15.75.0.244.jar",
+      "sha1": "b937806f542099faf1b8df9b88ab425158a55183",
+      "size": 6629966
+    },
+    {
+      "name": "SuperMartijn642's Config Lib",
+      "file": "supermartijn642configlib-1.1.8-forge-mc1.20.jar",
+      "url": "https://cdn.modrinth.com/data/LN9BxssP/versions/ZKor79dR/supermartijn642configlib-1.1.8-forge-mc1.20.jar",
+      "sha1": "f80f9eed728966adcfbcc848633e789645057281",
+      "size": 206584
+    },
+    {
+      "name": "Macaw's Holidays",
+      "file": "mcw-holidays-1.1.2-mc1.20.1forge.jar",
+      "url": "https://cdn.modrinth.com/data/rH20L2Lp/versions/InkaO81N/mcw-holidays-1.1.2-mc1.20.1forge.jar",
+      "sha1": "dd125b79755ebd99aac3354b4670a5dd3c8086bd",
+      "size": 1054907
+    },
+    {
+      "name": "Resourceful Lib",
+      "file": "resourcefullib-forge-1.20.1-2.1.29.jar",
+      "url": "https://cdn.modrinth.com/data/G1hIVOrD/versions/OhsHaCcW/resourcefullib-forge-1.20.1-2.1.29.jar",
+      "sha1": "6fc590a7c56a720fec57e290cbb0a106efbb3ffa",
+      "size": 432753
+    },
+    {
+      "name": "Create: Interiors",
+      "file": "interiors-1.20.1-forge-0.6.0.jar",
+      "url": "https://cdn.modrinth.com/data/r4Knci2k/versions/3Gpm5qDT/interiors-1.20.1-forge-0.6.0.jar",
+      "sha1": "3371c5ab69a1169f74bee7ab6349bc0f5d6e69bb",
+      "size": 489265
+    },
+    {
+      "name": "Searchables",
+      "file": "Searchables-forge-1.20.1-1.0.3.jar",
+      "url": "https://cdn.modrinth.com/data/fuuu3xnx/versions/PM9yAW1G/Searchables-forge-1.20.1-1.0.3.jar",
+      "sha1": "5b976f6e76ec74cdef21865e31f56bcb11558db7",
+      "size": 77732
+    },
+    {
+      "name": "Create: Framed",
+      "file": "createframed-1.7.1.jar",
+      "url": "https://cdn.modrinth.com/data/15fFZ3f4/versions/k1du8nDj/createframed-1.7.1.jar",
+      "sha1": "2751ff7b421f12ea8da28e0169bb1db2f08f8b40",
+      "size": 1240635
+    },
+    {
+      "name": "[Let's Do] Candlelight - Farm&Charm compat",
+      "file": "letsdo-candlelight-forge-2.0.5.jar",
+      "url": "https://cdn.modrinth.com/data/qwbArkQk/versions/MAbMsxdU/letsdo-candlelight-forge-2.0.5.jar",
+      "sha1": "67b5560125db588cb1d87c042cc9dce9833861d7",
+      "size": 2507744
+    },
+    {
+      "name": "Create Crafts & Additions",
+      "file": "createaddition-1.20.1-1.3.3.jar",
+      "url": "https://cdn.modrinth.com/data/kU1G12Nn/versions/9LgyB6Yb/createaddition-1.20.1-1.3.3.jar",
+      "sha1": "c7d464c451fdc2979bc29a67d7eec2a30858af12",
+      "size": 1577313
+    },
+    {
+      "name": "[Let's Do] Brewery - Farm&Charm Compat",
+      "file": "letsdo-brewery-forge-2.0.6.jar",
+      "url": "https://cdn.modrinth.com/data/b7NV2plI/versions/CC0M409e/letsdo-brewery-forge-2.0.6.jar",
+      "sha1": "ce364781ec9accfdd5bb04f8280ffb542243b1ae",
+      "size": 2048413
+    },
+    {
+      "name": "Enchantment Descriptions",
+      "file": "EnchantmentDescriptions-Forge-1.20.1-17.1.21.jar",
+      "url": "https://cdn.modrinth.com/data/UVtY3ZAC/versions/OPgBRfTQ/EnchantmentDescriptions-Forge-1.20.1-17.1.21.jar",
+      "sha1": "0328a8350cf0a6d1c44265367a077649088b354b",
+      "size": 66883
+    },
+    {
+      "name": "Create: Bells & Whistles",
+      "file": "bellsandwhistles-0.4.5-1.20.x-Create6.0+.jar",
+      "url": "https://cdn.modrinth.com/data/gJ5afkVv/versions/kW8DoegV/bellsandwhistles-0.4.5-1.20.x-Create6.0%2B.jar",
+      "sha1": "2487eea5f1368d70e16c7c6a08c18be3b5d3c0d0",
+      "size": 199902
+    },
+    {
+      "name": "Amendments",
+      "file": "amendments-1.20-2.2.6.jar",
+      "url": "https://cdn.modrinth.com/data/6iTJugQR/versions/nJORWvdh/amendments-1.20-2.2.6.jar",
+      "sha1": "dc79f8c5326b059c8f136765b4bca826147cf2d7",
+      "size": 1315525
+    },
+    {
+      "name": "Mouse Tweaks",
+      "file": "MouseTweaks-forge-mc1.20.1-2.25.1.jar",
+      "url": "https://cdn.modrinth.com/data/aC3cM3Vq/versions/7JVXOe3K/MouseTweaks-forge-mc1.20.1-2.25.1.jar",
+      "sha1": "d751153e722a4e014691c83f39f5b07c6ec5333c",
+      "size": 76237
+    },
+    {
+      "name": "[Let's Do Addon] Corn Expansion",
+      "file": "cornexpansion-forge-1.0.4.jar",
+      "url": "https://cdn.modrinth.com/data/20p2kirx/versions/1YG0DxzU/cornexpansion-forge-1.0.4.jar",
+      "sha1": "261f42595a1061c8d4f47d5d906f55f756f20b57",
+      "size": 193376
+    },
+    {
+      "name": "Farmer's Delight",
+      "file": "FarmersDelight-1.20.1-1.3.4.jar",
+      "url": "https://cdn.modrinth.com/data/R2OftAxM/versions/SiIpcZzM/FarmersDelight-1.20.1-1.3.4.jar",
+      "sha1": "26f615fd35f652021f5b0f1cba68afa7d578fe15",
+      "size": 3311051
+    },
+    {
+      "name": "Create Slice & Dice",
+      "file": "sliceanddice-forge-3.6.0.jar",
+      "url": "https://cdn.modrinth.com/data/GmjmRQ0A/versions/KWLI8Ng7/sliceanddice-forge-3.6.0.jar",
+      "sha1": "a4e47dbf4382ebe092b6c2cb71919e412b456d84",
+      "size": 588268
+    },
+    {
+      "name": "Create: Connected",
+      "file": "create_connected-1.2.4-mc1.20.1-all.jar",
+      "url": "https://cdn.modrinth.com/data/Vg5TIO6d/versions/WVKJEmNH/create_connected-1.2.4-mc1.20.1-all.jar",
+      "sha1": "d3146ba73db1f28517e0f4eaf6cc277662322336",
+      "size": 6791080
+    },
+    {
+      "name": "SuperMartijn642's Core Lib",
+      "file": "supermartijn642corelib-1.1.28-forge-mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/rOUBggPv/versions/hPhGpljW/supermartijn642corelib-1.1.28-forge-mc1.20.1.jar",
+      "sha1": "11c0c8914578e1fffae301cf137be51ccdd2f74e",
+      "size": 783719
+    },
+    {
+      "name": "Rechiseled",
+      "file": "rechiseled-1.3.0-forge-mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/B0g2vT6l/versions/LuOgXXnH/rechiseled-1.3.0-forge-mc1.20.1.jar",
+      "sha1": "98020da5dfe9c63a9b2875fa0f81a44ccc2ec9ed",
+      "size": 13991507
+    },
+    {
+      "name": "FramedBlocks",
+      "file": "FramedBlocks-9.4.3.jar",
+      "url": "https://cdn.modrinth.com/data/wbgfS34j/versions/lSiHA1qU/FramedBlocks-9.4.3.jar",
+      "sha1": "740c0feaab75455f32df7e137389f77c83fb490c",
+      "size": 4251314
+    },
+    {
+      "name": "Embeddium",
+      "file": "embeddium-0.3.31+mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/sk9rgfiA/versions/UTbfe5d1/embeddium-0.3.31%2Bmc1.20.1.jar",
+      "sha1": "bb2fa8f3e493af16af9160d049f96c614a1faf2f",
+      "size": 1320675
+    },
+    {
+      "name": "ModernFix",
+      "file": "modernfix-forge-5.28.9+mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/bN1zN6sT/modernfix-forge-5.28.9%2Bmc1.20.1.jar",
+      "sha1": "3bc9424f39067142bea6852c33cd6e88d8e9adf9",
+      "size": 1045690
+    },
+    {
+      "name": "Xaero's World Map",
+      "file": "xaeroworldmap-forge-1.20.1-1.47.0.jar",
+      "url": "https://cdn.modrinth.com/data/NcUtCpym/versions/KtEupJvB/xaeroworldmap-forge-1.20.1-1.47.0.jar",
+      "sha1": "6715c1d3758a3805589d82c41dc581537fe185cd",
+      "size": 1429424
+    },
+    {
+      "name": "Oculus",
+      "file": "oculus-mc1.20.1-1.8.0.jar",
+      "url": "https://cdn.modrinth.com/data/GchcoXML/versions/iQ1SwGc3/oculus-mc1.20.1-1.8.0.jar",
+      "sha1": "984f774e71790deaec674c7587bd24e0711871b2",
+      "size": 2851119
+    },
+    {
+      "name": "ImmediatelyFast",
+      "file": "ImmediatelyFast-Forge-1.5.6+1.20.4.jar",
+      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/6XSg01MA/ImmediatelyFast-Forge-1.5.6%2B1.20.4.jar",
+      "sha1": "a26bba8e847880a7cfb11aafbd81b0aabd85f19d",
+      "size": 532088
+    },
+    {
+      "name": "Chat Heads",
+      "file": "chat_heads-0.15.7-forge-1.20.jar",
+      "url": "https://cdn.modrinth.com/data/Wb5oqrBJ/versions/UJALMfLK/chat_heads-0.15.7-forge-1.20.jar",
+      "sha1": "80582e413216eb014d83252b05c731a4a151fe9b",
+      "size": 724902
+    },
+    {
+      "name": "Sophisticated Backpacks",
+      "file": "sophisticatedbackpacks-1.20.1-3.26.27.2293.jar",
+      "url": "https://cdn.modrinth.com/data/TyCTlI4b/versions/WVSWWqHW/sophisticatedbackpacks-1.20.1-3.26.27.2293.jar",
+      "sha1": "2cb4af9d24eea23fbf4844ecac915a5633b020ac",
+      "size": 1350084
+    },
+    {
+      "name": "Sophisticated Storage",
+      "file": "sophisticatedstorage-1.20.1-1.5.29.2277.jar",
+      "url": "https://cdn.modrinth.com/data/hMlaZH8f/versions/i41v0lcg/sophisticatedstorage-1.20.1-1.5.29.2277.jar",
+      "sha1": "8688b4985ff43def3d0b2bb87d74c3d191449555",
+      "size": 2124668
+    },
+    {
+      "name": "Comforts",
+      "file": "comforts-forge-6.4.0+1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/SaCpeal4/versions/gBDsc134/comforts-forge-6.4.0%2B1.20.1.jar",
+      "sha1": "e7b9fe89566bb1ee013e33745f22f309f679536e",
+      "size": 382083
+    },
+    {
+      "name": "Carry On",
+      "file": "carryon-forge-1.20.1-2.1.2.7.jar",
+      "url": "https://cdn.modrinth.com/data/joEfVgkn/versions/edGQD16r/carryon-forge-1.20.1-2.1.2.7.jar",
+      "sha1": "9999714ca3dd2f2401f0396ca44f3b27c3784c4f",
+      "size": 439457
+    },
+    {
+      "name": "Aquaculture 2",
+      "file": "Aquaculture-1.20.1-2.5.7.jar",
+      "url": "https://cdn.modrinth.com/data/Vl1uNAuy/versions/wNiFoROs/Aquaculture-1.20.1-2.5.7.jar",
+      "sha1": "308a0e92401e29bdb9cae24532a3b07a1bf6e757",
+      "size": 601839
+    },
+    {
+      "name": "Ambient Sounds",
+      "file": "AmbientSounds_FORGE_v6.3.12_mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/fM515JnW/versions/EzjT7FgT/AmbientSounds_FORGE_v6.3.12_mc1.20.1.jar",
+      "sha1": "1df48ac0981bac8c9abf7252262660a5212ea2e5",
+      "size": 53433581
+    },
+    {
+      "name": "Sound Physics Remastered",
+      "file": "sound-physics-remastered-forge-1.20.1-1.5.1.jar",
+      "url": "https://cdn.modrinth.com/data/qyVF9oeo/versions/x0sJ9PeR/sound-physics-remastered-forge-1.20.1-1.5.1.jar",
+      "sha1": "944b4673bcab118f411d050b2cd6b693262bb664",
+      "size": 206984
+    },
+    {
+      "name": "Presence Footsteps",
+      "file": "Presence Footsteps [FORGE] 1.0.0.jar",
+      "url": "https://cdn.modrinth.com/data/dLfueQtY/versions/mru6MmJT/Presence%20Footsteps%20%5BFORGE%5D%201.0.0.jar",
+      "sha1": "91feec51849155988b3a0f61431a655b51d2843a",
+      "size": 5567573
+    },
+    {
+      "name": "Falling Leaves",
+      "file": "Falling leaves 1_20_1-1.0.jar",
+      "url": "https://cdn.modrinth.com/data/ALTwwcC5/versions/DngwHbeg/Falling%20leaves%201_20_1-1.0.jar",
+      "sha1": "7f15db2373b26dd2ab47584c329e0c26f0bb4c39",
+      "size": 16442
+    },
+    {
+      "name": "Better Third Person",
+      "file": "BetterThirdPerson-Forge-1.20-1.9.0.jar",
+      "url": "https://cdn.modrinth.com/data/G1s2WpNo/versions/XkYduFuv/BetterThirdPerson-Forge-1.20-1.9.0.jar",
+      "sha1": "0b0a3ff3b244fa191b3f9580547071dee46f7276",
+      "size": 61525
+    },
+    {
+      "name": "Just Zoom",
+      "file": "justzoom_forge_3.1.0_MC_1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/iAiqcykM/versions/sWCSWicx/justzoom_forge_3.1.0_MC_1.20.1.jar",
+      "sha1": "9b421058072bc809457832227d85b7ef268892a2",
+      "size": 355850
+    },
+    {
+      "name": "Eating Animation",
+      "file": "eatinganimation-1.20.1-5.1.0.jar",
+      "url": "https://cdn.modrinth.com/data/X8CISwXp/versions/WqBpsYBv/eatinganimation-1.20.1-5.1.0.jar",
+      "sha1": "d80502ca23195814f245bb8a4bffcb778ea4c02a",
+      "size": 294792
+    },
+    {
+      "name": "Emotecraft",
+      "file": "emotecraft-for-MC1.20.1-2.2.7-b.build.50-forge.jar",
+      "url": "https://cdn.modrinth.com/data/pZ2wrerK/versions/2f5mEUPY/emotecraft-for-MC1.20.1-2.2.7-b.build.50-forge.jar",
+      "sha1": "fcff067375cfe917cbf235218f49ceb58e598a5c",
+      "size": 680255
+    },
+    {
+      "name": "Emojiful",
+      "file": "Emojiful-Forge-1.20.1-4.2.0.jar",
+      "url": "https://cdn.modrinth.com/data/72GXx2MO/versions/NFYwjzXZ/Emojiful-Forge-1.20.1-4.2.0.jar",
+      "sha1": "3a715b0c8e9244a0d6aace3e3d2f863a62ddc3bc",
+      "size": 262412
+    },
+    {
+      "name": "Fusion (Connected Textures)",
+      "file": "fusion-1.3.17-forge-mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/p19vrgc2/versions/s9BwVK9u/fusion-1.3.17-forge-mc1.20.1.jar",
+      "sha1": "b39e99583d30acf9fabf72b74915c052094ff3ad",
+      "size": 1158543
+    },
+    {
+      "name": "CustomSkinLoader",
+      "file": "CustomSkinLoader_Universal-15.1.jar",
+      "url": "https://cdn.modrinth.com/data/idMHQ4n2/versions/yyYvYfZI/CustomSkinLoader_Universal-15.1.jar",
+      "sha1": "324e6921ecd576e44875981466e7f22170b6541a",
+      "size": 222917
+    },
+    {
+      "name": "Sophisticated Core",
+      "file": "sophisticatedcore-1.20.1-1.5.47.2523.jar",
+      "url": "https://cdn.modrinth.com/data/nmoqTijg/versions/dhjpc9g6/sophisticatedcore-1.20.1-1.5.47.2523.jar",
+      "sha1": "0e786d55da2089cd2faf151ef90e8d0ea345a501",
+      "size": 1811716
+    },
+    {
+      "name": "CreativeCore",
+      "file": "CreativeCore_FORGE_v2.12.42_mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/OsZiaDHq/versions/HGkNDl47/CreativeCore_FORGE_v2.12.42_mc1.20.1.jar",
+      "sha1": "1df289c0ac3ffb4b924eb73dc3d673af961479a8",
+      "size": 1144767
+    },
+    {
+      "name": "Konkrete",
+      "file": "konkrete_forge_1.8.0_MC_1.20-1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/J81TRJWm/versions/skYziQQL/konkrete_forge_1.8.0_MC_1.20-1.20.1.jar",
+      "sha1": "2019d821bed9071daabed43979433a5473ceee49",
+      "size": 625185
+    },
+    {
+      "name": "GroovyModLoader (GML)",
+      "file": "gml-4.0.10-all.jar",
+      "url": "https://cdn.modrinth.com/data/zg2tT2Vu/versions/s7gFqeVL/gml-4.0.10-all.jar",
+      "sha1": "6322f1ea643efbb4ae9eb291d133b94d222b4916",
+      "size": 11125462
+    },
+    {
+      "name": "playerAnimator",
+      "file": "player-animation-lib-forge-1.0.2-rc1+1.20.jar",
+      "url": "https://cdn.modrinth.com/data/gedNE4y2/versions/xe2EVE6q/player-animation-lib-forge-1.0.2-rc1%2B1.20.jar",
+      "sha1": "16808f94a41d45d8e986b4e4ea6b02ba57fa058a",
+      "size": 181437
+    }
+  ],
+  "files": []
+}
