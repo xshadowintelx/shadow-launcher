@@ -618,6 +618,13 @@
       "size": 532088
     },
     {
+      "name": "Sit and Lay",
+      "file": "sitandlay-1.7-forge+1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/nvUQKhK3/versions/351pZS9J/sitandlay-1.7-forge%2B1.20.1.jar",
+      "sha1": "3350f7b1f16bed1a84189ae6b35daeed4d99ca8a",
+      "size": 486665
+    },
+    {
       "name": "Chat Heads",
       "file": "chat_heads-0.15.7-forge-1.20.jar",
       "url": "https://cdn.modrinth.com/data/Wb5oqrBJ/versions/UJALMfLK/chat_heads-0.15.7-forge-1.20.jar",
