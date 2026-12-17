@@ -3,8 +3,8 @@
 //! Сам игровой сервер — это обычный Java-сервер Forge (моды Forge работают только на нём).
 //! Эта программа делает всё вокруг него: читает тот же manifest.json, что и лаунчер, ставит Java,
 //! Forge и серверные моды, настраивает вход по паролю (/register и /login), запускает сервер,
-//! перезапускает при падении, делает резервные копии мира и (по желанию) открывает сервер
-//! для друзей через ваш VPS по SSH-туннелю.
+//! перезапускает при падении, делает резервные копии мира и подсказывает адрес для друзей
+//! (сервер стоит дома на машине со статическим IP, порт открывается на роутере).
 
 use anyhow::{bail, Context, Result};
 use launcher_core::manifest::{Manifest, ModEntry};
@@ -41,21 +41,10 @@ struct Config {
     exclude: Vec<String>,
     backup_minutes: u64,
     backups_keep: usize,
-    tunnel: Tunnel,
-}
-
-#[derive(Serialize, Deserialize, Clone, Debug)]
-#[serde(default)]
-struct Tunnel {
-    enabled: bool,
-    /// Адрес вашего VPS
-    host: String,
-    user: String,
-    ssh_port: u16,
-    /// Путь к приватному ключу SSH
-    key_path: String,
-    /// Порт, который будет открыт на VPS для игроков
-    remote_port: u16,
+    /// Статический внешний IP (или домен), по которому друзья заходят. Пусто — определю сам
+    public_host: String,
+    /// Пробовать открыть порт в брандмауэре Windows (нужен запуск от администратора)
+    open_firewall: bool,
 }
 
 impl Default for Config {
@@ -73,14 +62,9 @@ impl Default for Config {
             exclude: vec![],
             backup_minutes: 60,
             backups_keep: 12,
-            tunnel: Tunnel::default(),
+            public_host: String::new(),
+            open_firewall: true,
         }
-    }
-}
-
-impl Default for Tunnel {
-    fn default() -> Self {
-        Tunnel { enabled: false, host: String::new(), user: "root".into(), ssh_port: 22, key_path: String::new(), remote_port: 25565 }
     }
 }
 
@@ -142,23 +126,6 @@ fn jvm_args(ram_mb: u32) -> String {
     )
 }
 
-fn ssh_args(t: &Tunnel, local_port: u16) -> Vec<String> {
-    let mut a: Vec<String> = ["-N", "-T", "-o", "BatchMode=yes", "-o", "ServerAliveInterval=30", "-o", "ServerAliveCountMax=3", "-o", "ExitOnForwardFailure=yes", "-o", "StrictHostKeyChecking=accept-new"]
-        .iter()
-        .map(|s| s.to_string())
-        .collect();
-    if !t.key_path.is_empty() {
-        a.push("-i".into());
-        a.push(t.key_path.clone());
-    }
-    a.push("-p".into());
-    a.push(t.ssh_port.to_string());
-    a.push("-R".into());
-    a.push(format!("0.0.0.0:{}:127.0.0.1:{}", t.remote_port, local_port));
-    a.push(format!("{}@{}", t.user, t.host));
-    a
-}
-
 // ---------- установка ----------
 
 async fn java_path(c: &reqwest::Client, base: &Path, rep: &Reporter) -> Result<PathBuf> {
@@ -181,11 +148,12 @@ async fn ensure_forge_server(c: &reqwest::Client, java: &Path, server: &Path, m:
     }
     let ver = format!("{}-{}", m.minecraft, m.forge);
     let url = format!("https://maven.minecraftforge.net/net/minecraftforge/forge/{ver}/forge-{ver}-installer.jar");
-    let installer = server.join(format!("forge-{ver}-installer.jar"));
+    let installer_name = format!("forge-{ver}-installer.jar");
+    let installer = server.join(&installer_name);
     say("Скачиваю установщик Forge…");
     net::download(c, &url, &installer, None).await?;
     say("Устанавливаю сервер Forge (несколько минут, это нормально)…");
-    let st = Command::new(java).arg("-jar").arg(&installer).arg("--installServer").current_dir(server).status().await?;
+    let st = Command::new(java).arg("-jar").arg(&installer_name).arg("--installServer").current_dir(server).status().await?;
     if !st.success() || !args.exists() {
         bail!("Установщик Forge завершился с ошибкой. Посмотрите текст выше (installer.jar.log в папке server).");
     }
@@ -377,14 +345,38 @@ fn spawn_server(java: &Path, server: &Path, args_file: &Path) -> Result<Child> {
         .context("не удалось запустить Java")?)
 }
 
-async fn run_tunnel(t: Tunnel, port: u16) {
-    loop {
-        say(&format!("Туннель: открываю порт {} на {}…", t.remote_port, t.host));
-        match Command::new("ssh").args(ssh_args(&t, port)).kill_on_drop(true).status().await {
-            Ok(s) => say(&format!("Туннель оборвался ({s}), подключаюсь снова через 10 секунд")),
-            Err(e) => say(&format!("Не удалось запустить ssh ({e}). Нужен клиент OpenSSH (в Windows 10/11 он есть).")),
+/// Открывает порт в брандмауэре Windows и печатает адрес, по которому заходят друзья
+async fn network_help(cfg: &Config) {
+    if cfg!(windows) && cfg.open_firewall {
+        let name = format!("Shadow Minecraft Server {}", cfg.port);
+        let ok = Command::new("netsh")
+            .args(["advfirewall", "firewall", "add", "rule"])
+            .arg(format!("name={name}"))
+            .args(["dir=in", "action=allow", "protocol=TCP"])
+            .arg(format!("localport={}", cfg.port))
+            .stdout(Stdio::null())
+            .stderr(Stdio::null())
+            .status()
+            .await
+            .map(|s| s.success())
+            .unwrap_or(false);
+        if ok {
+            say(&format!("Порт {} открыт в брандмауэре Windows.", cfg.port));
+        } else {
+            say(&format!("Не удалось открыть порт в брандмауэре (нужны права администратора). Запустите программу правой кнопкой → «От имени администратора» или разрешите TCP {} вручную.", cfg.port));
         }
-        tokio::time::sleep(Duration::from_secs(10)).await;
+    }
+    let host = if !cfg.public_host.is_empty() {
+        Some(cfg.public_host.clone())
+    } else {
+        match net::client().get("https://api.ipify.org").timeout(Duration::from_secs(8)).send().await {
+            Ok(r) => r.text().await.ok().map(|t| t.trim().to_string()).filter(|t| !t.is_empty() && t.len() < 64),
+            Err(_) => None,
+        }
+    };
+    match host {
+        Some(h) => say(&format!("Друзья заходят по адресу: {h}:{}  (на роутере должен быть проброс TCP-порта {} на этот компьютер)", cfg.port, cfg.port)),
+        None => say(&format!("Внешний IP определить не удалось. Впишите его в \"public_host\". Порт на роутере: TCP {}", cfg.port)),
     }
 }
 
@@ -434,12 +426,7 @@ async fn run(cfg: Config, base: PathBuf) -> Result<()> {
     let server = base.join("server");
     tokio::fs::write(server.join("user_jvm_args.txt"), jvm_args(cfg.ram_mb)).await?;
 
-    if cfg.tunnel.enabled {
-        if cfg.tunnel.host.is_empty() {
-            bail!("В tunnel включён, но не указан host (адрес VPS)");
-        }
-        tokio::spawn(run_tunnel(cfg.tunnel.clone(), cfg.port));
-    }
+    network_help(&cfg).await;
     if let Err(e) = make_backup(&server, cfg.backups_keep).await {
         say(&format!("Копия перед запуском не сделана: {e:#}"));
     }
@@ -503,6 +490,8 @@ async fn main() {
     let args: Vec<String> = std::env::args().collect();
     let cfg_path = PathBuf::from(args.get(1).cloned().unwrap_or_else(|| "shadow-server.json".into()));
     let base = cfg_path.parent().filter(|p| !p.as_os_str().is_empty()).map(|p| p.to_path_buf()).unwrap_or_else(|| PathBuf::from("."));
+    // Абсолютный путь обязателен: Java и сервер запускаются из подпапки server, относительные пути там ломаются
+    let base = if base.is_absolute() { base } else { std::env::current_dir().map(|d| d.join(&base)).unwrap_or(base) };
     let code = match real_main(&cfg_path, base).await {
         Ok(()) => 0,
         Err(e) => {
@@ -555,14 +544,6 @@ mod tests {
         let s = client_only_projects(&v);
         assert_eq!(s.len(), 1);
         assert!(s.contains("a"));
-    }
-
-    #[test]
-    fn tunnel_args() {
-        let t = Tunnel { enabled: true, host: "1.2.3.4".into(), user: "root".into(), ssh_port: 22, key_path: "k".into(), remote_port: 25565 };
-        let a = ssh_args(&t, 25565);
-        assert!(a.contains(&"0.0.0.0:25565:127.0.0.1:25565".to_string()));
-        assert_eq!(a.last().unwrap(), "root@1.2.3.4");
     }
 
     #[test]
