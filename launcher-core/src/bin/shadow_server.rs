@@ -394,6 +394,7 @@ async fn setup(cfg: &Config, base: &Path) -> Result<(PathBuf, PathBuf)> {
     let rep = reporter();
     let server = base.join("server");
     tokio::fs::create_dir_all(&server).await?;
+    tokio::fs::write(server.join("server-icon.png"), include_bytes!("../../../server-example/server-icon.png")).await?;
 
     say("Читаю manifest.json…");
     let m: Manifest = net::get_json(&c, &cfg.manifest_url).await.context("не удалось скачать manifest.json — проверьте manifest_url")?;
