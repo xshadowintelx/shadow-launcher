@@ -415,6 +415,22 @@
     "slug": "jade"
   },
   {
+    "title": "ImmediatelyFast",
+    "slug": "immediatelyfast"
+  },
+  {
+    "title": "BadOptimizations",
+    "slug": "badoptimizations"
+  },
+  {
+    "title": "Noisium",
+    "slug": "noisium"
+  },
+  {
+    "title": "Dynamic FPS",
+    "slug": "dynamic-fps"
+  },
+  {
     "title": "GraveStone Mod",
     "slug": "gravestone-mod"
   },
