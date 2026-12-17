@@ -11,6 +11,7 @@ pub mod manifest;
 pub mod modrinth;
 pub mod net;
 pub mod skins;
+pub mod skinserver;
 pub mod vanilla;
 
 use anyhow::{Context, Result};

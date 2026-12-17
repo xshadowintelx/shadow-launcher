@@ -170,6 +170,46 @@ const Bg = (() => {
     ctx.restore();
   }
 
+
+  // ---------- снежинки (только зимой): обычные шестилучевые, плавно падают и вращаются ----------
+  let flakes = [];
+  function newFlake(anywhere) {
+    const r = 2.5 + Math.random() * 5;
+    return { x: Math.random() * (W + 80) - 20, y: anywhere ? Math.random() * H : -10 - Math.random() * 60, r,
+      vy: 14 + r * 5 + Math.random() * 10, vx: -2 - Math.random() * 5, amp: 6 + Math.random() * 14, sp: .3 + Math.random() * .6,
+      ph: Math.random() * 6.3, rot: Math.random() * 6.3, vr: (Math.random() - .5) * .8, a: .45 + Math.random() * .5, plain: r < 3 };
+  }
+  function drawSnow(dt) {
+    const sec = dt / 60, k = clamp((wT - .15) / .85, 0, 1);
+    if (k <= 0) { flakes.length = 0; return; }
+    const n = 70;
+    while (flakes.length < n) flakes.push(newFlake(!flakes.seeded));
+    flakes.seeded = true;
+    ctx.save();
+    ctx.strokeStyle = ctx.fillStyle = "#f4faff"; ctx.lineCap = "round";
+    for (let i = flakes.length - 1; i >= 0; i--) {
+      const f = flakes[i];
+      f.y += f.vy * sec; f.x += f.vx * sec; f.rot += f.vr * sec;
+      if (f.y > H + 12 || f.x < -30) { flakes[i] = newFlake(false); continue; }
+      const x = f.x + Math.sin(t * f.sp + f.ph) * f.amp;
+      ctx.globalAlpha = f.a * k;
+      if (f.plain) { ctx.beginPath(); ctx.arc(x, f.y, f.r * .55, 0, 6.2832); ctx.fill(); continue; }
+      ctx.lineWidth = f.r > 4.5 ? 1.2 : .9;
+      ctx.beginPath();
+      for (let a = 0; a < 3; a++) {
+        const an = f.rot + a * 1.0472, dx = Math.cos(an) * f.r, dy = Math.sin(an) * f.r;
+        ctx.moveTo(x - dx, f.y - dy); ctx.lineTo(x + dx, f.y + dy);
+        // маленькие «веточки» на каждом луче
+        for (const sg of [-1, 1]) {
+          const bx = x + dx * .55 * sg, by = f.y + dy * .55 * sg, bl = f.r * .32;
+          for (const sd of [-.6, .6]) { const b2 = an + sd; ctx.moveTo(bx, by); ctx.lineTo(bx + Math.cos(b2) * bl * sg, by + Math.sin(b2) * bl * sg); }
+        }
+      }
+      ctx.stroke();
+    }
+    ctx.restore();
+  }
+
   // ---------- дерево: ~8000 клеток рисуются НЕ каждый кадр, а запекаются в два слоя ----------
   // base = ствол + земля (меняется только при смене темы/палитры/размера),
   // canopy = крона (перезапекается раз в ~0.45 с ради мерцания и во время зимнего перехода).
@@ -232,7 +272,7 @@ const Bg = (() => {
 
     drawTree();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (animated) drawDots(dt);
+    if (animated) { drawDots(dt); drawSnow(dt); }
   }
 
   function frame(ts) {
@@ -248,7 +288,7 @@ const Bg = (() => {
     if (moving) wT = clamp(wT + (wTarget > wT ? 1 : -1) * ms / 1300, 0, 1);
     else if (wasMoving) wT = wTarget;
     wasMoving = moving; force = false;
-    if (!animated) { dots.length = 0; bloom.length = 0; }
+    if (!animated) { dots.length = 0; bloom.length = 0; flakes.length = 0; }
     render(animated ? dt : 0);
   }
 
@@ -270,7 +310,7 @@ const Bg = (() => {
   resize(); requestAnimationFrame(frame);
 
   return {
-    setWinter(on, instant) { wTarget = on ? 1 : 0; if (on && !layerW && W) layerW = makeLayer(1); if (instant) { wT = wTarget; lastK = -1; dots = []; bloom = []; } force = true; },
+    setWinter(on, instant) { wTarget = on ? 1 : 0; if (on && !layerW && W) layerW = makeLayer(1); if (instant) { wT = wTarget; lastK = -1; dots = []; bloom = []; flakes = []; } force = true; },
     setAnimated(on) { animated = on; force = true; },
     setPalette(name) {
       pal = PALETTES[name] || PALETTES.sakura;

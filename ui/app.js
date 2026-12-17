@@ -72,7 +72,13 @@ $("ram").addEventListener("input", () => { settings.ram_mb = +$("ram").value; $(
 
 // ---------- ник, ошибки, занятость ----------
 const validNick = (n) => /^[A-Za-z0-9_]{3,16}$/.test(n);
-$("nick").addEventListener("input", () => { $("nickHint").classList.toggle("bad", !!$("nick").value && !validNick($("nick").value)); });
+let nickTm = 0;
+$("nick").addEventListener("input", () => {
+  const v = $("nick").value.trim();
+  $("nickHint").classList.toggle("bad", !!$("nick").value && !validNick($("nick").value));
+  // ник запоминаем сразу, как только он корректен (а не только при нажатии «Играть»)
+  if (validNick(v)) { settings.nickname = v; clearTimeout(nickTm); nickTm = setTimeout(save, 400); }
+});
 function setBusy(b) {
   busy = b;
   ["play", "repair", "nick"].forEach((id) => ($(id).disabled = b));
@@ -97,6 +103,7 @@ listen("game-exit", (e) => {
 $("play").addEventListener("click", async () => {
   const nick = $("nick").value.trim();
   if (!validNick(nick)) { $("nickHint").classList.add("bad"); $("nick").focus(); return; }
+  settings.nickname = nick;
   showError(""); setBusy(true); $("progressText").textContent = "Готовлюсь…";
   try { await invoke("play", { nickname: nick }); $("progressText").textContent = "Игра запущена. Это окно можно свернуть."; }
   catch (err) { setBusy(false); showError(String(err)); }

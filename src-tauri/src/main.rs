@@ -101,7 +101,11 @@ fn save_settings(settings: lc::Settings) -> Result<(), String> {
     if s.palette.is_empty() || s.palette.len() > 20 || !s.palette.chars().all(|c| c.is_ascii_alphanumeric()) {
         s.palette = "sakura".into();
     }
-    s.skin_token = lc::load_settings_with_token().skin_token; // секрет живёт только в файле настроек
+    let disk = lc::load_settings_with_token();
+    s.skin_token = disk.skin_token; // секрет живёт только в файле настроек
+    if !lc::valid_nickname(&s.nickname) {
+        s.nickname = disk.nickname; // пустой или неверный ник не должен затирать сохранённый
+    }
     lc::save_settings(&s).map_err(|e| format!("{e:#}"))
 }
 

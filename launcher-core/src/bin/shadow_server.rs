@@ -43,6 +43,8 @@ struct Config {
     backups_keep: usize,
     /// Статический внешний IP (или домен), по которому друзья заходят. Пусто — определю сам
     public_host: String,
+    /// Порт встроенного сервера скинов (0 — не запускать)
+    skin_port: u16,
     /// Пробовать открыть порт в брандмауэре Windows (нужен запуск от администратора)
     open_firewall: bool,
 }
@@ -63,6 +65,7 @@ impl Default for Config {
             backup_minutes: 60,
             backups_keep: 12,
             public_host: String::new(),
+            skin_port: 8080,
             open_firewall: true,
         }
     }
@@ -348,22 +351,27 @@ fn spawn_server(java: &Path, server: &Path, args_file: &Path) -> Result<Child> {
 /// Открывает порт в брандмауэре Windows и печатает адрес, по которому заходят друзья
 async fn network_help(cfg: &Config) {
     if cfg!(windows) && cfg.open_firewall {
-        let name = format!("Shadow Minecraft Server {}", cfg.port);
-        let ok = Command::new("netsh")
-            .args(["advfirewall", "firewall", "add", "rule"])
-            .arg(format!("name={name}"))
-            .args(["dir=in", "action=allow", "protocol=TCP"])
-            .arg(format!("localport={}", cfg.port))
-            .stdout(Stdio::null())
-            .stderr(Stdio::null())
-            .status()
-            .await
-            .map(|s| s.success())
-            .unwrap_or(false);
-        if ok {
-            say(&format!("Порт {} открыт в брандмауэре Windows.", cfg.port));
-        } else {
-            say(&format!("Не удалось открыть порт в брандмауэре (нужны права администратора). Запустите программу правой кнопкой → «От имени администратора» или разрешите TCP {} вручную.", cfg.port));
+        let mut ports = vec![(cfg.port, "Shadow Minecraft Server")];
+        if cfg.skin_port > 0 {
+            ports.push((cfg.skin_port, "Shadow Skin Server"));
+        }
+        for (port, label) in ports {
+            let ok = Command::new("netsh")
+                .args(["advfirewall", "firewall", "add", "rule"])
+                .arg(format!("name={label} {port}"))
+                .args(["dir=in", "action=allow", "protocol=TCP"])
+                .arg(format!("localport={port}"))
+                .stdout(Stdio::null())
+                .stderr(Stdio::null())
+                .status()
+                .await
+                .map(|s| s.success())
+                .unwrap_or(false);
+            if ok {
+                say(&format!("Порт {port} открыт в брандмауэре Windows."));
+            } else {
+                say(&format!("Не удалось открыть порт {port} в брандмауэре (нужны права администратора). Запустите программу правой кнопкой → «От имени администратора» или откройте порт вручную (см. SERVER_RU.md)."));
+            }
         }
     }
     let host = if !cfg.public_host.is_empty() {
@@ -427,6 +435,15 @@ async fn run(cfg: Config, base: PathBuf) -> Result<()> {
     tokio::fs::write(server.join("user_jvm_args.txt"), jvm_args(cfg.ram_mb)).await?;
 
     network_help(&cfg).await;
+    if cfg.skin_port > 0 {
+        let (port, dir) = (cfg.skin_port, base.join("skins-data"));
+        say(&format!("Сервер скинов: порт {port} (проверка: http://localhost:{port}/health). В launcher-config.json лаунчера: \"skin_server\": \"http://ВАШ_IP:{port}\""));
+        tokio::spawn(async move {
+            if let Err(e) = launcher_core::skinserver::serve(port, dir).await {
+                say(&format!("Сервер скинов не запустился: {e}. Возможно, порт {port} занят — поменяйте skin_port."));
+            }
+        });
+    }
     if let Err(e) = make_backup(&server, cfg.backups_keep).await {
         say(&format!("Копия перед запуском не сделана: {e:#}"));
     }
