@@ -748,6 +748,13 @@
       "size": 222917
     },
     {
+      "name": "Jade",
+      "file": "Jade-1.20.1-Forge-11.13.4.jar",
+      "url": "https://cdn.modrinth.com/data/nvQzSEkH/versions/Fsg63VLw/Jade-1.20.1-Forge-11.13.4.jar",
+      "sha1": "bc2a19b911ac6c7c13db8454cd58e92639ec2bb5",
+      "size": 553523
+    },
+    {
       "name": "GraveStone Mod",
       "file": "gravestone-forge-1.20.1-1.0.35.jar",
       "url": "https://cdn.modrinth.com/data/RYtXKJPr/versions/q9kZE5Xo/gravestone-forge-1.20.1-1.0.35.jar",
