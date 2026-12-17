@@ -16,6 +16,10 @@
     "Кто насрал в 7 подсобке?!?!?!",
     "Бля опять дрова воняют",
     "Настя убери своего слоника",
+    "Ебала жаба гадюку",
+    "Маза фака долбаные ниггеры",
+    "Настя убери своего слоника",
+    "Настя убери своего слоника",
     "Даня сгоняй за сахором"
   ],
   "links": {
@@ -742,6 +746,13 @@
       "url": "https://cdn.modrinth.com/data/idMHQ4n2/versions/yyYvYfZI/CustomSkinLoader_Universal-15.1.jar",
       "sha1": "324e6921ecd576e44875981466e7f22170b6541a",
       "size": 222917
+    },
+    {
+      "name": "GraveStone Mod",
+      "file": "gravestone-forge-1.20.1-1.0.35.jar",
+      "url": "https://cdn.modrinth.com/data/RYtXKJPr/versions/q9kZE5Xo/gravestone-forge-1.20.1-1.0.35.jar",
+      "sha1": "9ec9da5da2a5884b6abff5f74a763a4f3e54fa38",
+      "size": 317181
     },
     {
       "name": "ServerOfflineAuth",
