@@ -45,7 +45,7 @@ struct Config {
     public_host: String,
     /// Порт встроенного сервера скинов (0 — не запускать)
     skin_port: u16,
-    /// Пробовать открыть порт в брандмауэре Windows (нужен запуск от администратора)
+    /// Windows: открыть порт в брандмауэре (нужен запуск от администратора). Linux: только подсказка про ufw
     open_firewall: bool,
 }
 
@@ -132,11 +132,8 @@ fn jvm_args(ram_mb: u32) -> String {
 // ---------- установка ----------
 
 async fn java_path(c: &reqwest::Client, base: &Path, rep: &Reporter) -> Result<PathBuf> {
-    if cfg!(windows) {
-        java::ensure_java(c, base, 17, rep).await
-    } else {
-        Ok(PathBuf::from("java")) // на Linux/macOS нужна установленная Java 17
-    }
+    // Java 17 скачивается сама и лежит рядом (runtime/java17), на Windows и на Linux
+    java::ensure_java(c, base, 17, rep).await
 }
 
 fn forge_args_file(server: &Path, mc: &str, forge: &str) -> PathBuf {
@@ -373,6 +370,10 @@ async fn network_help(cfg: &Config) {
                 say(&format!("Не удалось открыть порт {port} в брандмауэре (нужны права администратора). Запустите программу правой кнопкой → «От имени администратора» или откройте порт вручную (см. SERVER_RU.md)."));
             }
         }
+    }
+    if cfg!(target_os = "linux") && cfg.open_firewall {
+        let ports = if cfg.skin_port > 0 { format!("{} и {}", cfg.port, cfg.skin_port) } else { cfg.port.to_string() };
+        say(&format!("Linux: если включён брандмауэр, откройте TCP-порты {ports} (Ubuntu: sudo ufw allow {}/tcp).", cfg.port));
     }
     let host = if !cfg.public_host.is_empty() {
         Some(cfg.public_host.clone())

@@ -82,3 +82,84 @@
 - Мод входа `serverofflineauth` (Modrinth) заявлен для Forge 1.20.1 с командами `/register` и `/login`, но нужен ли он на стороне игроков, страница не говорит. Если игроки не смогут зайти с ошибкой про отсутствующий мод, скажите — добавлю его и в сборку для клиентов. Другой вариант в `auth_mod` — slug другого мода входа.
 - Некоторые моды могут падать на сервере. Тогда в логе будет их имя: добавьте часть названия файла в `"exclude": ["имя"]`.
 - Папка `backups` рядом с программой хранит копии мира (последние 12). Мир лежит в `server\world`.
+
+## Запуск на Linux
+
+Программа та же, просто Linux-сборка (`shadow-server-linux` в Actions → Build server), Java ставить не нужно: она скачается сама в `runtime/java17` (нужна команда `tar`, она есть почти везде). Сервер скинов встроен в программу и запускается на порту 8080. Для HTTPS используйте Caddy как обратный прокси; адрес лаунчера остаётся `https://skins.shadowintel.space`.
+
+```bash
+mkdir -p ~/shadow-server && cd ~/shadow-server
+# положите сюда shadow-server и shadow-server.json из архива
+chmod +x shadow-server
+nano shadow-server.json        # accept_eula: true, при желании ram_mb
+./shadow-server
+```
+
+Первый запуск ставит Java, Forge и моды (несколько минут). Консоль сервера открыта в этом же окне: команды вроде `op ник` или `say привет` вводятся прямо туда. Чтобы сервер жил после закрытия терминала, запускайте в `tmux`/`screen` (`tmux new -s mc`, потом `./shadow-server`, отключиться — `Ctrl+B`, затем `D`) или сделайте службу systemd.
+
+Порты: разрешите входящий TCP 25565 в панели файрвола хостера. Для скинов порт 8080 наружу открывать не нужно — к нему будет обращаться Caddy на том же VPS. Порты 80 и 443 должны быть доступны Caddy для HTTPS-сертификата. Если у вас настроен UFW, можно разрешить Minecraft командой `sudo ufw allow 25565/tcp`; если UFW не используется, ничего устанавливать не нужно. Проверить игровой порт: `ss -ltnp | grep 25565`.
+
+### HTTPS для встроенного сервера скинов на Linux
+
+В DNS создайте A-записи `mc.shadowintel.space` и `skins.shadowintel.space` на публичный IPv4 VPS. Установите Caddy (`sudo apt update && sudo apt install -y caddy`), затем создайте `/etc/caddy/Caddyfile`:
+
+```caddyfile
+skins.shadowintel.space {
+    reverse_proxy 127.0.0.1:8080
+}
+```
+
+Проверьте и перезагрузите Caddy: `sudo caddy validate --config /etc/caddy/Caddyfile`, затем `sudo systemctl reload caddy`. В файрволе хостера разрешите TCP 80 и 443. В конфиге лаунчера укажите `"skin_server": "https://skins.shadowintel.space"` и пересоберите лаунчер. Проверка: `curl -i https://skins.shadowintel.space/health` должна вернуть `200` и `ok`.
+
+### Запуск после перезагрузки через systemd
+
+После первого ручного запуска и проверки сервера остановите его командой `stop`. Создайте unit-файл `/etc/systemd/system/shadow-server.service`, заменив `ВАШ_ЛОГИН` на результат команды `whoami`:
+
+```ini
+[Unit]
+Description=Shadow Minecraft Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ВАШ_ЛОГИН
+WorkingDirectory=/home/ВАШ_ЛОГИН/shadow-server
+ExecStart=/home/ВАШ_ЛОГИН/shadow-server/shadow-server
+Restart=on-failure
+RestartSec=10
+StandardInput=null
+
+[Install]
+WantedBy=multi-user.target
+```
+
+Запустите: `sudo systemctl daemon-reload`, затем `sudo systemctl enable --now shadow-server`. Журнал: `sudo journalctl -u shadow-server -f`. Для ручной игровой команды используйте консольную сессию `tmux`; под systemd stdin закрыт.
+
+Сборка самому, если Actions неудобны:
+
+```bash
+sudo apt install -y build-essential pkg-config curl
+curl https://sh.rustup.rs -sSf | sh   # затем перезайти в терминал
+cd launcher-core && cargo build --release --bin shadow_server
+# готовый файл: launcher-core/target/release/shadow_server
+```
+
+Пример службы `/etc/systemd/system/shadow-server.service`:
+
+```ini
+[Unit]
+Description=Shadow Minecraft Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ВАШ_ПОЛЬЗОВАТЕЛЬ
+WorkingDirectory=/home/ВАШ_ПОЛЬЗОВАТЕЛЬ/shadow-server
+ExecStart=/home/ВАШ_ПОЛЬЗОВАТЕЛЬ/shadow-server/shadow-server
+Restart=on-failure
+StandardInput=null
+
+[Install]
+WantedBy=multi-user.target
+```
+Учтите: под systemd консоль сервера недоступна (stdin закрыт), поэтому для ручных команд удобнее tmux.

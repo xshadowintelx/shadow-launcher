@@ -12,12 +12,6 @@
   "backup_minutes": 60,
   "backups_keep": 12,
   "skin_port": 8080,
-  "tunnel": {
-    "enabled": false,
-    "host": "",
-    "user": "root",
-    "ssh_port": 22,
-    "key_path": "",
-    "remote_port": 25565
-  }
+  "public_host": "mc.shadowintel.space",
+  "open_firewall": true
 }
