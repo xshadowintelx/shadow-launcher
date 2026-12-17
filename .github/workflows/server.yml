@@ -1,0 +1,32 @@
+name: Build server
+
+# Ручной запуск: Actions -> Build server -> Run workflow.
+# Собирает shadow-server.exe — менеджер сервера Minecraft для Windows.
+on:
+  workflow_dispatch:
+  push:
+    tags: ["server-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build
+        working-directory: launcher-core
+        run: cargo build --release --bin shadow_server
+      - name: Collect files
+        shell: bash
+        run: |
+          mkdir out
+          cp launcher-core/target/release/shadow_server.exe out/shadow-server.exe
+          cp server-example/shadow-server.json out/shadow-server.json
+          cp SERVER_RU.md out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shadow-server
+          path: out/*

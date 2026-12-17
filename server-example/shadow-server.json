@@ -1,0 +1,22 @@
+{
+  "manifest_url": "https://raw.githubusercontent.com/xshadowintelx/shadow-launcher/main/manifest.json",
+  "accept_eula": false,
+  "ram_mb": 6144,
+  "port": 25565,
+  "motd": "Shadow Server",
+  "max_players": 10,
+  "view_distance": 8,
+  "simulation_distance": 6,
+  "auth_mod": "serverofflineauth",
+  "exclude": [],
+  "backup_minutes": 60,
+  "backups_keep": 12,
+  "tunnel": {
+    "enabled": false,
+    "host": "",
+    "user": "root",
+    "ssh_port": 22,
+    "key_path": "",
+    "remote_port": 25565
+  }
+}
