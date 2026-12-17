@@ -668,10 +668,10 @@
     },
     {
       "name": "Ambient Sounds",
-      "file": "AmbientSounds_FORGE_v6.3.12_mc1.20.1.jar",
-      "url": "https://cdn.modrinth.com/data/fM515JnW/versions/EzjT7FgT/AmbientSounds_FORGE_v6.3.12_mc1.20.1.jar",
-      "sha1": "1df48ac0981bac8c9abf7252262660a5212ea2e5",
-      "size": 53433581
+      "file": "AmbientSounds_FORGE_v6.4.0_mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/fM515JnW/versions/sppm54LG/AmbientSounds_FORGE_v6.4.0_mc1.20.1.jar",
+      "sha1": "2f9a0aad4421dbdb28b3c762a87a3cdace277764",
+      "size": 54517401
     },
     {
       "name": "Sound Physics Remastered",
@@ -752,10 +752,10 @@
     },
     {
       "name": "CreativeCore",
-      "file": "CreativeCore_FORGE_v2.12.42_mc1.20.1.jar",
-      "url": "https://cdn.modrinth.com/data/OsZiaDHq/versions/HGkNDl47/CreativeCore_FORGE_v2.12.42_mc1.20.1.jar",
-      "sha1": "1df289c0ac3ffb4b924eb73dc3d673af961479a8",
-      "size": 1144767
+      "file": "CreativeCore_FORGE_v2.12.43_mc1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/OsZiaDHq/versions/5A7bTvC2/CreativeCore_FORGE_v2.12.43_mc1.20.1.jar",
+      "sha1": "86858a1d66708b2b552acc80beb2c84993316057",
+      "size": 1144876
     },
     {
       "name": "Konkrete",
