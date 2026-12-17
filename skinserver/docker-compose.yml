@@ -1,8 +1,0 @@
-services:
-  skins:
-    build: .
-    restart: always
-    ports:
-      - "127.0.0.1:8080:8080"   # наружу выходит только через Caddy (https), напрямую не виден
-    volumes:
-      - ./data:/data
