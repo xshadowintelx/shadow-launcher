@@ -46,7 +46,8 @@ const Bg = (() => {
   const colors = new Array(NB).fill("#000");
 
   let W = 0, H = 0, dpr = 1, cols = 0, rows = 0, sw = 5, sh = 9;
-  let layerS, layerW, atlas, actx;
+  let layerS, layerW = null, atlas, actx;
+  let focused = true, baseDirty = true, canopyWT = -1, canopyFT = -1;
   let wT = 0, wTarget = 0, animated = true, t = 3, last = 0, frameNo = 0, force = true, lastK = -1, wasMoving = false;
   const FONT = (px, w = "") => `${w} ${px}px Consolas, "Cascadia Mono", "Courier New", monospace`;
 
@@ -147,9 +148,10 @@ const Bg = (() => {
     dots.seeded = bloom.seeded = true;
     ctx.save();
     const paint = (d, x, al) => {
-      ctx.globalAlpha = al;
       ctx.fillStyle = cold ? "#eaf6ff" : d.pink ? pal.petal : "#fff";
-      if (d.r > 1.5) { ctx.shadowBlur = 6; ctx.shadowColor = cold ? "rgba(170,225,255,.9)" : "rgba(255,200,220,.9)"; } else ctx.shadowBlur = 0;
+      // shadowBlur очень дорог для GPU — свечение крупных точек рисуем вторым, полупрозрачным кругом
+      if (d.r > 1.5) { ctx.globalAlpha = al * .22; ctx.beginPath(); ctx.arc(x, d.y, d.r * 3, 0, 6.2832); ctx.fill(); }
+      ctx.globalAlpha = al;
       ctx.beginPath(); ctx.arc(x, d.y, d.r, 0, 6.2832); ctx.fill();
     };
     for (let i = dots.length - 1; i >= 0; i--) {
@@ -168,47 +170,78 @@ const Bg = (() => {
     ctx.restore();
   }
 
+  // ---------- дерево: ~8000 клеток рисуются НЕ каждый кадр, а запекаются в два слоя ----------
+  // base = ствол + земля (меняется только при смене темы/палитры/размера),
+  // canopy = крона (перезапекается раз в ~0.45 с ради мерцания и во время зимнего перехода).
+  // Покачивание кроны — это 19 сдвигов горизонтальных полос готового слоя вместо 8000 drawImage.
+  let treeBase = null, treeCanopy = null, tX0 = 0, tY0 = 0;
+  const STRIP = 5;
+  const mkCanvas = (w, h) => { const c = document.createElement("canvas"); c.width = w; c.height = h; return c; };
+  function bakeTree(ft, canopyOnly) {
+    const cwd = CW * dpr, chd = CH * dpr, ncar = CHARS.length - 1;
+    const cx0 = treeCx0(), cy0 = treeCy0();
+    if (!canopyOnly) {
+      tX0 = Math.round(cx0 * cwd); tY0 = Math.round(cy0 * chd);
+      const w = Math.ceil(TCOLS * cwd + sw) + 2, h = Math.round((cy0 + TROWS) * chd) - tY0 + sh + 2;
+      treeBase = mkCanvas(w, h); treeCanopy = mkCanvas(w, h);
+    }
+    const gb = treeBase.getContext("2d"), gc = treeCanopy.getContext("2d");
+    if (!canopyOnly) gb.clearRect(0, 0, treeBase.width, treeBase.height);
+    gc.clearRect(0, 0, treeCanopy.width, treeCanopy.height);
+    for (let r = 0; r < TROWS; r++) {
+      const row = TCODE[r], cy = cy0 + r;
+      for (let c = 0; c < row.length; c++) {
+        const v = row[c]; if (v < 0) continue;
+        const cx = cx0 + c, tone = (v / LV) | 0; let lv = v % LV;
+        if (canopyOnly && tone !== 1) continue;
+        lv = Math.min(LV - 1, Math.round(tone === 1 ? lv * 1.6 + 2 : tone === 0 ? 8 + (lv > 7 ? 1 : 0) : lv * 1.7 + 4));
+        if (tone === 1) {
+          if (wT > 0 && hash(cx + 5, cy) < wT * .42) continue;                // зимой крона редеет
+          if (hash(cx * 3, cy + ft) < .05) lv = Math.min(LV - 1, lv + 2);     // мерцание
+          if (wT > 0) lv = Math.min(LV - 1, lv + Math.round(wT * 1.5));
+        }
+        const b = lv / (LV - 1);
+        const ci = tone === 0 ? ((hash(cx * 7, cy * 3) * ncar) | 0) : clamp(Math.round(b * ncar + (hash(cx, cy) - .5) * 2.4), 0, ncar);
+        (tone === 1 ? gc : gb).drawImage(atlas, ci * sw, (tone * LV + lv) * sh, sw, sh,
+          Math.round(cx * cwd) - tX0, Math.round(cy * chd) - tY0, sw, sh);
+      }
+    }
+  }
+  function drawTree() {
+    const ft = (t * 2.2) | 0;
+    if (baseDirty) { bakeTree(ft, false); baseDirty = false; canopyWT = wT; canopyFT = ft; }
+    else if (canopyWT !== wT || canopyFT !== ft) { bakeTree(ft, true); canopyWT = wT; canopyFT = ft; }
+    const chd = CH * dpr, cy0 = treeCy0(), w = treeCanopy.width;
+    ctx.drawImage(treeBase, tX0, tY0);
+    for (let r0 = 0; r0 < TROWS; r0 += STRIP) {
+      const r1 = Math.min(TROWS, r0 + STRIP), rm = (r0 + r1) / 2;
+      const sy0 = Math.round((cy0 + r0) * chd) - tY0;
+      const sy1 = r1 === TROWS ? treeCanopy.height : Math.round((cy0 + r1) * chd) - tY0;
+      const sway = animated ? Math.sin(t * .9 + rm * .07 + TCOLS / 2 * .018) * (.5 + 1.6 * (1 - rm / TROWS)) * dpr : 0;
+      ctx.drawImage(treeCanopy, 0, sy0, w, sy1 - sy0, tX0 + Math.round(sway), tY0 + sy0, w, sy1 - sy0);
+    }
+  }
+
   // ---------- кадр ----------
   function render(dt) {
-    if (Math.abs(wT - lastK) > .004) { buildAtlas(wT); lastK = wT; }
+    if (Math.abs(wT - lastK) > .004) { buildAtlas(wT); lastK = wT; baseDirty = true; }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, cv.width, cv.height);
     ctx.globalAlpha = 1; ctx.drawImage(layerS, 0, 0);
-    if (wT > .001) { ctx.globalAlpha = wT; ctx.drawImage(layerW, 0, 0); ctx.globalAlpha = 1; }
+    if (wT > .001 && layerW) { ctx.globalAlpha = wT; ctx.drawImage(layerW, 0, 0); ctx.globalAlpha = 1; }
 
-    {
-      const cwd = CW * dpr, chd = CH * dpr, ncar = CHARS.length - 1, ft = (t * 2.2) | 0;
-      const cx0 = treeCx0(), cy0 = treeCy0();
-      for (let r = 0; r < TROWS; r++) {
-        const row = TCODE[r], cy = cy0 + r;
-        for (let c = 0; c < row.length; c++) {
-          const v = row[c]; if (v < 0) continue;
-          const cx = cx0 + c, tone = (v / LV) | 0; let lv = v % LV;
-          lv = Math.min(LV - 1, Math.round(tone === 1 ? lv * 1.6 + 2 : tone === 0 ? 8 + (lv > 7 ? 1 : 0) : lv * 1.7 + 4));   // подъём яркости под образец
-          if (tone === 1) {
-            if (wT > 0 && hash(cx + 5, cy) < wT * .42) continue;                // зимой крона редеет
-            if (hash(cx * 3, cy + ft) < .05) lv = Math.min(LV - 1, lv + 2);     // мерцание
-            if (wT > 0) lv = Math.min(LV - 1, lv + Math.round(wT * 1.5));
-          }
-          const b = lv / (LV - 1);
-          const ci = tone === 0 ? ((hash(cx * 7, cy * 3) * ncar) | 0) : clamp(Math.round(b * ncar + (hash(cx, cy) - .5) * 2.4), 0, ncar);
-          // листва слегка покачивается: чем выше, тем сильнее (ствол и земля стоят на месте)
-          const sway = tone === 1 && animated ? Math.sin(t * .9 + r * .07 + c * .018) * (.5 + 1.6 * (1 - r / TROWS)) * dpr : 0;
-          ctx.drawImage(atlas, ci * sw, (tone * LV + lv) * sh, sw, sh, Math.round(cx * cwd + sway), Math.round(cy * chd), sw, sh);
-        }
-      }
-    }
+    drawTree();
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     if (animated) drawDots(dt);
   }
 
   function frame(ts) {
     requestAnimationFrame(frame);
-    if (document.hidden) return;
+    if (document.hidden || !focused) return;   // окно свёрнуто или в фоне (например, запущена игра) — iGPU не трогаем
     const ms = ts - last;
     const moving = Math.abs(wT - wTarget) > .001;
     if (!animated && !moving && !wasMoving && !force) return;
-    if (ms < 33) return;                       // ~30 кадров/с
+    if (ms < 30) return;                       // ~30 кадров/с
     last = ts; frameNo++;
     const dt = Math.min(ms / 16.67, 3);
     if (animated) t += ms / 1000;
@@ -220,27 +253,29 @@ const Bg = (() => {
   }
 
   function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);   // выше 1.5 для ASCII-текстуры нет смысла, а площадь растёт x1.8
     W = innerWidth; H = innerHeight;
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     cols = Math.ceil(W / CW); rows = Math.ceil(H / CH);
     sw = Math.ceil(CW * dpr); sh = Math.ceil(CH * dpr);
     atlas = document.createElement("canvas"); atlas.width = CHARS.length * sw; atlas.height = 3 * LV * sh; actx = atlas.getContext("2d");
-    layerS = makeLayer(0); layerW = makeLayer(1);
-    lastK = -1; force = true;
+    layerS = makeLayer(0); layerW = (wTarget > 0 || wT > 0) ? makeLayer(1) : null;   // зимний слой — только когда он нужен
+    lastK = -1; force = true; baseDirty = true;
   }
 
   TONES.S[1] = pal.canopy; TONES.S[2] = pal.ground;
+  addEventListener("blur", () => { focused = false; });
+  addEventListener("focus", () => { focused = true; last = performance.now(); });
   addEventListener("resize", () => { clearTimeout(resize.tm); resize.tm = setTimeout(resize, 150); });
   resize(); requestAnimationFrame(frame);
 
   return {
-    setWinter(on, instant) { wTarget = on ? 1 : 0; if (instant) { wT = wTarget; lastK = -1; dots = []; bloom = []; } force = true; },
+    setWinter(on, instant) { wTarget = on ? 1 : 0; if (on && !layerW && W) layerW = makeLayer(1); if (instant) { wT = wTarget; lastK = -1; dots = []; bloom = []; } force = true; },
     setAnimated(on) { animated = on; force = true; },
     setPalette(name) {
       pal = PALETTES[name] || PALETTES.sakura;
       TONES.S[1] = pal.canopy; TONES.S[2] = pal.ground; PAL_S = pal.tex;
-      if (W) { layerS = makeLayer(0); lastK = -1; force = true; }
+      if (W) { layerS = makeLayer(0); lastK = -1; force = true; baseDirty = true; }
     },
   };
 })();

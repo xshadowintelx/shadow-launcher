@@ -1,6 +1,6 @@
 //! Поиск и подбор модов на CurseForge (нужен API-ключ с console.curseforge.com).
 //! Ключ берётся: 1) вшит при сборке из секрета GitHub CURSEFORGE_API_KEY, 2) переменная окружения,
-//! 3) файл %APPDATA%\SakuraLauncher\curseforge.key.
+//! 3) файл %APPDATA%\ShadowLauncher\curseforge.key.
 
 use crate::manifest::ModEntry;
 use crate::modrinth::{ModHit, Resolved, ResolvedMod};
@@ -44,7 +44,7 @@ fn client(key: &str) -> Result<reqwest::Client> {
     let mut h = reqwest::header::HeaderMap::new();
     h.insert("x-api-key", reqwest::header::HeaderValue::from_str(key)?);
     h.insert(reqwest::header::ACCEPT, "application/json".parse()?);
-    Ok(reqwest::Client::builder().user_agent("SakuraLauncher/0.3").default_headers(h).timeout(std::time::Duration::from_secs(30)).build()?)
+    Ok(reqwest::Client::builder().user_agent("ShadowLauncher/0.3").default_headers(h).timeout(std::time::Duration::from_secs(30)).build()?)
 }
 
 #[derive(Deserialize)]
@@ -62,6 +62,10 @@ struct CfMod {
     #[serde(default)]
     authors: Vec<Author>,
     slug: Option<String>,
+    #[serde(default)]
+    screenshots: Vec<Shot>,
+    #[serde(default)]
+    categories: Vec<CfCat>,
     #[serde(rename = "allowModDistribution")]
     allow_distribution: Option<bool>,
 }
@@ -69,6 +73,14 @@ struct CfMod {
 struct Logo {
     #[serde(rename = "thumbnailUrl")]
     thumbnail_url: Option<String>,
+}
+#[derive(Deserialize)]
+struct Shot {
+    url: String,
+}
+#[derive(Deserialize)]
+struct CfCat {
+    name: String,
 }
 #[derive(Deserialize)]
 struct Author {
@@ -103,6 +115,68 @@ struct CfDep {
     mod_id: u64,
     #[serde(rename = "relationType")]
     relation_type: u32,
+}
+
+/// HTML описания CurseForge -> простой текст с абзацами
+pub fn html_to_text(h: &str) -> String {
+    let mut out = String::new();
+    let mut tag = String::new();
+    let mut in_tag = false;
+    for c in h.chars() {
+        if in_tag {
+            if c == '>' {
+                in_tag = false;
+                let t = tag.trim_start_matches('/').split_whitespace().next().unwrap_or("").to_ascii_lowercase();
+                if matches!(t.as_str(), "p" | "br" | "div" | "li" | "h1" | "h2" | "h3" | "h4" | "tr") {
+                    out.push('\n');
+                }
+                tag.clear();
+            } else {
+                tag.push(c);
+            }
+        } else if c == '<' {
+            in_tag = true;
+        } else {
+            out.push(c);
+        }
+    }
+    let out = out.replace("&nbsp;", " ").replace("&amp;", "&").replace("&lt;", "<").replace("&gt;", ">").replace("&quot;", "\"").replace("&#39;", "'");
+    let mut res = String::new();
+    let mut blank = 0;
+    for l in out.lines() {
+        let l = l.trim();
+        if l.is_empty() {
+            blank += 1;
+            if blank > 1 {
+                continue;
+            }
+        } else {
+            blank = 0;
+        }
+        res.push_str(l);
+        res.push('\n');
+    }
+    res.trim().to_string()
+}
+
+pub async fn details(id: &str) -> Result<crate::modrinth::ModDetails> {
+    let Some(key) = api_key() else { bail!("Нет ключа CurseForge") };
+    let id: u64 = id.parse().map_err(|_| anyhow::anyhow!("Неверный id мода"))?;
+    let c = client(&key)?;
+    let m: Data<CfMod> = c.get(format!("{API}/mods/{id}")).send().await?.error_for_status()?.json().await?;
+    let m = m.data;
+    let body = match c.get(format!("{API}/mods/{id}/description")).send().await {
+        Ok(r) => r.json::<Data<String>>().await.map(|d| html_to_text(&d.data)).unwrap_or_default(),
+        Err(_) => String::new(),
+    };
+    Ok(crate::modrinth::ModDetails {
+        title: m.name,
+        summary: m.summary.unwrap_or_default(),
+        body,
+        images: m.screenshots.into_iter().map(|s| s.url).filter(|u| u.starts_with("https://")).take(8).collect(),
+        downloads: m.download_count as u64,
+        categories: m.categories.into_iter().map(|c| c.name).collect(),
+    })
 }
 
 pub async fn search(query: &str, mc: &str, loader: &str, offset: u32) -> Result<Vec<ModHit>> {
@@ -224,5 +298,14 @@ mod tests {
     fn cdn_fallback() {
         assert_eq!(file_url(&file(4567890, "x.jar", 1, "", None)), "https://edge.forgecdn.net/files/4567/890/x.jar");
         assert_eq!(file_url(&file(1, "x.jar", 1, "", Some("https://z/x.jar"))), "https://z/x.jar");
+    }
+}
+
+#[cfg(test)]
+mod html_tests {
+    #[test]
+    fn strips_html() {
+        let t = super::html_to_text("<h2>Title</h2><p>Hello &amp; <b>world</b></p><ul><li>a</li><li>b</li></ul><img src=x>");
+        assert_eq!(t, "Title\n\nHello & world\n\na\n\nb");
     }
 }

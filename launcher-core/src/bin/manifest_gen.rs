@@ -158,7 +158,7 @@ async fn main() -> anyhow::Result<()> {
     let mut m: Manifest = serde_json::from_slice(&std::fs::read(format!("{pack}/pack.json"))?)?;
     let wishes: Vec<ModWish> = serde_json::from_slice(&std::fs::read(format!("{pack}/mods.json"))?)?;
     let c = reqwest::Client::builder()
-        .user_agent("SakuraLauncher-manifest/0.2 (github actions)")
+        .user_agent("ShadowLauncher-manifest/0.2 (github actions)")
         .build()?;
 
     let mut failed = Vec::new();

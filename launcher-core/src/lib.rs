@@ -1,4 +1,4 @@
-//! Ядро лаунчера Sakura: установка и запуск сборки без лицензии (по нику).
+//! Ядро shadow-launcher: установка и запуск сборки без лицензии (по нику).
 
 pub mod forge;
 pub mod gpu;
@@ -50,6 +50,8 @@ pub struct Settings {
     pub palette: String,
     /// Выбранный скин (id из библиотеки скинов), пусто — без скина
     pub skin: String,
+    /// Секрет игрока для сервера скинов (создаётся сам, показывать никому не нужно)
+    pub skin_token: String,
 }
 
 impl Default for Settings {
@@ -63,12 +65,13 @@ impl Default for Settings {
             animated: true,
             palette: "sakura".into(),
             skin: String::new(),
+            skin_token: String::new(),
         }
     }
 }
 
 pub fn app_dir() -> PathBuf {
-    dirs::data_dir().unwrap_or_else(|| PathBuf::from(".")).join("SakuraLauncher")
+    dirs::data_dir().unwrap_or_else(|| PathBuf::from(".")).join("ShadowLauncher")
 }
 
 /// Папка игры: тут mods, saves, libraries, assets и т.д.
@@ -81,6 +84,29 @@ pub fn load_settings() -> Settings {
         .ok()
         .and_then(|d| serde_json::from_slice(&d).ok())
         .unwrap_or_default()
+}
+
+/// Случайный секрет (32 hex-символа): RandomState берёт случайность у ОС, плюс время и счётчик
+pub fn new_token() -> String {
+    use std::hash::{BuildHasher, Hasher};
+    let mut out = String::new();
+    for i in 0..2u64 {
+        let mut h = std::collections::hash_map::RandomState::new().build_hasher();
+        h.write_u64(i);
+        h.write_u128(std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_nanos()).unwrap_or(0));
+        out.push_str(&format!("{:016x}", h.finish()));
+    }
+    out
+}
+
+/// Загрузить настройки и, если секрета для сервера скинов ещё нет, создать и сохранить его
+pub fn load_settings_with_token() -> Settings {
+    let mut s = load_settings();
+    if s.skin_token.len() < 32 {
+        s.skin_token = new_token();
+        let _ = save_settings(&s);
+    }
+    s
 }
 
 pub fn save_settings(s: &Settings) -> Result<()> {
@@ -113,7 +139,7 @@ pub async fn fetch_manifest(url: &str) -> Result<(Manifest, bool)> {
 }
 
 pub fn installed_version() -> Option<String> {
-    let d = std::fs::read(game_dir().join(".sakura-state.json")).ok()?;
+    let d = std::fs::read(game_dir().join(".shadow-state.json")).ok()?;
     let v: serde_json::Value = serde_json::from_slice(&d).ok()?;
     v.get("version")?.as_str().map(String::from)
 }
@@ -142,7 +168,7 @@ pub async fn install(m: &Manifest, strict: bool, rep: &Reporter) -> Result<Insta
     sync_files(&c, &root, m).await?;
 
     let state = serde_json::json!({ "version": m.version });
-    tokio::fs::write(root.join(".sakura-state.json"), serde_json::to_vec(&state)?).await?;
+    tokio::fs::write(root.join(".shadow-state.json"), serde_json::to_vec(&state)?).await?;
     Ok(Installed { java, forge_id })
 }
 
@@ -165,7 +191,7 @@ async fn sync_mods(c: &reqwest::Client, root: &Path, mods: &[manifest::ModEntry]
     .context("ошибка при установке модов")?;
 
     // удаляем моды, которые раньше ставил лаунчер, а в новой версии их уже нет
-    let state = root.join(".sakura-managed-mods.json");
+    let state = root.join(".shadow-managed-mods.json");
     let prev: Vec<String> = std::fs::read(&state)
         .ok()
         .and_then(|d| serde_json::from_slice(&d).ok())

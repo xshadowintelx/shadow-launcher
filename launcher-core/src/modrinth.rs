@@ -19,6 +19,18 @@ pub struct ModHit {
     pub author: String,
 }
 
+/// Подробности о моде для окна с описанием
+#[derive(Serialize, Deserialize, Clone, Debug, Default)]
+pub struct ModDetails {
+    pub title: String,
+    pub summary: String,
+    /// Текст описания (Modrinth — markdown, CurseForge — уже очищенный текст)
+    pub body: String,
+    pub images: Vec<String>,
+    pub downloads: u64,
+    pub categories: Vec<String>,
+}
+
 #[derive(Deserialize)]
 struct SearchResp {
     hits: Vec<ModHit>,
@@ -55,6 +67,46 @@ pub async fn search(query: &str, mc: &str, loader: &str, offset: u32) -> Result<
         .await?;
     // id получает приставку источника: так лаунчер отличает моды Modrinth от CurseForge
     Ok(r.hits.into_iter().map(|mut h| { h.project_id = format!("mr:{}", h.project_id); h }).collect())
+}
+
+#[derive(Deserialize)]
+struct FullProject {
+    #[serde(default)]
+    title: String,
+    #[serde(default)]
+    description: String,
+    #[serde(default)]
+    body: String,
+    #[serde(default)]
+    downloads: u64,
+    #[serde(default)]
+    categories: Vec<String>,
+    #[serde(default)]
+    gallery: Vec<GalleryImg>,
+}
+#[derive(Deserialize)]
+struct GalleryImg {
+    url: String,
+    #[serde(default)]
+    featured: bool,
+}
+
+/// Описание и скриншоты мода (raw id без приставки)
+pub async fn details(id: &str) -> Result<ModDetails> {
+    if id.is_empty() || !id.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') {
+        bail!("Неверный id мода");
+    }
+    let p: FullProject = net::client().get(format!("{API}/project/{id}")).send().await?.error_for_status()?.json().await?;
+    let mut g = p.gallery;
+    g.sort_by_key(|x| !x.featured);
+    Ok(ModDetails {
+        title: p.title,
+        summary: p.description,
+        body: p.body,
+        images: g.into_iter().map(|x| x.url).filter(|u| u.starts_with("https://")).take(8).collect(),
+        downloads: p.downloads,
+        categories: p.categories,
+    })
 }
 
 #[derive(Deserialize, Clone)]

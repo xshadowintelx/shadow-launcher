@@ -1,5 +1,5 @@
 {
-  "name": "sakura-launcher",
+  "name": "shadow-launcher",
   "version": "0.2.0",
   "private": true,
   "scripts": { "tauri": "tauri" },

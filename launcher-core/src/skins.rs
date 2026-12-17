@@ -1,7 +1,9 @@
 //! Локальные скины. В игре их показывает мод CustomSkinLoader:
 //!  • свой скин лежит в `CustomSkinLoader/LocalSkin/skins/<ник>.png` — игрок видит его у себя;
 //!  • скины друзей мод берёт по нику с GitHub (`skins/<ник>.png` в репозитории сборки),
-//!    поэтому все, у кого стоит лаунчер, видят скины друг друга без лицензии.
+//!    поэтому все, у кого стоит лаунчер, видят скины друг друга без лицензии;
+//!  • если задан сервер скинов (skin_server), лаунчер сам загружает туда скин игрока,
+//!    а мод берёт скины друзей оттуда — вручную ничего отправлять не нужно.
 
 use crate::{app_dir, game_dir, Settings};
 use anyhow::{bail, Context, Result};
@@ -150,6 +152,46 @@ pub fn apply(s: &Settings, friends_base: &str) -> Result<()> {
     Ok(())
 }
 
+/// Адрес для PUT/GET скина на сервере: https://хост/skins/<ник>.png
+fn server_url(server: &str, nick: &str) -> Result<String> {
+    let base = server.trim().trim_end_matches('/');
+    if !base.starts_with("http") || nick.is_empty() || !nick.chars().all(|c| c.is_ascii_alphanumeric() || c == '_') {
+        bail!("Неверный адрес сервера скинов или ник");
+    }
+    Ok(format!("{base}/skins/{nick}.png"))
+}
+
+/// База для CustomSkinLoader: «https://хост/skins/»
+pub fn server_base(server: &str) -> String {
+    let b = server.trim().trim_end_matches('/');
+    if b.starts_with("http") { format!("{b}/skins/") } else { String::new() }
+}
+
+/// Загружает выбранный скин на сервер скинов. Без выбранного скина — удаляет с сервера.
+pub async fn sync_server(s: &Settings, server: &str) -> Result<()> {
+    if server.trim().is_empty() {
+        return Ok(());
+    }
+    let url = server_url(server, &s.nickname)?;
+    let c = crate::net::client();
+    let resp = if safe_id(&s.skin) && skins_dir().join(format!("{}.png", s.skin)).exists() {
+        let png = std::fs::read(skins_dir().join(format!("{}.png", s.skin)))?;
+        validate_png(&png)?;
+        c.put(&url).header("X-Token", &s.skin_token).header("Content-Type", "image/png").body(png).send().await
+    } else {
+        c.delete(&url).header("X-Token", &s.skin_token).send().await
+    }
+    .context("сервер скинов не отвечает")?;
+    let st = resp.status();
+    if st == reqwest::StatusCode::FORBIDDEN {
+        bail!("Ник «{}» уже занят на сервере скинов другим игроком", s.nickname);
+    }
+    if !st.is_success() && st != reqwest::StatusCode::NOT_FOUND {
+        bail!("Сервер скинов вернул ошибку {st}");
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -172,6 +214,19 @@ mod tests {
         let c = csl_config("https://x.y/skins/");
         assert_eq!(c["loadlist"].as_array().unwrap().len(), 3);
         assert_eq!(csl_config("")["loadlist"].as_array().unwrap().len(), 2);
+    }
+    #[test]
+    fn server_urls() {
+        assert_eq!(server_url("https://s.example/", "Steve_1").unwrap(), "https://s.example/skins/Steve_1.png");
+        assert!(server_url("https://s.example", "../x").is_err());
+        assert_eq!(server_base("https://s.example/"), "https://s.example/skins/");
+        assert_eq!(server_base(""), "");
+    }
+    #[test]
+    fn token_is_random() {
+        let (a, b) = (crate::new_token(), crate::new_token());
+        assert_eq!(a.len(), 32);
+        assert_ne!(a, b);
     }
     #[test]
     fn ids() {

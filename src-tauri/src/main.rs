@@ -12,6 +12,9 @@ const CONFIG: &str = include_str!("../launcher-config.json");
 #[derive(serde::Deserialize)]
 struct Config {
     manifest_url: String,
+    /// Адрес сервера скинов (необязательно). Пусто — скины друзей берутся из папки skins/ на GitHub.
+    #[serde(default)]
+    skin_server: String,
 }
 
 #[derive(Default)]
@@ -26,6 +29,16 @@ struct PackInfo {
 
 fn manifest_url() -> String {
     serde_json::from_str::<Config>(CONFIG).map(|c| c.manifest_url).unwrap_or_default()
+}
+
+fn skin_server() -> String {
+    serde_json::from_str::<Config>(CONFIG).map(|c| c.skin_server).unwrap_or_default()
+}
+
+/// Откуда мод берёт скины друзей: свой сервер, а если его нет — папка skins/ на GitHub
+fn skins_base() -> String {
+    let b = lc::skins::server_base(&skin_server());
+    if b.is_empty() { friends_skins_url() } else { b }
 }
 
 /// Адрес папки skins/ рядом с manifest.json в репозитории — оттуда мод берёт скины друзей
@@ -63,8 +76,11 @@ async fn run_install(app: AppHandle, settings: lc::Settings, launch: bool) -> Re
         return Ok(());
     }
     lc::report(&rep, "launch", "Готовлю скин…", 0, 0);
-    if let Err(e) = lc::skins::apply(&settings, &friends_skins_url()) {
+    if let Err(e) = lc::skins::apply(&settings, &skins_base()) {
         eprintln!("скин не применён: {e:#}");
+    }
+    if let Err(e) = lc::skins::sync_server(&lc::load_settings_with_token(), &skin_server()).await {
+        eprintln!("скин не загружен на сервер: {e:#}");
     }
     lc::report(&rep, "launch", "Запускаю игру…", 0, 0);
     let mut child = lc::launch_game(&settings, &manifest, &inst).map_err(|e| format!("{e:#}"))?;
@@ -85,6 +101,7 @@ fn save_settings(settings: lc::Settings) -> Result<(), String> {
     if s.palette.is_empty() || s.palette.len() > 20 || !s.palette.chars().all(|c| c.is_ascii_alphanumeric()) {
         s.palette = "sakura".into();
     }
+    s.skin_token = lc::load_settings_with_token().skin_token; // секрет живёт только в файле настроек
     lc::save_settings(&s).map_err(|e| format!("{e:#}"))
 }
 
@@ -102,6 +119,11 @@ async fn mods_resolve(ids: Vec<String>, mc: String, loader: String) -> Result<lc
 #[tauri::command]
 fn cf_available() -> bool {
     lc::curseforge::available()
+}
+
+#[tauri::command]
+async fn mod_details(id: String) -> Result<lc::modrinth::ModDetails, String> {
+    lc::mods::details(&id).await.map_err(|e| format!("{e:#}"))
 }
 
 #[tauri::command]
@@ -189,13 +211,27 @@ fn skin_delete(id: String) -> Result<(), String> {
     Ok(())
 }
 
+/// Есть ли свой сервер скинов (тогда ничего отправлять вручную не нужно)
+#[tauri::command]
+fn skin_server_on() -> bool {
+    !lc::skins::server_base(&skin_server()).is_empty()
+}
+
 /// Выбрать скин (пустой id — снять). Сразу кладём его в папку игры под текущий ник.
 #[tauri::command]
-fn skin_select(id: String) -> Result<(), String> {
-    let mut s = lc::load_settings();
+async fn skin_select(id: String) -> Result<String, String> {
+    let mut s = lc::load_settings_with_token();
     s.skin = id;
     lc::save_settings(&s).map_err(|e| format!("{e:#}"))?;
-    lc::skins::apply(&s, &friends_skins_url()).map_err(|e| format!("{e:#}"))
+    lc::skins::apply(&s, &skins_base()).map_err(|e| format!("{e:#}"))?;
+    if skin_server().trim().is_empty() {
+        return Ok(String::new());
+    }
+    // загрузка на сервер: если не вышла, скин всё равно работает у самого игрока
+    match lc::skins::sync_server(&s, &skin_server()).await {
+        Ok(()) => Ok("server".into()),
+        Err(e) => Ok(format!("{e:#}")),
+    }
 }
 
 #[tauri::command]
@@ -258,8 +294,8 @@ fn main() {
         .manage(Busy::default())
         .invoke_handler(tauri::generate_handler![
             get_settings, save_settings, pack_info, play, repair, open_game_folder, open_url,
-            mods_search, mods_resolve, cf_available, mc_versions, pack_play, open_pack_folder, pack_save, pack_list, pack_delete,
-            skin_list, skin_get, skin_add, skin_delete, skin_select, open_share_folder
+            mods_search, mod_details, mods_resolve, cf_available, mc_versions, pack_play, open_pack_folder, pack_save, pack_list, pack_delete,
+            skin_list, skin_get, skin_add, skin_delete, skin_select, skin_server_on, open_share_folder
         ])
         .run(tauri::generate_context!())
         .expect("ошибка запуска лаунчера");

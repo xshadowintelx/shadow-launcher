@@ -66,7 +66,7 @@ $("themeBtn").addEventListener("click", () => { applyTheme(settings.theme === "w
 $("optWinter").addEventListener("change", (e) => { applyTheme(e.target.checked ? "winter" : "sakura"); save(); });
 $("optAdv").addEventListener("change", (e) => { applyAdvanced(e.target.checked); save(); });
 $("optGpu").addEventListener("change", (e) => { settings.use_dgpu = e.target.checked; save(); });
-$("optAnim").addEventListener("change", (e) => { settings.animated = e.target.checked; Bg.setAnimated(e.target.checked); save(); });
+$("optAnim").addEventListener("change", (e) => { settings.animated = e.target.checked; Bg.setAnimated(e.target.checked); document.documentElement.classList.toggle("calm", !e.target.checked); save(); });
 const ramLabel = (mb) => (mb / 1024).toFixed(mb % 1024 ? 1 : 0) + " ГБ";
 $("ram").addEventListener("input", () => { settings.ram_mb = +$("ram").value; $("ramVal").textContent = ramLabel(settings.ram_mb); save(); });
 
@@ -174,7 +174,7 @@ async function loadInfo() {
   $("nick").value = settings.nickname === "Player" ? "" : settings.nickname;
   $("ram").value = settings.ram_mb; $("ramVal").textContent = ramLabel(settings.ram_mb);
   $("optGpu").checked = settings.use_dgpu; $("optAnim").checked = settings.animated;
-  Bg.setAnimated(settings.animated && !reduceMotion);
+  Bg.setAnimated(settings.animated && !reduceMotion); document.documentElement.classList.toggle("calm", !(settings.animated && !reduceMotion));
   applyPalette(settings.palette); applyTheme(settings.theme, true); applyAdvanced(settings.advanced);
   initSkins(); initPacks();
   loadInfo();
@@ -253,10 +253,15 @@ async function getSkinImg(id) {
 async function refreshSkins() { try { skinList = (await invoke("skin_list")) || []; } catch (_) { skinList = []; } await renderSkins(); }
 async function selectSkin(id) {
   skinMsg("");
-  try { await invoke("skin_select", { id }); settings.skin = id; skinMsg(""); await renderSkins(); }
+  try {
+    const r = await invoke("skin_select", { id }); settings.skin = id; skinMsg(""); await renderSkins();
+    if (r === "server") skinMsg(id ? "Скин загружен на сервер — друзья увидят его." : "Скин убран.");
+    else if (r) skinMsg("Скин выбран, но на сервер не загрузился: " + r);
+  }
   catch (e) { skinMsg(String(e)); }
 }
 function initSkins() {
+  invoke("skin_server_on").then((on) => { $("skinAuto").hidden = !on; $("skinManual").hidden = !!on; }).catch(() => {});
   $("skinAdd").onclick = () => $("skinFile").click();
   $("skinClear").onclick = () => selectSkin("");
   $("skinShare").onclick = () => invoke("open_share_folder").catch((e) => skinMsg(String(e)));
@@ -282,6 +287,7 @@ function initSkins() {
 const pk = { source: "modrinth", loader: "forge", offset: 0, query: "", picked: [], resolved: [], timer: 0, token: 0 };
 const fmtNum = (n) => (n >= 1e6 ? (n / 1e6).toFixed(1) + " млн" : n >= 1e3 ? Math.round(n / 1e3) + " тыс" : String(n));
 const pkMc = () => $("pkMc").value.trim();
+
 function pkMsg(t, ok) { const m = $("pkMsg"); m.textContent = t || ""; m.classList.toggle("ok", !!ok); }
 
 async function pkLoad(more) {
@@ -312,9 +318,50 @@ function pkCard(h) {
   tx.append(b, s, em);
   const plus = document.createElement("button"); plus.className = "plus"; plus.textContent = d.classList.contains("on") ? "✓" : "+";
   plus.title = "Добавить вместе с зависимостями";
-  plus.onclick = () => pkToggle(h, d, plus);
+  plus.onclick = (e) => { e.stopPropagation(); pkToggle(h, d, plus); };
+  d.onclick = () => pkDetails(h, d, plus);
   d.append(img, tx, plus); return d;
 }
+// ---- окно с описанием мода ----
+const esc = (t) => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+// очень простой и безопасный markdown: всё экранируется, ссылок и картинок нет
+function miniMd(src) {
+  src = src.replace(/<[^>]*>/g, " ").replace(/!\[[^\]]*\]\([^)]*\)/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1");
+  if (src.length > 2500) src = src.slice(0, 2500) + "…";
+  const inline = (t) => esc(t).replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/`([^`]+)`/g, "<b>$1</b>");
+  let html = "", list = false;
+  for (const raw of src.split("\n")) {
+    const l = raw.trim();
+    const li = l.match(/^[-*+]\s+(.*)/);
+    if (li) { if (!list) { html += "<ul>"; list = true; } html += "<li>" + inline(li[1]) + "</li>"; continue; }
+    if (list) { html += "</ul>"; list = false; }
+    const h = l.match(/^#{1,6}\s+(.*)/);
+    if (h) html += "<h4>" + inline(h[1]) + "</h4>";
+    else if (l) html += "<p>" + inline(l) + "</p>";
+  }
+  return html + (list ? "</ul>" : "");
+}
+let mdTok = 0;
+function pkDetails(h, card, plus) {
+  const my = ++mdTok, m = $("modal");
+  $("mdTitle").textContent = h.title; $("mdMeta").textContent = "⬇ " + fmtNum(h.downloads) + (h.author ? " · " + h.author : "");
+  if (h.icon_url) $("mdIcon").src = h.icon_url; else $("mdIcon").removeAttribute("src");
+  $("mdShots").innerHTML = ""; $("mdBody").textContent = "Загружаю…";
+  const upd = () => { $("mdAdd").textContent = card.classList.contains("on") ? "Убрать из сборки" : "Добавить в сборку"; };
+  upd(); m.hidden = false;
+  $("mdAdd").onclick = async () => { $("mdAdd").disabled = true; await pkToggle(h, card, plus); $("mdAdd").disabled = false; upd(); };
+  invoke("mod_details", { id: h.project_id }).then((d) => {
+    if (my !== mdTok) return;
+    if (d.categories && d.categories.length) $("mdMeta").textContent += " · " + d.categories.slice(0, 4).join(", ");
+    for (const u of d.images || []) { const i = document.createElement("img"); i.src = u; i.loading = "lazy"; $("mdShots").append(i); }
+    const txt = (d.body || "").trim() || d.summary || "Описания нет.";
+    $("mdBody").innerHTML = miniMd(txt.length < 40 && d.summary ? d.summary + "\n" + txt : txt);
+  }).catch((e) => { if (my === mdTok) $("mdBody").textContent = h.description + "\n\n(Подробности не загрузились: " + e + ")"; });
+}
+$("mdClose").onclick = () => { $("modal").hidden = true; mdTok++; };
+$("modal").addEventListener("click", (e) => { if (e.target.id === "modal") { $("modal").hidden = true; mdTok++; } });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { $("modal").hidden = true; mdTok++; } });
+
 async function pkToggle(h, card, btn) {
   pkMsg("");
   const i = pk.picked.findIndex((p) => p.id === h.project_id);
@@ -376,7 +423,14 @@ function initPacks() {
   $("pkSource").querySelectorAll("button").forEach((b) => b.onclick = () => {
     $("pkSource").querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b)); pk.source = b.dataset.s; pkReset();
   });
-  invoke("mc_versions").then((v) => { if (v && v.length) $("mcList").innerHTML = v.slice(0, 40).map((x) => `<option value="${x}">`).join(""); }).catch(() => {});
+  invoke("mc_versions").then((v) => {
+    const ok = (v || []).filter((x) => { const m = x.split("."); return m[0] === "1" && +m[1] >= 17; }).slice(0, 40);
+    if (!ok.length) return;
+    const cur = $("pkMc").value;
+    $("pkMc").innerHTML = ok.map((x) => `<option>${x}</option>`).join("");
+    $("pkMc").value = ok.includes(cur) ? cur : ok[0];
+    if ($("pkMc").value !== cur) pkReset();
+  }).catch(() => {});
   $("pkSearch").addEventListener("input", () => { clearTimeout(pk.timer); pk.timer = setTimeout(() => { pk.query = $("pkSearch").value.trim(); pkLoad(false); }, 420); });
   $("pkMore").onclick = () => pkLoad(true);
   $("pkCreate").onclick = async () => {

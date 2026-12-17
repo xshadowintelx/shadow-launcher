@@ -9,7 +9,7 @@ use std::time::Duration;
 
 pub fn client() -> reqwest::Client {
     reqwest::Client::builder()
-        .user_agent("SakuraLauncher/0.1")
+        .user_agent("ShadowLauncher/0.1")
         .connect_timeout(Duration::from_secs(20))
         .timeout(Duration::from_secs(900))
         .build()

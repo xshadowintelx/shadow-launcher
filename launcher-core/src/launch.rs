@@ -90,7 +90,7 @@ pub fn build_args(opt: &LaunchOptions, merged: &VersionJson, jar: &Path) -> Resu
     vars.insert("library_directory", lib_dir.display().to_string());
     vars.insert("classpath_separator", ";".into());
     vars.insert("natives_directory", natives.display().to_string());
-    vars.insert("launcher_name", "SakuraLauncher".into());
+    vars.insert("launcher_name", "ShadowLauncher".into());
     vars.insert("launcher_version", "0.1".into());
     vars.insert("classpath", cp.join(";"));
 

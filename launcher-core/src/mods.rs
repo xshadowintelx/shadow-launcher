@@ -1,6 +1,6 @@
 //! Единый вход для поиска и подбора модов: Modrinth («mr:») и CurseForge («cf:»).
 
-use crate::modrinth::{self, ModHit, Resolved};
+use crate::modrinth::{self, ModDetails, ModHit, Resolved};
 use crate::curseforge;
 use anyhow::{bail, Result};
 
@@ -40,4 +40,15 @@ pub async fn resolve(ids: &[String], mc: &str, loader: &str) -> Result<Resolved>
         }
     }
     Ok(out)
+}
+
+/// Описание и скриншоты мода по id с приставкой «mr:» / «cf:»
+pub async fn details(id: &str) -> Result<ModDetails> {
+    if let Some(x) = id.strip_prefix("mr:") {
+        modrinth::details(x).await
+    } else if let Some(x) = id.strip_prefix("cf:") {
+        curseforge::details(x).await
+    } else {
+        bail!("Неизвестный источник")
+    }
 }
