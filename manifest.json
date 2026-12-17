@@ -755,6 +755,27 @@
       "size": 553523
     },
     {
+      "name": "BadOptimizations",
+      "file": "BadOptimizations-3.0.1-1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/o0bSalN4/BadOptimizations-3.0.1-1.20.1.jar",
+      "sha1": "959ca433a73c221422109a0dd02fd0a6ec75fd3a",
+      "size": 444649
+    },
+    {
+      "name": "Noisium",
+      "file": "noisium-forge-2.3.0+mc1.20-1.20.1.jar",
+      "url": "https://cdn.modrinth.com/data/KuNKN7d2/versions/gbYUKrDP/noisium-forge-2.3.0%2Bmc1.20-1.20.1.jar",
+      "sha1": "7da1cdf00c0ae5cad31e17f765f6ea021c8ac808",
+      "size": 218152
+    },
+    {
+      "name": "Dynamic FPS",
+      "file": "dynamic-fps-3.11.4+minecraft-1.20.0-forge.jar",
+      "url": "https://cdn.modrinth.com/data/LQ3K71Q1/versions/EjdIWWqG/dynamic-fps-3.11.4%2Bminecraft-1.20.0-forge.jar",
+      "sha1": "43b3e0766a9e7a30651cc01756476657b865b7a2",
+      "size": 402345
+    },
+    {
       "name": "GraveStone Mod",
       "file": "gravestone-forge-1.20.1-1.0.35.jar",
       "url": "https://cdn.modrinth.com/data/RYtXKJPr/versions/q9kZE5Xo/gravestone-forge-1.20.1-1.0.35.jar",
