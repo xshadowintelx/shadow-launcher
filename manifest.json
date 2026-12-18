@@ -18,8 +18,10 @@
     "Настя убери своего слоника",
     "Ебала жаба гадюку",
     "Маза фака долбаные ниггеры",
-    "Настя убери своего слоника",
-    "Настя убери своего слоника",
+    "Как в сухую землю",
+    "Мухич порадуй меня!",
+    "День - мастера, минута техника",
+    "Копейка, рубль, евро, доллар",
     "Даня сгоняй за сахором"
   ],
   "links": {
@@ -774,13 +776,6 @@
       "url": "https://cdn.modrinth.com/data/RYtXKJPr/versions/q9kZE5Xo/gravestone-forge-1.20.1-1.0.35.jar",
       "sha1": "9ec9da5da2a5884b6abff5f74a763a4f3e54fa38",
       "size": 317181
-    },
-    {
-      "name": "ServerOfflineAuth",
-      "file": "server_offline_auth-0.2.0-beta-1.20.1-forge.jar",
-      "url": "https://cdn.modrinth.com/data/Slc6GcNQ/versions/lB4EmTeu/server_offline_auth-0.2.0-beta-1.20.1-forge.jar",
-      "sha1": "a6188204420b9a234ce1f7f842ef75220de8a7a2",
-      "size": 2569878
     },
     {
       "name": "Sophisticated Core",
