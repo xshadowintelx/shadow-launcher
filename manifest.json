@@ -20,9 +20,9 @@
     "Маза фака долбаные ниггеры",
     "Как в сухую землю",
     "Мухич порадуй меня!",
-    "День - мастера, минута техника",
+    "День мастера - минута техника",
     "Копейка, рубль, евро, доллар",
-    "Даня сгоняй за сахором"
+    "Даня сгоняй за сахаром"
   ],
   "links": {
     "telegram": ""
@@ -723,10 +723,10 @@
     },
     {
       "name": "CustomSkinLoader",
-      "file": "CustomSkinLoader_Universal-15.1.jar",
-      "url": "https://cdn.modrinth.com/data/idMHQ4n2/versions/yyYvYfZI/CustomSkinLoader_Universal-15.1.jar",
-      "sha1": "324e6921ecd576e44875981466e7f22170b6541a",
-      "size": 222917
+      "file": "CustomSkinLoader_Universal-15.2.jar",
+      "url": "https://cdn.modrinth.com/data/idMHQ4n2/versions/MIqTJrm5/CustomSkinLoader_Universal-15.2.jar",
+      "sha1": "3f9da8a0969866b264eab3519638e4a31c1e6c6f",
+      "size": 224975
     },
     {
       "name": "Jade",
@@ -762,6 +762,13 @@
       "url": "https://cdn.modrinth.com/data/fALzjamp/versions/4FTDk9wv/Chunky-1.3.146.jar",
       "sha1": "0b782d12b4ac3b03a94c28f32e9b2d5587d1dd50",
       "size": 341451
+    },
+    {
+      "name": "Mo' Bends [MODERN PORT]",
+      "file": "mobends-1.20.1-6.1.1-forge.jar",
+      "url": "https://cdn.modrinth.com/data/rNRqFWLv/versions/VXGNS2Ro/mobends-1.20.1-6.1.1-forge.jar",
+      "sha1": "0876d681cb333cc3ee36eaf9519550f51773922a",
+      "size": 1597214
     },
     {
       "name": "spark",
