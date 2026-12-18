@@ -109,7 +109,7 @@ fn csl_config(friends_base: &str) -> serde_json::Value {
     if friends_base.starts_with("https://") {
         list.push(serde_json::json!({
             "name": "FriendsSkins", "type": "Legacy", "checkPNG": true,
-            "root": friends_base, "skin": "{USERNAME}.png", "model": "auto"
+            "skin": format!("{}/{{USERNAME}}.png", friends_base.trim_end_matches('/')), "model": "auto"
         }));
     }
     list.push(serde_json::json!({"name": "Mojang", "type": "MojangAPI"}));
