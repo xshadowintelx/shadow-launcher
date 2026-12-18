@@ -2,7 +2,7 @@
 //!
 //! Сам игровой сервер — это обычный Java-сервер Forge (моды Forge работают только на нём).
 //! Эта программа делает всё вокруг него: читает тот же manifest.json, что и лаунчер, ставит Java,
-//! Forge и серверные моды, настраивает вход по паролю (/register и /login), запускает сервер,
+//! Forge и серверные моды, при желании ставит вход по паролю (/register и /login; по умолчанию выключен), запускает сервер,
 //! перезапускает при падении, делает резервные копии мира и подсказывает адрес для друзей
 //! (сервер стоит дома на машине со статическим IP, порт открывается на роутере).
 
@@ -35,7 +35,8 @@ struct Config {
     max_players: u32,
     view_distance: u32,
     simulation_distance: u32,
-    /// slug мода входа по паролю на Modrinth (команды /register и /login). Пусто — без защиты (не советую)
+    /// slug мода входа по паролю на Modrinth (например "serverofflineauth": команды /register и /login).
+    /// Пусто (по умолчанию) — вход без пароля, ранее установленный мод входа будет удалён с сервера
     auth_mod: String,
     /// Части имён файлов модов, которые не нужно ставить на сервер
     exclude: Vec<String>,
@@ -60,7 +61,7 @@ impl Default for Config {
             max_players: 10,
             view_distance: 8,
             simulation_distance: 6,
-            auth_mod: "serverofflineauth".into(),
+            auth_mod: String::new(),
             exclude: vec![],
             backup_minutes: 60,
             backups_keep: 12,
@@ -270,7 +271,24 @@ async fn ensure_auth_mod(c: &reqwest::Client, server: &Path, slug: &str, mc: &st
         say(&format!("Ставлю мод входа по паролю: {name}"));
         net::download(c, url, &dest, f["hashes"]["sha1"].as_str()).await?;
     }
+    // запоминаем имя файла, чтобы потом можно было убрать мод входа
+    std::fs::write(server.join(".auth-mod-file"), name)?;
     Ok(())
+}
+
+/// Удаляет мод входа по паролю, который эта программа ставила раньше
+fn remove_auth_mod(server: &Path) {
+    let marker = server.join(".auth-mod-file");
+    if let Ok(name) = std::fs::read_to_string(&marker) {
+        let name = name.trim();
+        if !name.is_empty() && !name.contains('/') && !name.contains('\\') && !name.contains("..") {
+            let jar = server.join("mods").join(name);
+            if jar.exists() && std::fs::remove_file(&jar).is_ok() {
+                say(&format!("Мод входа по паролю удалён с сервера: {name}"));
+            }
+        }
+        let _ = std::fs::remove_file(&marker);
+    }
 }
 
 // ---------- запуск, копии, туннель ----------
@@ -407,7 +425,8 @@ async fn setup(cfg: &Config, base: &Path) -> Result<(PathBuf, PathBuf)> {
     say(&format!("На сервер пойдёт {} модов из {} (остальные нужны только игрокам)", mods.len(), m.mods.len()));
     sync_server_mods(&c, &server, &mods).await?;
     if cfg.auth_mod.is_empty() {
-        say("ВНИМАНИЕ: вход по паролю выключен, зайти под чужим ником сможет кто угодно!");
+        remove_auth_mod(&server);
+        say("Вход по паролю выключен: игроки заходят просто по нику (зайти под чужим ником сможет кто угодно).");
     } else {
         ensure_auth_mod(&c, &server, &cfg.auth_mod, &m.minecraft).await.context("не удалось поставить мод входа по паролю (сервер без него не запускаю: он был бы открыт для всех)")?;
     }
