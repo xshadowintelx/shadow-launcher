@@ -279,13 +279,6 @@
       "size": 2739282
     },
     {
-      "name": "Weather Storms & Tornadoes",
-      "file": "weather2-1.20.1-2.8.3.jar",
-      "url": "https://cdn.modrinth.com/data/dv5SFk5T/versions/ZKVtwI5D/weather2-1.20.1-2.8.3.jar",
-      "sha1": "4ec7a372945874dd734a20fa61574f08d2b6763a",
-      "size": 6852245
-    },
-    {
       "name": "CoroUtil",
       "file": "coroutil-forge-1.20.1-1.3.7.jar",
       "url": "https://cdn.modrinth.com/data/rLLJ1OZM/versions/6rPDKAT8/coroutil-forge-1.20.1-1.3.7.jar",
@@ -781,6 +774,13 @@
       "url": "https://cdn.modrinth.com/data/fALzjamp/versions/4FTDk9wv/Chunky-1.3.146.jar",
       "sha1": "0b782d12b4ac3b03a94c28f32e9b2d5587d1dd50",
       "size": 341451
+    },
+    {
+      "name": "spark",
+      "file": "spark-1.10.53-forge.jar",
+      "url": "https://cdn.modrinth.com/data/l6YH9Als/versions/4FXHDE9F/spark-1.10.53-forge.jar",
+      "sha1": "231fb325368c0660954f47bfb03493f5246fa4d1",
+      "size": 3114590
     },
     {
       "name": "GraveStone Mod",
