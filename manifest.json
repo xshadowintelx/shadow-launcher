@@ -188,13 +188,6 @@
       "size": 1499795
     },
     {
-      "name": "Primal Winter Reimagined",
-      "file": "primalwinter-forge-1.20.1.jar",
-      "url": "https://cdn.modrinth.com/data/ShwyZahI/versions/klw7aJlo/primalwinter-forge-1.20.1.jar",
-      "sha1": "cc97297f66b8de8e8c7a04c0a1f261ea427470c2",
-      "size": 461705
-    },
-    {
       "name": "Chipped",
       "file": "chipped-forge-1.20.1-3.0.7.jar",
       "url": "https://cdn.modrinth.com/data/BAscRYKm/versions/pi3f4er3/chipped-forge-1.20.1-3.0.7.jar",
@@ -270,13 +263,6 @@
       "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/dDN38ae7/balm-forge-1.20.1-7.3.44.jar",
       "sha1": "dae7e647fc54609e66e4f910931be65776352b72",
       "size": 561741
-    },
-    {
-      "name": "Cold Sweat",
-      "file": "ColdSweat-2.4.5.jar",
-      "url": "https://cdn.modrinth.com/data/uXhSmPjd/versions/z3qJDJxm/ColdSweat-2.4.5.jar",
-      "sha1": "05705b6f16e1b0b8e912ce535a027997e3d07217",
-      "size": 2739282
     },
     {
       "name": "CoroUtil",
@@ -637,10 +623,10 @@
     },
     {
       "name": "Sophisticated Storage",
-      "file": "sophisticatedstorage-1.20.1-1.5.29.2277.jar",
-      "url": "https://cdn.modrinth.com/data/hMlaZH8f/versions/i41v0lcg/sophisticatedstorage-1.20.1-1.5.29.2277.jar",
-      "sha1": "8688b4985ff43def3d0b2bb87d74c3d191449555",
-      "size": 2124668
+      "file": "sophisticatedstorage-1.20.1-1.5.31.2279.jar",
+      "url": "https://cdn.modrinth.com/data/hMlaZH8f/versions/pLHjJES4/sophisticatedstorage-1.20.1-1.5.31.2279.jar",
+      "sha1": "e1b3cc932057f98ddd1bf81555401e7a110c4d6d",
+      "size": 2126541
     },
     {
       "name": "Comforts",
@@ -798,10 +784,10 @@
     },
     {
       "name": "Sophisticated Core",
-      "file": "sophisticatedcore-1.20.1-1.5.47.2523.jar",
-      "url": "https://cdn.modrinth.com/data/nmoqTijg/versions/dhjpc9g6/sophisticatedcore-1.20.1-1.5.47.2523.jar",
-      "sha1": "0e786d55da2089cd2faf151ef90e8d0ea345a501",
-      "size": 1811716
+      "file": "sophisticatedcore-1.20.1-1.5.49.2538.jar",
+      "url": "https://cdn.modrinth.com/data/nmoqTijg/versions/ZEoB1nOm/sophisticatedcore-1.20.1-1.5.49.2538.jar",
+      "sha1": "5eb574c2ef223d1906e8cbff78b6eba6f40ec27a",
+      "size": 1817732
     },
     {
       "name": "CreativeCore",
