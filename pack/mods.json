@@ -490,8 +490,13 @@
     "optional": true
   },
   {
-    "title": "Mutant Monsters",
-    "slug": "mutant-monsters",
+    "title": "Mutants and Zombies",
+    "slug": "mutants-and-zombies",
+    "optional": true
+  },
+  {
+    "title": "Starcatcher",
+    "slug": "starcatcher",
     "optional": true
   },
   {
