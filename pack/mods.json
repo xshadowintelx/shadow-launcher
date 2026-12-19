@@ -433,10 +433,6 @@
     "slug": "macaws-bridges"
   },
   {
-    "title": "Sodium",
-    "slug": "sodium"
-  },
-  {
     "title": "Iris Shaders",
     "slug": "iris"
   },
@@ -483,6 +479,10 @@
     "title": "Alex's Mobs Continued",
     "slug": "alexs-mobs-continued",
     "optional": true
+  },
+  {
+    "title": "Forgified Fabric API",
+    "slug": "forgified-fabric-api"
   },
   {
     "title": "Tameable Foxes",
