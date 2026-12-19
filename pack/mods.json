@@ -1,326 +1,308 @@
 [
   {
-    "title": "Shulker Tooltip",
-    "file": "ShulkerTooltip-1.13.1.jar"
+    "title": "Shulker Box Tooltip",
+    "slug": "shulkerboxtooltip",
+    "optional": true
   },
   {
     "title": "Better Advancements",
-    "file": "BetterAdvancements-Forge-1.20.1-0.6.0.73.jar"
+    "slug": "better-advancements"
   },
   {
     "title": "Snowy Spirit",
-    "file": "snowyspirit-1.20-3.0.12.jar"
+    "slug": "snowy-spirit"
   },
   {
     "title": "MezzConfig",
-    "file": "mezz_config-1.20.1-forge-0.7.4.jar"
+    "slug": "mezzconfig"
   },
   {
     "title": "Clumps",
-    "file": "Clumps-forge-1.20.1-12.0.0.4.jar"
+    "slug": "clumps"
   },
   {
     "title": "Create: Steam 'n' Rails",
-    "file": "Steam_Rails-1.7.4+forge-mc1.20.1.jar"
+    "slug": "create-steam-n-rails-1.21.1"
   },
   {
     "title": "[Let's Do] Farm & Charm",
-    "file": "letsdo-farm_and_charm-forge-1.0.14.jar"
+    "slug": "lets-do-farm-charm"
   },
   {
     "title": "Lithostitched",
-    "file": "lithostitched-forge-1.20.1-1.4.12.jar"
+    "slug": "lithostitched"
   },
   {
     "title": "Storage Drawers",
-    "file": "StorageDrawers-forge-1.20.1-12.15.1.jar"
+    "slug": "storagedrawers"
   },
   {
     "title": "Waystones",
-    "file": "waystones-forge-1.20.1-14.1.21.jar"
+    "slug": "waystones"
   },
   {
     "title": "Xaero's Minimap",
-    "file": "xaerominimap-forge-1.20.1-26.6.0.jar"
+    "slug": "xaeros-minimap"
   },
   {
     "title": "Supplementaries",
-    "file": "supplementaries-1.20-3.1.45-forge.jar"
+    "slug": "supplementaries"
   },
   {
     "title": "Create",
-    "file": "create-1.20.1-6.0.8.jar"
+    "slug": "create"
   },
   {
     "title": "Patchouli",
-    "file": "Patchouli-1.20.1-85-FORGE.jar"
+    "slug": "patchouli"
   },
   {
     "title": "Athena",
-    "file": "athena-forge-1.20.1-3.1.2.jar"
+    "slug": "athena-ctm"
   },
   {
     "title": "Adorable Hamster Pets",
-    "file": "adorablehamsterpets-3.7.0-1.20.1+forge.jar"
+    "slug": "adorable-hamster-pets"
   },
   {
     "title": "Macaw's Furniture",
-    "file": "mcw-furniture-3.4.1-mc1.20.1forge.jar"
+    "slug": "macaws-furniture"
   },
   {
     "title": "TerraBlender",
-    "file": "TerraBlender-forge-1.20.1-3.0.1.11.jar"
+    "slug": "terrablender"
   },
   {
     "title": "Biomes O' Plenty",
-    "file": "BiomesOPlenty-1.20.1-18.0.0.592.jar"
+    "slug": "biomes-o-plenty"
   },
   {
     "title": "Create: Copycats+",
-    "file": "copycats-3.0.10+mc.1.20.1-forge.jar"
+    "slug": "copycats"
   },
   {
     "title": "When Dungeons Arise",
-    "file": "DungeonsArise-1.20.x-2.1.58-release.jar"
+    "slug": "when-dungeons-arise"
   },
   {
     "title": "Controlling",
-    "file": "Controlling-forge-1.20.1-12.0.2.jar"
+    "slug": "controlling"
   },
   {
     "title": "Create: Central Kitchen",
-    "file": "create_central_kitchen-1.20.1-for-create-6.0.8-1.5.1.jar"
+    "slug": "create-central-kitchen"
   },
   {
     "title": "Chipped",
-    "file": "chipped-forge-1.20.1-3.0.7.jar"
+    "slug": "chipped"
   },
   {
     "title": "Create: The Factory Must Grow",
-    "file": "tfmg-1.0.2f.jar"
+    "slug": "create-tfmg"
   },
   {
     "title": "AppleSkin",
-    "file": "appleskin-forge-mc1.20.1-2.5.1.jar"
+    "slug": "appleskin"
   },
   {
     "title": "Create Deco",
-    "file": "createdeco-2.0.3-1.20.1-forge.jar"
+    "slug": "create-deco"
   },
   {
     "title": "Entity Culling",
-    "file": "entityculling-forge-1.12.3-mc1.20.1.jar"
+    "slug": "entityculling"
   },
   {
     "title": "Create: Enchantment Industry",
-    "file": "create_enchantment_industry-1.4.1-for-create-6.0.8.jar"
+    "slug": "create-enchantment-industry"
   },
   {
     "title": "Create Big Cannons",
-    "file": "createbigcannons-5.10.0+mc.1.20.1-forge.jar"
-  },
-  {
-    "title": "Inventory Sorter (Configurable)",
-    "file": "inventorysorter-1.20.1-23.1.9.jar"
+    "slug": "create-big-cannons"
   },
   {
     "title": "FerriteCore",
-    "file": "ferritecore-6.0.1-forge.jar"
+    "slug": "ferrite-core"
   },
   {
     "title": "Jade",
-    "file": "Jade-1.20.1-Forge-11.13.3.jar"
+    "slug": "jade"
   },
   {
     "title": "Balm",
-    "file": "balm-forge-1.20.1-7.3.44.jar"
+    "slug": "balm"
   },
   {
     "title": "CoroUtil",
-    "file": "coroutil-forge-1.20.1-1.3.7.jar"
+    "slug": "coroutil"
   },
   {
     "title": "YUNG's Better Mineshafts",
-    "file": "YungsBetterMineshafts-1.20-Forge-4.0.4.jar"
+    "slug": "yungs-better-mineshafts"
   },
   {
     "title": "YUNG's Better Dungeons",
-    "file": "YungsBetterDungeons-1.20-Forge-4.0.4.jar"
+    "slug": "yungs-better-dungeons"
   },
   {
     "title": "GeckoLib",
-    "file": "geckolib-forge-1.20.1-4.8.6.jar"
-  },
-  {
-    "title": "Christmas Culinary & Decorations",
-    "file": "christmas_culinary_decorations-2.0.0-forge-1.20.1.jar"
+    "slug": "geckolib"
   },
   {
     "title": "Nature's Compass",
-    "file": "NaturesCompass-1.20.1-1.12.0-forge.jar"
+    "slug": "natures-compass"
   },
   {
     "title": "Create: New Age",
-    "file": "create-new-age-1.2.0+forge-mc1.20.1.jar"
+    "slug": "create-new-age"
   },
   {
     "title": "Just Enough Resources (JER)",
-    "file": "JustEnoughResources-1.20.1-1.4.0.247.jar"
+    "slug": "just-enough-resources-jer"
   },
   {
     "title": "Bookshelf",
-    "file": "Bookshelf-Forge-1.20.1-20.2.15.jar"
+    "slug": "bookshelf-lib"
   },
   {
     "title": "Architectury API",
-    "file": "architectury-9.2.14-forge.jar"
+    "slug": "architectury-api"
   },
   {
     "title": "Ritchie's Projectile Library",
-    "file": "ritchiesprojectilelib-2.1.1+mc.1.20.1-forge.jar"
+    "slug": "rpl"
   },
   {
     "title": "Lootr",
-    "file": "lootr-forge-1.20-0.7.35.94.jar"
+    "slug": "lootr"
   },
   {
     "title": "Moonlight Lib",
-    "file": "moonlight-1.20-2.16.39-forge.jar"
+    "slug": "moonlight"
   },
   {
     "title": "[Let's Do] Bakery - Farm&Charm Compat",
-    "file": "letsdo-bakery-forge-2.0.6.jar"
+    "slug": "lets-do-bakery-farmcharm-compat"
   },
   {
     "title": "YUNG's API",
-    "file": "YungsApi-1.20-Forge-4.0.6.jar"
+    "slug": "yungs-api"
   },
   {
     "title": "ChoiceTheorem's Overhauled Village",
-    "file": "[forge]ctov-3.4.14.jar"
+    "slug": "ct-overhaul-village"
   },
   {
     "title": "New Year's Delight (A Farmer's Delight Add-on)",
-    "file": "nydelight-1.1.0.jar"
+    "slug": "new-years-delight-a-farmers-delight-add-on"
   },
   {
     "title": "Kotlin for Forge",
-    "file": "kotlinforforge-4.12.0-all.jar"
+    "slug": "kotlin-for-forge"
   },
   {
     "title": "Fzzy Config",
-    "file": "fzzy_config-0.7.7+1.20.1+forge.jar"
-  },
-  {
-    "title": "Decorative Blocks",
-    "file": "decorative_blocks-forge-1.20.1-4.1.3.jar"
+    "slug": "fzzy-config"
   },
   {
     "title": "Handcrafted",
-    "file": "handcrafted-forge-1.20.1-3.0.6.jar"
+    "slug": "handcrafted"
   },
   {
     "title": "Crafting Tweaks",
-    "file": "craftingtweaks-forge-1.20.1-18.2.9.jar"
+    "slug": "crafting-tweaks"
   },
   {
     "title": "Just Enough Items",
-    "file": "jei-1.20.1-forge-15.75.0.244.jar"
+    "slug": "jei"
   },
   {
     "title": "SuperMartijn642's Config Lib",
-    "file": "supermartijn642configlib-1.1.8-forge-mc1.20.jar"
+    "slug": "supermartijn642s-config-lib"
   },
   {
     "title": "Macaw's Holidays",
-    "file": "mcw-holidays-1.1.2-mc1.20.1forge.jar"
+    "slug": "macaws-holidays"
   },
   {
     "title": "Resourceful Lib",
-    "file": "resourcefullib-forge-1.20.1-2.1.29.jar"
+    "slug": "resourceful-lib"
   },
   {
     "title": "Create: Interiors",
-    "file": "interiors-1.20.1-forge-0.6.0.jar"
+    "slug": "interiors"
   },
   {
     "title": "Searchables",
-    "file": "Searchables-forge-1.20.1-1.0.3.jar"
+    "slug": "searchables"
   },
   {
     "title": "Create: Framed",
-    "file": "createframed-1.7.1.jar"
+    "slug": "create-framed"
   },
   {
     "title": "[Let's Do] Candlelight - Farm&Charm compat",
-    "file": "letsdo-candlelight-forge-2.0.5.jar"
+    "slug": "lets-do-candlelight-farmcharm-compat"
   },
   {
     "title": "Create Crafts & Additions",
-    "file": "createaddition-1.20.1-1.3.3.jar"
+    "slug": "createaddition"
   },
   {
     "title": "[Let's Do] Brewery - Farm&Charm Compat",
-    "file": "letsdo-brewery-forge-2.0.6.jar"
+    "slug": "lets-do-brewery-farmcharm-compat"
   },
   {
     "title": "Enchantment Descriptions",
-    "file": "EnchantmentDescriptions-Forge-1.20.1-17.1.21.jar"
+    "slug": "enchantment-descriptions"
   },
   {
     "title": "Create: Bells & Whistles",
-    "file": "bellsandwhistles-0.4.5-1.20.x-Create6.0+.jar"
+    "slug": "bellsandwhistles"
   },
   {
     "title": "Amendments",
-    "file": "amendments-1.20-2.2.6.jar"
+    "slug": "amendments"
   },
   {
     "title": "Mouse Tweaks",
-    "file": "MouseTweaks-forge-mc1.20.1-2.25.1.jar"
+    "slug": "mouse-tweaks"
   },
   {
     "title": "[Let's Do Addon] Corn Expansion",
-    "file": "cornexpansion-forge-1.0.4.jar"
+    "slug": "lets-do-addon-corn-expansion"
   },
   {
     "title": "Farmer's Delight",
-    "file": "FarmersDelight-1.20.1-1.3.4.jar"
+    "slug": "farmers-delight"
   },
   {
     "title": "Create Slice & Dice",
-    "file": "sliceanddice-forge-3.6.0.jar"
+    "slug": "slice-and-dice"
   },
   {
     "title": "Create: Connected",
-    "file": "create_connected-1.2.4-mc1.20.1-all.jar"
+    "slug": "create-connected"
   },
   {
     "title": "SuperMartijn642's Core Lib",
-    "file": "supermartijn642corelib-1.1.28-forge-mc1.20.1.jar"
+    "slug": "supermartijn642s-core-lib"
   },
   {
-    "title": "Rechiseled"
+    "title": "Rechiseled",
+    "slug": "rechiseled"
   },
   {
     "title": "FramedBlocks",
-    "file": "FramedBlocks-9.4.3.jar"
-  },
-  {
-    "title": "Embeddium",
-    "file": "embeddium-0.3.31+mc1.20.1.jar"
+    "slug": "framedblocks"
   },
   {
     "title": "ModernFix",
-    "file": "modernfix-forge-5.28.9+mc1.20.1.jar"
+    "slug": "modernfix"
   },
   {
     "title": "Xaero's World Map",
-    "file": "xaeroworldmap-forge-1.20.1-1.47.0.jar"
-  },
-  {
-    "title": "Oculus",
-    "slug": "oculus"
+    "slug": "xaeros-world-map"
   },
   {
     "title": "ImmediatelyFast",
@@ -364,11 +346,11 @@
   },
   {
     "title": "Presence Footsteps",
-    "slug": "presence-footsteps"
+    "slug": "presence-footsteps-forge"
   },
   {
     "title": "Falling Leaves",
-    "slug": "fallingleaves"
+    "slug": "falling-leaves"
   },
   {
     "title": "Better Third Person",
@@ -377,10 +359,6 @@
   {
     "title": "Just Zoom",
     "slug": "just-zoom"
-  },
-  {
-    "title": "Eating Animation",
-    "slug": "eating-animation"
   },
   {
     "title": "Emotecraft",
@@ -397,14 +375,6 @@
   {
     "title": "CustomSkinLoader",
     "slug": "customskinloader"
-  },
-  {
-    "title": "Jade",
-    "slug": "jade"
-  },
-  {
-    "title": "ImmediatelyFast",
-    "slug": "immediatelyfast"
   },
   {
     "title": "BadOptimizations",
@@ -445,5 +415,93 @@
   {
     "title": "GraveStone Mod",
     "slug": "gravestone-mod"
+  },
+  {
+    "title": "Simple Voice Chat",
+    "slug": "simple-voice-chat"
+  },
+  {
+    "title": "Another Furniture",
+    "slug": "another-furniture"
+  },
+  {
+    "title": "Beautify",
+    "slug": "beautify"
+  },
+  {
+    "title": "Macaw's Bridges",
+    "slug": "macaws-bridges"
+  },
+  {
+    "title": "Iris Shaders",
+    "slug": "iris"
+  },
+  {
+    "title": "Inventory Profiles Next",
+    "slug": "inventory-profiles-next"
+  },
+  {
+    "title": "Create Liquid Fuel",
+    "slug": "create-liquid-fuel",
+    "optional": true
+  },
+  {
+    "title": "Create Aeronautics",
+    "slug": "create-aeronautics",
+    "optional": true
+  },
+  {
+    "title": "Create Stuff 'N Additions",
+    "slug": "create-stuff-additions",
+    "optional": true
+  },
+  {
+    "title": "Wither: Reincarnated",
+    "slug": "wither-reincarnated",
+    "optional": true
+  },
+  {
+    "title": "Create: Diesel Generators",
+    "slug": "create-diesel-generators",
+    "optional": true
+  },
+  {
+    "title": "Create Nuclear",
+    "slug": "createnuclear",
+    "optional": true
+  },
+  {
+    "title": "Unusual Furniture",
+    "slug": "unusual-furniture",
+    "optional": true
+  },
+  {
+    "title": "Alex's Mobs Continued",
+    "slug": "alexs-mobs-continued",
+    "optional": true
+  },
+  {
+    "title": "Forgified Fabric API",
+    "slug": "forgified-fabric-api"
+  },
+  {
+    "title": "Tameable Foxes",
+    "slug": "tameable-foxes",
+    "optional": true
+  },
+  {
+    "title": "Mutant Monsters",
+    "slug": "mutant-monsters",
+    "optional": true
+  },
+  {
+    "title": "Born in Chaos",
+    "slug": "borninchaos",
+    "optional": true
+  },
+  {
+    "title": "CGS",
+    "slug": "cgs",
+    "optional": true
   }
 ]
