@@ -443,5 +443,15 @@
   {
     "title": "Inventory Profiles Next",
     "slug": "inventory-profiles-next"
+  },
+  {
+    "title": "Create Liquid Fuel",
+    "slug": "create-liquid-fuel",
+    "optional": true
+  },
+  {
+    "title": "Create Aeronautics",
+    "slug": "create-aeronautics",
+    "optional": true
   }
 ]
