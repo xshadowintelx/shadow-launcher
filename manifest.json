@@ -826,6 +826,76 @@
       "size": 33133981
     },
     {
+      "name": "Create Stuff 'N Additions",
+      "file": "create-stuff-additions_neoforge-1.21.1_v2.1.5a.jar",
+      "url": "https://cdn.modrinth.com/data/aq9qUUQG/versions/jsZVY2a0/create-stuff-additions_neoforge-1.21.1_v2.1.5a.jar",
+      "sha1": "20b78216fcc33c0b3e7fc4b572c7d3c0cb07a26c",
+      "size": 1075620
+    },
+    {
+      "name": "Wither: Reincarnated",
+      "file": "witherreincarnated-1.21.1-1.0.5.jar",
+      "url": "https://cdn.modrinth.com/data/YDc8cRWF/versions/6d4I4VPO/witherreincarnated-1.21.1-1.0.5.jar",
+      "sha1": "7d5b44a8ec9e6c4f4624382e3a804b32160450de",
+      "size": 12616597
+    },
+    {
+      "name": "Create: Diesel Generators",
+      "file": "createdieselgenerators-1.21.1-1.3.16.jar",
+      "url": "https://cdn.modrinth.com/data/ZM3tt6p1/versions/yzsE99E2/createdieselgenerators-1.21.1-1.3.16.jar",
+      "sha1": "93e12d7febbe8b032b8609a5994db90a928cf556",
+      "size": 3155795
+    },
+    {
+      "name": "Create Nuclear",
+      "file": "createnuclear-2.0.2-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/z611fdf7/versions/uTHdAs6t/createnuclear-2.0.2-neoforge.jar",
+      "sha1": "931b325e98245b9efa1606e44d4c797d249fcf63",
+      "size": 8551251
+    },
+    {
+      "name": "Unusual Furniture",
+      "file": "unusual_furniture-2.0.7+1.21.1-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/MZFE37e3/versions/jfOpaViz/unusual_furniture-2.0.7%2B1.21.1-neoforge.jar",
+      "sha1": "a21b0e2f65b8c61b4c16e9275a0a9c5287f751f1",
+      "size": 1355467
+    },
+    {
+      "name": "Alex's Mobs Continued",
+      "file": "alexsmobs-2.3.0-neoforge+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/kYIaHHfw/versions/W1GpuQLg/alexsmobs-2.3.0-neoforge%2B1.21.1.jar",
+      "sha1": "334e83466ebbe1f9261cbe0a313066142c283472",
+      "size": 27476475
+    },
+    {
+      "name": "Tameable Foxes",
+      "file": "tameablefoxes-2.0.6-neoforge-1.21.jar",
+      "url": "https://cdn.modrinth.com/data/NcZSHHC2/versions/MNfiqeOC/tameablefoxes-2.0.6-neoforge-1.21.jar",
+      "sha1": "960bbd6c73215f0cf001b9052dbca32a016efd3b",
+      "size": 111536
+    },
+    {
+      "name": "Mutant Monsters",
+      "file": "MutantMonsters-v21.1.1-1.21.1-NeoForge.jar",
+      "url": "https://cdn.modrinth.com/data/derP0ten/versions/dauEcrnZ/MutantMonsters-v21.1.1-1.21.1-NeoForge.jar",
+      "sha1": "c9981cf323d5e0fd49387ad20dafec1f58b2c88d",
+      "size": 1346730
+    },
+    {
+      "name": "Born in Chaos",
+      "file": "born_in_chaos_[Neoforge]_1.21.1_1.7.6.jar",
+      "url": "https://cdn.modrinth.com/data/1kcHy4de/versions/ttcWWp3r/born_in_chaos_%5BNeoforge%5D_1.21.1_1.7.6.jar",
+      "sha1": "73704f38ac368c03716f9cc8f537470d3b352fa2",
+      "size": 11842184
+    },
+    {
+      "name": "CGS",
+      "file": "create-gunsmithing-1.21.1-1.4.9.jar",
+      "url": "https://cdn.modrinth.com/data/7KCNsGPM/versions/AmBZCjMo/create-gunsmithing-1.21.1-1.4.9.jar",
+      "sha1": "b93931be985419f5ac021116e8fd166ce62e92de",
+      "size": 1819221
+    },
+    {
       "name": "[Let's Do] Foundation",
       "file": "letsdo-foundation-neoforge-1.1.1.jar",
       "url": "https://cdn.modrinth.com/data/fUmGbGfK/versions/CtS45OJ5/letsdo-foundation-neoforge-1.1.1.jar",
@@ -894,6 +964,27 @@
       "url": "https://cdn.modrinth.com/data/T9PomCSv/versions/fg9dTRz9/sable-neoforge-1.21.1-2.0.6.jar",
       "sha1": "cf46f7e8c1511f170abcdbee739944f0540549bf",
       "size": 12986135
+    },
+    {
+      "name": "CodxLib",
+      "file": "codxlib-1.6.1-neoforge+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/6oyMM4yX/versions/MMcDASmX/codxlib-1.6.1-neoforge%2B1.21.1.jar",
+      "sha1": "d11c51c10d86420c4ba9a18ce42b5b7bbc1fd3ca",
+      "size": 193045
+    },
+    {
+      "name": "Puzzles Lib",
+      "file": "puzzleslib-v21.1.66-mc1.21.1+neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/QAGBst4M/versions/kmN5PWk9/puzzleslib-v21.1.66-mc1.21.1%2Bneoforge.jar",
+      "sha1": "fd584167f1277aef5411a98a22390c65cabe6e07",
+      "size": 1451120
+    },
+    {
+      "name": "[NTGL] NukaTeam's Gun Lib",
+      "file": "ntgl-1.21.1-3.2.0.jar",
+      "url": "https://cdn.modrinth.com/data/5m2kV8xK/versions/zd7xJnqO/ntgl-1.21.1-3.2.0.jar",
+      "sha1": "706a7b91a8f46c4773d01f7a0137b6aaf271e33b",
+      "size": 3965533
     }
   ],
   "files": []
