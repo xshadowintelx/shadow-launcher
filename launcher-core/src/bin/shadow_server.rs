@@ -3,7 +3,7 @@
 //! Сам игровой сервер — это обычный Java-сервер Forge (моды Forge работают только на нём).
 //! Эта программа делает всё вокруг него: читает тот же manifest.json, что и лаунчер, ставит Java,
 //! Forge и серверные моды, при желании ставит вход по паролю (/register и /login; по умолчанию выключен), запускает сервер,
-//! перезапускает при падении и подсказывает адрес для друзей
+//! перезапускает при падении, делает резервные копии мира и подсказывает адрес для друзей
 //! (сервер стоит дома на машине со статическим IP, порт открывается на роутере).
 
 use anyhow::{bail, Context, Result};
@@ -40,6 +40,10 @@ struct Config {
     auth_mod: String,
     /// Части имён файлов модов, которые не нужно ставить на сервер
     exclude: Vec<String>,
+    /// Резервные копии мира: false (по умолчанию) — выключены совсем, true — включены
+    backups: bool,
+    backup_minutes: u64,
+    backups_keep: usize,
     /// Статический внешний IP (или домен), по которому друзья заходят. Пусто — определю сам
     public_host: String,
     /// Порт встроенного сервера скинов (0 — не запускать)
@@ -61,6 +65,9 @@ impl Default for Config {
             simulation_distance: 6,
             auth_mod: String::new(),
             exclude: vec![],
+            backups: false,
+            backup_minutes: 60,
+            backups_keep: 12,
             public_host: String::new(),
             skin_port: 8080,
             open_firewall: true,
@@ -287,7 +294,55 @@ fn remove_auth_mod(server: &Path) {
     }
 }
 
-// ---------- запуск и сеть ----------
+// ---------- запуск, копии, туннель ----------
+
+fn zip_dir(src: &Path, dest: &Path) -> Result<()> {
+    use std::io::Write;
+    let f = std::fs::File::create(dest)?;
+    let mut z = zip::ZipWriter::new(f);
+    let opts = zip::write::SimpleFileOptions::default().compression_method(zip::CompressionMethod::Deflated);
+    fn walk(z: &mut zip::ZipWriter<std::fs::File>, root: &Path, dir: &Path, opts: zip::write::SimpleFileOptions) -> Result<()> {
+        use std::io::Write;
+        for e in std::fs::read_dir(dir)? {
+            let e = e?;
+            let p = e.path();
+            let rel = p.strip_prefix(root)?.to_string_lossy().replace('\\', "/");
+            if e.file_type()?.is_dir() {
+                walk(z, root, &p, opts)?;
+            } else if rel != "session.lock" && !rel.ends_with("/session.lock") {
+                // файл может быть занят сервером — такой пропускаем, копия всё равно целая за счёт save-off
+                if let Ok(data) = std::fs::read(&p) {
+                    z.start_file(rel, opts)?;
+                    z.write_all(&data)?;
+                }
+            }
+        }
+        Ok(())
+    }
+    walk(&mut z, src, src, opts)?;
+    z.finish()?.flush()?;
+    Ok(())
+}
+
+async fn make_backup(server: &Path, keep: usize) -> Result<()> {
+    let world = server.join("world");
+    if !world.exists() {
+        return Ok(());
+    }
+    let dir = server.parent().unwrap_or(server).join("backups");
+    tokio::fs::create_dir_all(&dir).await?;
+    let secs = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH)?.as_secs();
+    let dest = dir.join(format!("world-{secs}.zip"));
+    let d2 = dest.clone();
+    tokio::task::spawn_blocking(move || zip_dir(&world, &d2)).await??;
+    let mut all: Vec<PathBuf> = std::fs::read_dir(&dir)?.filter_map(|e| e.ok()).map(|e| e.path()).filter(|p| p.extension().map_or(false, |x| x == "zip")).collect();
+    all.sort();
+    while all.len() > keep.max(1) {
+        let _ = std::fs::remove_file(all.remove(0));
+    }
+    say(&format!("Резервная копия мира: {}", dest.display()));
+    Ok(())
+}
 
 type SharedStdin = Arc<Mutex<Option<ChildStdin>>>;
 
@@ -413,6 +468,12 @@ async fn run(cfg: Config, base: PathBuf) -> Result<()> {
             }
         });
     }
+    if cfg.backups {
+        if let Err(e) = make_backup(&server, cfg.backups_keep).await {
+            say(&format!("Копия перед запуском не сделана: {e:#}"));
+        }
+    }
+
     // всё, что вы печатаете в этом окне, уходит в консоль сервера (например: op ВашНик)
     let stdin: SharedStdin = Arc::new(Mutex::new(None));
     let st2 = stdin.clone();
@@ -422,6 +483,22 @@ async fn run(cfg: Config, base: PathBuf) -> Result<()> {
             send_line(&st2, &l).await;
         }
     });
+    if cfg.backups && cfg.backup_minutes > 0 {
+        let (st3, srv, mins, keep) = (stdin.clone(), server.clone(), cfg.backup_minutes, cfg.backups_keep);
+        tokio::spawn(async move {
+            loop {
+                tokio::time::sleep(Duration::from_secs(mins * 60)).await;
+                send_line(&st3, "save-off").await;
+                send_line(&st3, "save-all flush").await;
+                tokio::time::sleep(Duration::from_secs(10)).await;
+                if let Err(e) = make_backup(&srv, keep).await {
+                    say(&format!("Резервная копия не удалась: {e:#}"));
+                }
+                send_line(&st3, "save-on").await;
+            }
+        });
+    }
+
     let mut crashes: Vec<std::time::Instant> = vec![];
     loop {
         say("Запускаю сервер. Остановить: команда stop или Ctrl+C.");
@@ -518,4 +595,15 @@ mod tests {
         assert!(jvm_args(6144).contains("-Xms3072M"));
     }
 
+    #[test]
+    fn zip_roundtrip() {
+        let d = std::env::temp_dir().join(format!("ss-test-{}", std::process::id()));
+        std::fs::create_dir_all(d.join("world/region")).unwrap();
+        std::fs::write(d.join("world/level.dat"), b"x").unwrap();
+        std::fs::write(d.join("world/region/r.0.0.mca"), b"yy").unwrap();
+        zip_dir(&d.join("world"), &d.join("w.zip")).unwrap();
+        let z = zip::ZipArchive::new(std::fs::File::open(d.join("w.zip")).unwrap()).unwrap();
+        assert_eq!(z.len(), 2);
+        let _ = std::fs::remove_dir_all(&d);
+    }
 }
