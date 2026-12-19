@@ -1,5 +1,5 @@
 shadow-launcher — инструкция
-Лаунчер (розово-красная ASCII-сакура, зимний режим по кнопке ✿/❄) для сборки «Winter Create: Farm & Festivities» (Minecraft 1.20.1, Forge 47.4.28).
+Лаунчер (розово-красная ASCII-сакура, зимний режим по кнопке ✿/❄) для сборки «Happy Create: Farm & Festivities» (Minecraft 1.21.1, NeoForge).
 Вход по нику, только Windows. Собирается автоматически на GitHub — ставить Rust и Node на свой ПК не нужно.
 
 Конструктор сборок (расширенный режим)
@@ -27,4 +27,4 @@ shadow-launcher — инструкция
 - **Расширенный режим** — включает разделы «Версии» и «Модпаки». Сейчас они показывают заглушку: это следующий этап (любые версии Minecraft, Forge/Fabric/NeoForge, конструктор модпаков, поиск по CurseForge и Modrinth, автоустановка зависимостей).
 
 Что делает лаунчер
-Скачивает Java 17, Minecraft 1.20.1, Forge 47.4.28 и моды (с проверкой контрольных сумм) в `%APPDATA%\SakuraLauncher\minecraft`. «Починить сборку» перепроверяет все файлы. Журнал игры: `logs\launcher-game.log`.
+Скачивает Java 21, Minecraft 1.21.1, NeoForge и моды (с проверкой контрольных сумм) в `%APPDATA%\SakuraLauncher\minecraft`. «Починить сборку» перепроверяет все файлы. Журнал игры: `logs\launcher-game.log`.

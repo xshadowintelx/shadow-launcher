@@ -1,8 +1,8 @@
 //! Shadow Server — менеджер сервера Minecraft для сборки Shadow Launcher.
 //!
-//! Сам игровой сервер — это обычный Java-сервер Forge (моды Forge работают только на нём).
+//! Сам игровой сервер — это обычный Java-сервер NeoForge/Forge (по manifest.json; моды работают только на нём).
 //! Эта программа делает всё вокруг него: читает тот же manifest.json, что и лаунчер, ставит Java,
-//! Forge и серверные моды, при желании ставит вход по паролю (/register и /login; по умолчанию выключен), запускает сервер,
+//! загрузчик и серверные моды, при желании ставит вход по паролю (/register и /login; по умолчанию выключен), запускает сервер,
 //! перезапускает при падении, делает резервные копии мира и подсказывает адрес для друзей
 //! (сервер стоит дома на машине со статическим IP, порт открывается на роутере).
 
@@ -135,31 +135,54 @@ fn jvm_args(ram_mb: u32) -> String {
 
 // ---------- установка ----------
 
-async fn java_path(c: &reqwest::Client, base: &Path, rep: &Reporter) -> Result<PathBuf> {
-    // Java 17 скачивается сама и лежит рядом (runtime/java17), на Windows и на Linux
-    java::ensure_java(c, base, 17, rep).await
+async fn java_path(c: &reqwest::Client, base: &Path, mc: &str, rep: &Reporter) -> Result<PathBuf> {
+    // Java скачивается сама и лежит рядом (runtime/javaNN): 21 для Minecraft 1.20.5+, иначе 17
+    java::ensure_java(c, base, launcher_core::loaders::java_for_mc(mc), rep).await
 }
 
-fn forge_args_file(server: &Path, mc: &str, forge: &str) -> PathBuf {
+fn loader_args_file(server: &Path, loader: &str, mc: &str, ver: &str) -> PathBuf {
     let name = if cfg!(windows) { "win_args.txt" } else { "unix_args.txt" };
-    server.join("libraries/net/minecraftforge/forge").join(format!("{mc}-{forge}")).join(name)
+    if loader == "neoforge" {
+        server.join("libraries/net/neoforged/neoforge").join(ver).join(name)
+    } else {
+        server.join("libraries/net/minecraftforge/forge").join(format!("{mc}-{ver}")).join(name)
+    }
 }
 
-async fn ensure_forge_server(c: &reqwest::Client, java: &Path, server: &Path, m: &Manifest) -> Result<PathBuf> {
-    let args = forge_args_file(server, &m.minecraft, &m.forge);
+/// Ставит сервер NeoForge или Forge (по manifest.json) и возвращает файл с аргументами запуска
+async fn ensure_loader_server(c: &reqwest::Client, java: &Path, server: &Path, m: &Manifest) -> Result<PathBuf> {
+    let loader = m.loader.as_str();
+    if loader != "neoforge" && loader != "forge" {
+        bail!("Серверу нужен NeoForge или Forge, а в manifest.json указан загрузчик «{loader}».");
+    }
+    let label = if loader == "neoforge" { "NeoForge" } else { "Forge" };
+    let ver = match m.pinned_loader_version() {
+        Some(v) => v,
+        None => launcher_core::loaders::resolve_version(c, &m.minecraft, loader).await?,
+    };
+    let args = loader_args_file(server, loader, &m.minecraft, &ver);
     if args.exists() {
         return Ok(args);
     }
-    let ver = format!("{}-{}", m.minecraft, m.forge);
-    let url = format!("https://maven.minecraftforge.net/net/minecraftforge/forge/{ver}/forge-{ver}-installer.jar");
-    let installer_name = format!("forge-{ver}-installer.jar");
+    let (url, installer_name) = if loader == "neoforge" {
+        (
+            format!("https://maven.neoforged.net/releases/net/neoforged/neoforge/{ver}/neoforge-{ver}-installer.jar"),
+            format!("neoforge-{ver}-installer.jar"),
+        )
+    } else {
+        let full = format!("{}-{ver}", m.minecraft);
+        (
+            format!("https://maven.minecraftforge.net/net/minecraftforge/forge/{full}/forge-{full}-installer.jar"),
+            format!("forge-{full}-installer.jar"),
+        )
+    };
     let installer = server.join(&installer_name);
-    say("Скачиваю установщик Forge…");
+    say(&format!("Скачиваю установщик {label}…"));
     net::download(c, &url, &installer, None).await?;
-    say("Устанавливаю сервер Forge (несколько минут, это нормально)…");
+    say(&format!("Устанавливаю сервер {label} (несколько минут, это нормально)…"));
     let st = Command::new(java).arg("-jar").arg(&installer_name).arg("--installServer").current_dir(server).status().await?;
     if !st.success() || !args.exists() {
-        bail!("Установщик Forge завершился с ошибкой. Посмотрите текст выше (installer.jar.log в папке server).");
+        bail!("Установщик {label} завершился с ошибкой. Посмотрите текст выше (installer.jar.log в папке server).");
     }
     let _ = tokio::fs::remove_file(&installer).await;
     Ok(args)
@@ -249,19 +272,19 @@ async fn sync_server_mods(c: &reqwest::Client, server: &Path, mods: &[ModEntry])
 }
 
 /// Мод входа по паролю: ищем на Modrinth подходящую версию для Forge и этой версии Minecraft
-async fn ensure_auth_mod(c: &reqwest::Client, server: &Path, slug: &str, mc: &str) -> Result<()> {
+async fn ensure_auth_mod(c: &reqwest::Client, server: &Path, slug: &str, mc: &str, loader: &str) -> Result<()> {
     if slug.is_empty() || !slug.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_') {
         bail!("Некорректный slug мода входа");
     }
     let v: Value = c
         .get(format!("{MODRINTH}/project/{slug}/version"))
-        .query(&[("loaders", "[\"forge\"]".to_string()), ("game_versions", format!("[\"{mc}\"]"))])
+        .query(&[("loaders", format!("[\"{loader}\"]")), ("game_versions", format!("[\"{mc}\"]"))])
         .send()
         .await?
         .error_for_status()?
         .json()
         .await?;
-    let ver = v.as_array().and_then(|a| a.first()).context("на Modrinth нет версии этого мода под ваш Forge и Minecraft")?;
+    let ver = v.as_array().and_then(|a| a.first()).context("на Modrinth нет версии этого мода под ваш загрузчик и Minecraft")?;
     let files = ver["files"].as_array().context("у версии нет файлов")?;
     let f = files.iter().find(|f| f["primary"].as_bool() == Some(true)).or_else(|| files.first()).context("нет файла")?;
     let name = f["filename"].as_str().context("нет имени файла")?;
@@ -419,19 +442,22 @@ async fn setup(cfg: &Config, base: &Path) -> Result<(PathBuf, PathBuf)> {
 
     say("Читаю manifest.json…");
     let m: Manifest = net::get_json(&c, &cfg.manifest_url).await.context("не удалось скачать manifest.json — проверьте manifest_url")?;
-    say(&format!("Сборка «{}» {} · Minecraft {} · Forge {}", m.name, m.version, m.minecraft, m.forge));
+    say(&format!("Сборка «{}» {} · Minecraft {} · {} {}", m.name, m.version, m.minecraft, m.loader, m.pinned_loader_version().unwrap_or_default()));
 
-    let java = java_path(&c, base, &rep).await?;
-    let args = ensure_forge_server(&c, &java, &server, &m).await?;
+    let java = java_path(&c, base, &m.minecraft, &rep).await?;
+    let args = ensure_loader_server(&c, &java, &server, &m).await?;
 
     let mods = server_mods(&c, &m.mods, &cfg.exclude).await;
     say(&format!("На сервер пойдёт {} модов из {} (остальные нужны только игрокам)", mods.len(), m.mods.len()));
     sync_server_mods(&c, &server, &mods).await?;
+    if mods.iter().any(|x| x.file.to_lowercase().contains("voicechat")) {
+        say("Голосовой чат: на роутере нужен проброс UDP-порта 24454 на этот компьютер (и разрешение в брандмауэре Windows), иначе голоса не будет.");
+    }
     if cfg.auth_mod.is_empty() {
         remove_auth_mod(&server);
         say("Вход по паролю выключен: игроки заходят просто по нику (зайти под чужим ником сможет кто угодно).");
     } else {
-        ensure_auth_mod(&c, &server, &cfg.auth_mod, &m.minecraft).await.context("не удалось поставить мод входа по паролю (сервер без него не запускаю: он был бы открыт для всех)")?;
+        ensure_auth_mod(&c, &server, &cfg.auth_mod, &m.minecraft, &m.loader).await.context("не удалось поставить мод входа по паролю (сервер без него не запускаю: он был бы открыт для всех)")?;
     }
 
     tokio::fs::write(server.join("eula.txt"), "eula=true\n").await?;

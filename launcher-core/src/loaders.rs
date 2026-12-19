@@ -55,34 +55,63 @@ async fn get_text(c: &reqwest::Client, url: &str) -> Result<String> {
     Ok(c.get(url).send().await?.error_for_status()?.text().await?)
 }
 
+/// Какая Java нужна для версии Minecraft (1.20.5 и новее — Java 21, остальные — 17)
+pub fn java_for_mc(mc: &str) -> u32 {
+    let p: Vec<&str> = mc.split('.').collect();
+    let minor: u32 = p.get(1).and_then(|x| x.parse().ok()).unwrap_or(0);
+    let patch: u32 = p.get(2).and_then(|x| x.parse().ok()).unwrap_or(0);
+    if minor >= 21 || (minor == 20 && patch >= 5) { 21 } else { 17 }
+}
+
+/// Находит версию Forge/NeoForge для Minecraft: рекомендованную (Forge) или последнюю стабильную (NeoForge).
+pub async fn resolve_version(c: &reqwest::Client, mc: &str, loader: &str) -> Result<String> {
+    match loader {
+        "forge" => {
+            let promos: serde_json::Value =
+                net::get_json(c, "https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json").await?;
+            let p = promos.get("promos").and_then(|p| p.as_object());
+            Ok(p
+                .and_then(|p| p.get(&format!("{mc}-recommended")).or_else(|| p.get(&format!("{mc}-latest"))))
+                .and_then(|v| v.as_str())
+                .ok_or_else(|| anyhow!("Для Minecraft {mc} нет Forge"))?
+                .to_string())
+        }
+        "neoforge" => {
+            let prefix = neoforge_prefix(mc).ok_or_else(|| anyhow!("NeoForge поддерживается для Minecraft 1.20.2 и новее"))?;
+            let xml = get_text(c, "https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml").await?;
+            pick_neoforge(&parse_maven_versions(&xml), &prefix).ok_or_else(|| anyhow!("Для Minecraft {mc} нет NeoForge"))
+        }
+        _ => bail!("Версию загрузчика {loader} подбирать не нужно"),
+    }
+}
+
 /// Устанавливает загрузчик и возвращает id версии (папка в versions/), которую надо запускать.
+/// `version` — точная версия Forge/NeoForge; None или пусто — подобрать последнюю стабильную.
 pub async fn ensure_loader(
     c: &reqwest::Client,
     java: &Path,
     root: &Path,
     mc: &str,
     loader: &str,
+    version: Option<&str>,
     rep: &Reporter,
 ) -> Result<String> {
+    let pinned = version.filter(|v| !v.is_empty());
     match loader {
         "forge" => {
             report(rep, "forge", "Ищу подходящую версию Forge…", 0, 0);
-            let promos: serde_json::Value =
-                net::get_json(c, "https://files.minecraftforge.net/net/minecraftforge/forge/promotions_slim.json").await?;
-            let p = promos.get("promos").and_then(|p| p.as_object());
-            let v = p
-                .and_then(|p| p.get(&format!("{mc}-recommended")).or_else(|| p.get(&format!("{mc}-latest"))))
-                .and_then(|v| v.as_str())
-                .ok_or_else(|| anyhow!("Для Minecraft {mc} нет Forge"))?
-                .to_string();
+            let v = match pinned {
+                Some(v) => v.to_string(),
+                None => resolve_version(c, mc, "forge").await?,
+            };
             forge::ensure_forge(c, java, root, mc, &v, rep).await
         }
         "neoforge" => {
-            let prefix = neoforge_prefix(mc).ok_or_else(|| anyhow!("NeoForge поддерживается для Minecraft 1.20.2 и новее"))?;
             report(rep, "forge", "Ищу подходящую версию NeoForge…", 0, 0);
-            let xml = get_text(c, "https://maven.neoforged.net/releases/net/neoforged/neoforge/maven-metadata.xml").await?;
-            let v = pick_neoforge(&parse_maven_versions(&xml), &prefix)
-                .ok_or_else(|| anyhow!("Для Minecraft {mc} нет NeoForge"))?;
+            let v = match pinned {
+                Some(v) => v.to_string(),
+                None => resolve_version(c, mc, "neoforge").await?,
+            };
             let url = format!("https://maven.neoforged.net/releases/net/neoforged/neoforge/{v}/neoforge-{v}-installer.jar");
             forge::run_installer(c, java, root, &url, &format!("neoforge-{v}-installer.jar"), &format!("neoforge-{v}"), "NeoForge", rep).await
         }
@@ -128,6 +157,14 @@ mod tests {
         assert_eq!(neoforge_prefix("1.21").as_deref(), Some("21.0."));
         assert_eq!(neoforge_prefix("1.20.4").as_deref(), Some("20.4."));
         assert_eq!(neoforge_prefix("1.20.1"), None);
+    }
+
+    #[test]
+    fn java_versions() {
+        assert_eq!(java_for_mc("1.20.1"), 17);
+        assert_eq!(java_for_mc("1.20.4"), 17);
+        assert_eq!(java_for_mc("1.20.5"), 21);
+        assert_eq!(java_for_mc("1.21.1"), 21);
     }
 
     #[test]

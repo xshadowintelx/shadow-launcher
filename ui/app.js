@@ -165,7 +165,7 @@ async function loadInfo() {
     const info = await invoke("pack_info"), m = info.manifest;
     $("packName").textContent = m.name;
     const state = info.installed ? (info.installed === m.version ? "установлена последняя версия" : `будет обновлено: ${info.installed} → ${m.version}`) : "будет установлена при первом запуске";
-    $("packSub").textContent = `Minecraft ${m.minecraft} · Forge ${m.forge} · ${state}` + (info.offline ? " · нет сети, используется сохранённая копия" : "");
+    $("packSub").textContent = `Minecraft ${m.minecraft} · ${({ neoforge: "NeoForge", forge: "Forge", fabric: "Fabric" })[m.loader || "forge"] || m.loader} ${m.loader_version || m.forge || ""} · ${state}` + (info.offline ? " · нет сети, используется сохранённая копия" : "");
     $("verChip").textContent = "v" + m.version;
     $("play").firstElementChild.textContent = !info.installed ? "Установить и играть" : (info.installed !== m.version ? "Обновить и играть" : "Играть");
     if (m.links && m.links.telegram) { tgUrl = m.links.telegram; $("tg").classList.remove("hidden"); }

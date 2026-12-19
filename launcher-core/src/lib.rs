@@ -147,7 +147,8 @@ pub fn installed_version() -> Option<String> {
 
 pub struct Installed {
     pub java: PathBuf,
-    pub forge_id: String,
+    /// id версии загрузчика (папка в versions/), которую запускаем
+    pub version_id: String,
 }
 
 /// Установить/обновить всё нужное для запуска. `strict` = полная проверка (кнопка «Починить»).
@@ -157,12 +158,13 @@ pub async fn install(m: &Manifest, strict: bool, rep: &Reporter) -> Result<Insta
     let root = game_dir();
     tokio::fs::create_dir_all(&root).await?;
 
-    let java = java::ensure_java(&c, &app, 17, rep).await?;
     let vj = vanilla::install_vanilla(&c, &root, &m.minecraft, strict, rep).await?;
-    let _ = vj;
-    let forge_id = forge::ensure_forge(&c, &java, &root, &m.minecraft, &m.forge, rep).await?;
-    // библиотеки Forge, у которых есть ссылки (остальные ставит установщик)
-    let fj = vanilla::read_version_json(&root, &forge_id)?;
+    // нужная Java зависит от версии Minecraft (для 1.21.1 это Java 21)
+    let java = java::ensure_java(&c, &app, loaders::needed_java(&vj), rep).await?;
+    let version_id =
+        loaders::ensure_loader(&c, &java, &root, &m.minecraft, &m.loader, m.pinned_loader_version().as_deref(), rep).await?;
+    // библиотеки загрузчика, у которых есть ссылки (остальные ставит установщик)
+    let fj = vanilla::read_version_json(&root, &version_id)?;
     vanilla::install_libraries(&c, &root, &fj, strict, rep).await?;
 
     sync_mods(&c, &root, &m.mods, rep).await?;
@@ -170,7 +172,7 @@ pub async fn install(m: &Manifest, strict: bool, rep: &Reporter) -> Result<Insta
 
     let state = serde_json::json!({ "version": m.version });
     tokio::fs::write(root.join(".shadow-state.json"), serde_json::to_vec(&state)?).await?;
-    Ok(Installed { java, forge_id })
+    Ok(Installed { java, version_id })
 }
 
 async fn sync_mods(c: &reqwest::Client, root: &Path, mods: &[manifest::ModEntry], rep: &Reporter) -> Result<()> {
@@ -232,7 +234,7 @@ pub fn launch_game(s: &Settings, m: &Manifest, inst: &Installed) -> Result<std::
         nickname: &s.nickname,
         ram_mb: s.ram_mb,
         mc: &m.minecraft,
-        forge_id: &inst.forge_id,
+        forge_id: &inst.version_id,
     })
 }
 
@@ -263,7 +265,7 @@ pub async fn install_custom(p: &modrinth::CustomPack, strict: bool, rep: &Report
 
     let vj = vanilla::install_vanilla(&c, &root, &p.minecraft, strict, rep).await?;
     let java = java::ensure_java(&c, &app, loaders::needed_java(&vj), rep).await?;
-    let version_id = loaders::ensure_loader(&c, &java, &root, &p.minecraft, &p.loader, rep).await?;
+    let version_id = loaders::ensure_loader(&c, &java, &root, &p.minecraft, &p.loader, None, rep).await?;
     let lj = vanilla::read_version_json(&root, &version_id)?;
     vanilla::install_libraries(&c, &root, &lj, strict, rep).await?;
 
