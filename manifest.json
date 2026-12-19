@@ -875,11 +875,18 @@
       "size": 111536
     },
     {
-      "name": "Mutant Monsters",
-      "file": "MutantMonsters-v21.1.1-1.21.1-NeoForge.jar",
-      "url": "https://cdn.modrinth.com/data/derP0ten/versions/dauEcrnZ/MutantMonsters-v21.1.1-1.21.1-NeoForge.jar",
-      "sha1": "c9981cf323d5e0fd49387ad20dafec1f58b2c88d",
-      "size": 1346730
+      "name": "Mutants and Zombies",
+      "file": "MutantsZombies-2.1.0-NeoForge-mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/W0C544GP/versions/5xcKE61f/MutantsZombies-2.1.0-NeoForge-mc1.21.1.jar",
+      "sha1": "bb2b683c41344af4de935fb636d9292b797aad9d",
+      "size": 793487
+    },
+    {
+      "name": "Starcatcher",
+      "file": "starcatcher-5.4-NEOFORGE-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/h2jXvxNR/versions/F3Muk6Sw/starcatcher-5.4-NEOFORGE-1.21.1.jar",
+      "sha1": "954f20a058b6da1eecae15b2bcdcec97cb702a6a",
+      "size": 6279169
     },
     {
       "name": "Born in Chaos",
@@ -980,11 +987,32 @@
       "size": 193045
     },
     {
-      "name": "Puzzles Lib",
-      "file": "puzzleslib-v21.1.66-mc1.21.1+neoforge.jar",
-      "url": "https://cdn.modrinth.com/data/QAGBst4M/versions/kmN5PWk9/puzzleslib-v21.1.66-mc1.21.1%2Bneoforge.jar",
-      "sha1": "fd584167f1277aef5411a98a22390c65cabe6e07",
-      "size": 1451120
+      "name": "Advanced Wall Climber API",
+      "file": "awcapi-neoforge-1.21.1-1.0.3.jar",
+      "url": "https://cdn.modrinth.com/data/UtjdGsKV/versions/bFKqa5eS/awcapi-neoforge-1.21.1-1.0.3.jar",
+      "sha1": "b2acc36b51a2a8796e1fef9779889e2e358b7d4d",
+      "size": 96558
+    },
+    {
+      "name": "LibTooltips",
+      "file": "libtooltips-4.0-NEOFORGE-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/L95W3cqk/versions/I0DS6GN6/libtooltips-4.0-NEOFORGE-1.21.1.jar",
+      "sha1": "a1234d5dc1b35fad9bfeea8b66b114d46825504d",
+      "size": 99033
+    },
+    {
+      "name": "wd's Selling Bin",
+      "file": "selling_bin-2.0-NEOFORGE-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/niDbB1Li/versions/lJNLVw8K/selling_bin-2.0-NEOFORGE-1.21.1.jar",
+      "sha1": "a704479c4cf8eed112bb8f6967da284300ef54f7",
+      "size": 1101262
+    },
+    {
+      "name": "Fancy Tab Sections",
+      "file": "fancytabsections-6.2.1-NEOFORGE-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/K0NYarUG/versions/Nfh3zmbE/fancytabsections-6.2.1-NEOFORGE-1.21.1.jar",
+      "sha1": "bdc9738d9ea84276569bbd6f7ae7f06143755194",
+      "size": 89474
     },
     {
       "name": "[NTGL] NukaTeam's Gun Lib",
