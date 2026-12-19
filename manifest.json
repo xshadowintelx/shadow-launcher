@@ -778,6 +778,27 @@
       "size": 3114590
     },
     {
+      "name": "Immersive Paintings",
+      "file": "immersive_paintings-0.6.13+1.20.1-forge.jar",
+      "url": "https://cdn.modrinth.com/data/6txNkua3/versions/DYpJU8lA/immersive_paintings-0.6.13%2B1.20.1-forge.jar",
+      "sha1": "3f2a668f2235a6a908fde545d140013456b5412f",
+      "size": 4856103
+    },
+    {
+      "name": "Critters and Companions",
+      "file": "crittersandcompanions-forge-1.20.1-2.7.2.jar",
+      "url": "https://cdn.modrinth.com/data/Yd4wb5wZ/versions/fGklnhZz/crittersandcompanions-forge-1.20.1-2.7.2.jar",
+      "sha1": "1b9f60ab992604f2751442fd0fb248419b3a2bab",
+      "size": 2113043
+    },
+    {
+      "name": "Brewin' And Chewin'",
+      "file": "BrewinAndChewin-1.20.1-3.2.1.jar",
+      "url": "https://cdn.modrinth.com/data/hIu9KJTT/versions/9myDFPCD/BrewinAndChewin-1.20.1-3.2.1.jar",
+      "sha1": "b11a91386ef9da2569b69fd4c229b1c31dcc2eb9",
+      "size": 1206255
+    },
+    {
       "name": "GraveStone Mod",
       "file": "gravestone-forge-1.20.1-1.0.35.jar",
       "url": "https://cdn.modrinth.com/data/RYtXKJPr/versions/q9kZE5Xo/gravestone-forge-1.20.1-1.0.35.jar",
@@ -818,6 +839,13 @@
       "url": "https://cdn.modrinth.com/data/gedNE4y2/versions/xe2EVE6q/player-animation-lib-forge-1.0.2-rc1%2B1.20.jar",
       "sha1": "16808f94a41d45d8e986b4e4ea6b02ba57fa058a",
       "size": 181437
+    },
+    {
+      "name": "YetAnotherConfigLib (YACL)",
+      "file": "yet_another_config_lib_v3-3.6.6+1.20.1-forge.jar",
+      "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/sCWgXDYQ/yet_another_config_lib_v3-3.6.6%2B1.20.1-forge.jar",
+      "sha1": "644731e321c53a35a0b3177a3cc6347fe38002f4",
+      "size": 1105891
     }
   ],
   "files": []
