@@ -791,13 +791,6 @@
       "size": 661387
     },
     {
-      "name": "Sodium",
-      "file": "sodium-neoforge-0.8.15+mc1.21.1.jar",
-      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/npJ9iftz/sodium-neoforge-0.8.15%2Bmc1.21.1.jar",
-      "sha1": "68c5a80d9b4d9a11ff585862cc2ad4b5d44f1d2e",
-      "size": 1298426
-    },
-    {
       "name": "Iris Shaders",
       "file": "iris-neoforge-1.8.14-beta.1+mc1.21.1.jar",
       "url": "https://cdn.modrinth.com/data/YL57xq9U/versions/KduFYu4t/iris-neoforge-1.8.14-beta.1%2Bmc1.21.1.jar",
@@ -866,6 +859,13 @@
       "url": "https://cdn.modrinth.com/data/kYIaHHfw/versions/W1GpuQLg/alexsmobs-2.3.0-neoforge%2B1.21.1.jar",
       "sha1": "334e83466ebbe1f9261cbe0a313066142c283472",
       "size": 27476475
+    },
+    {
+      "name": "Forgified Fabric API",
+      "file": "forgified-fabric-api-0.116.15+2.3.6+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/Aqlf1Shp/versions/C4eskNuR/forgified-fabric-api-0.116.15%2B2.3.6%2B1.21.1.jar",
+      "sha1": "1fe1ca9f440cd30c86186e42505694b70ececc11",
+      "size": 5612888
     },
     {
       "name": "Tameable Foxes",
@@ -950,6 +950,13 @@
       "url": "https://cdn.modrinth.com/data/1eAoo2KR/versions/7TVdVtxF/yet_another_config_lib_v3-3.8.2%2B1.21.1-neoforge.jar",
       "sha1": "fe270c9f6e0a8142cf316944087f5109cef08bbb",
       "size": 1118651
+    },
+    {
+      "name": "Sodium",
+      "file": "sodium-neoforge-0.8.13+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/uMOpc5uV/sodium-neoforge-0.8.13%2Bmc1.21.1.jar",
+      "sha1": "1757289be21ed18db5b0d90703fa3db1b2de5693",
+      "size": 1292934
     },
     {
       "name": "libIPN",
