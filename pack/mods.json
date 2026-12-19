@@ -453,5 +453,55 @@
     "title": "Create Aeronautics",
     "slug": "create-aeronautics",
     "optional": true
+  },
+  {
+    "title": "Create Stuff 'N Additions",
+    "slug": "create-stuff-additions",
+    "optional": true
+  },
+  {
+    "title": "Wither: Reincarnated",
+    "slug": "wither-reincarnated",
+    "optional": true
+  },
+  {
+    "title": "Create: Diesel Generators",
+    "slug": "create-diesel-generators",
+    "optional": true
+  },
+  {
+    "title": "Create Nuclear",
+    "slug": "createnuclear",
+    "optional": true
+  },
+  {
+    "title": "Unusual Furniture",
+    "slug": "unusual-furniture",
+    "optional": true
+  },
+  {
+    "title": "Alex's Mobs Continued",
+    "slug": "alexs-mobs-continued",
+    "optional": true
+  },
+  {
+    "title": "Tameable Foxes",
+    "slug": "tameable-foxes",
+    "optional": true
+  },
+  {
+    "title": "Mutant Monsters",
+    "slug": "mutant-monsters",
+    "optional": true
+  },
+  {
+    "title": "Born in Chaos",
+    "slug": "borninchaos",
+    "optional": true
+  },
+  {
+    "title": "CGS",
+    "slug": "cgs",
+    "optional": true
   }
 ]
