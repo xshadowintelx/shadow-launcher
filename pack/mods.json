@@ -502,7 +502,10 @@
   {
     "title": "Lithium",
     "slug": "lithium",
-    "optional": true
+  },
+  {
+    "title": "Sodium",
+    "slug": "sodium"
   },
   {
     "title": "Born in Chaos",
