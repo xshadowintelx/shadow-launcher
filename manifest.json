@@ -57,10 +57,10 @@
     },
     {
       "name": "MezzConfig",
-      "file": "mezz_config-1.21.1-neoforge-0.7.5-standalone.jar",
-      "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/sCHar43R/mezz_config-1.21.1-neoforge-0.7.5-standalone.jar",
-      "sha1": "1f009379db13587a1532bef8c2b5cd50dd36d593",
-      "size": 347842
+      "file": "mezz_config-1.21.1-neoforge-0.7.6-standalone.jar",
+      "url": "https://cdn.modrinth.com/data/7tEfOcA7/versions/SRjy4ICI/mezz_config-1.21.1-neoforge-0.7.6-standalone.jar",
+      "sha1": "1253984011719f6b2f34836b68c0fd0bfbba96dd",
+      "size": 347841
     },
     {
       "name": "Clumps",
@@ -113,10 +113,10 @@
     },
     {
       "name": "Supplementaries",
-      "file": "supplementaries-1.21.1-4.1.7-neoforge.jar",
-      "url": "https://cdn.modrinth.com/data/fFEIiSDQ/versions/GwU2U74d/supplementaries-1.21.1-4.1.7-neoforge.jar",
-      "sha1": "d83da9f46b2125f6ebb9a9161db25e674b29e54c",
-      "size": 13947648
+      "file": "supplementaries-1.21.1-4.1.8-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/fFEIiSDQ/versions/MpRgZvM7/supplementaries-1.21.1-4.1.8-neoforge.jar",
+      "sha1": "3b52d6c563c7a46ba9abb047a12153cf809e848e",
+      "size": 13948218
     },
     {
       "name": "Create",
@@ -533,10 +533,10 @@
     },
     {
       "name": "SuperMartijn642's Core Lib",
-      "file": "supermartijn642corelib-1.1.29-neoforge-mc1.21.jar",
-      "url": "https://cdn.modrinth.com/data/rOUBggPv/versions/lmrx7kcu/supermartijn642corelib-1.1.29-neoforge-mc1.21.jar",
-      "sha1": "46b9d431cb68a3f2b0de43b6be4afa37e038ab1c",
-      "size": 595411
+      "file": "supermartijn642corelib-1.1.29.1-neoforge-mc1.21.jar",
+      "url": "https://cdn.modrinth.com/data/rOUBggPv/versions/dHxKMItg/supermartijn642corelib-1.1.29.1-neoforge-mc1.21.jar",
+      "sha1": "9303fe24878856589660173e2696396494ec64a2",
+      "size": 595500
     },
     {
       "name": "Rechiseled",
@@ -596,10 +596,10 @@
     },
     {
       "name": "Sophisticated Storage",
-      "file": "sophisticatedstorage-1.21.1-1.6.30.2280.jar",
-      "url": "https://cdn.modrinth.com/data/hMlaZH8f/versions/PiTVywQl/sophisticatedstorage-1.21.1-1.6.30.2280.jar",
-      "sha1": "600c7ed1c8e6a1647f9176984e4e81dca24b606d",
-      "size": 2120768
+      "file": "sophisticatedstorage-1.21.1-1.6.31.2284.jar",
+      "url": "https://cdn.modrinth.com/data/hMlaZH8f/versions/UqI8RVOa/sophisticatedstorage-1.21.1-1.6.31.2284.jar",
+      "sha1": "84885e396d36b8629de5138baec2d1eb7dd3d3a7",
+      "size": 2120828
     },
     {
       "name": "Comforts",
@@ -610,10 +610,10 @@
     },
     {
       "name": "Carry On",
-      "file": "carryon-neoforge-1.21.1-2.2.6.13.jar",
-      "url": "https://cdn.modrinth.com/data/joEfVgkn/versions/PV8oLZ1q/carryon-neoforge-1.21.1-2.2.6.13.jar",
-      "sha1": "2ceb0d9284525b6cb2a214c88cf6511cab91f601",
-      "size": 361486
+      "file": "carryon-neoforge-1.21.1-2.2.7.jar",
+      "url": "https://cdn.modrinth.com/data/joEfVgkn/versions/K72useqg/carryon-neoforge-1.21.1-2.2.7.jar",
+      "sha1": "59bc44777b82f72915fa7649e7623f9a64746e17",
+      "size": 370951
     },
     {
       "name": "Aquaculture 2",
@@ -624,10 +624,10 @@
     },
     {
       "name": "Ambient Sounds",
-      "file": "AmbientSounds_NEOFORGE_v6.4.0_mc1.21.1.jar",
-      "url": "https://cdn.modrinth.com/data/fM515JnW/versions/GD4tf1mz/AmbientSounds_NEOFORGE_v6.4.0_mc1.21.1.jar",
-      "sha1": "8a9a736e0a4a2e9d06f813f923c7731531cdf5af",
-      "size": 85233773
+      "file": "AmbientSounds_NEOFORGE_v6.4.1_mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/fM515JnW/versions/T5hbW7m4/AmbientSounds_NEOFORGE_v6.4.1_mc1.21.1.jar",
+      "sha1": "79d620effc6e99d9158cb9bd3cf6ae965716388a",
+      "size": 85233801
     },
     {
       "name": "Sound Physics Remastered",
@@ -889,6 +889,13 @@
       "size": 6279169
     },
     {
+      "name": "Lithium",
+      "file": "lithium-neoforge-0.15.4+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/gvQqBUqZ/versions/DDUrRVCA/lithium-neoforge-0.15.4%2Bmc1.21.1.jar",
+      "sha1": "97212e45c963730bbfc7c44780df99317814c21b",
+      "size": 774220
+    },
+    {
       "name": "Born in Chaos",
       "file": "born_in_chaos_[Neoforge]_1.21.1_1.7.6.jar",
       "url": "https://cdn.modrinth.com/data/1kcHy4de/versions/ttcWWp3r/born_in_chaos_%5BNeoforge%5D_1.21.1_1.7.6.jar",
@@ -904,10 +911,10 @@
     },
     {
       "name": "[Let's Do] Foundation",
-      "file": "letsdo-foundation-neoforge-1.1.1.jar",
-      "url": "https://cdn.modrinth.com/data/fUmGbGfK/versions/CtS45OJ5/letsdo-foundation-neoforge-1.1.1.jar",
-      "sha1": "5832bddae73b9374dd96f58db78965695f75a826",
-      "size": 1018285
+      "file": "letsdo-foundation-neoforge-1.1.2.jar",
+      "url": "https://cdn.modrinth.com/data/fUmGbGfK/versions/WvZUjGxH/letsdo-foundation-neoforge-1.1.2.jar",
+      "sha1": "d2765cbc50c77200ea613e011b7461f48beab555",
+      "size": 1168130
     },
     {
       "name": "GlitchCore",
@@ -932,10 +939,10 @@
     },
     {
       "name": "Sophisticated Core",
-      "file": "sophisticatedcore-1.21.1-1.5.51.2541.jar",
-      "url": "https://cdn.modrinth.com/data/nmoqTijg/versions/MeaGiakb/sophisticatedcore-1.21.1-1.5.51.2541.jar",
-      "sha1": "ff4509f15af55f83c2181cd1ebd5a8c7760041c7",
-      "size": 1888179
+      "file": "sophisticatedcore-1.21.1-1.5.52.2544.jar",
+      "url": "https://cdn.modrinth.com/data/nmoqTijg/versions/1LO8b7wj/sophisticatedcore-1.21.1-1.5.52.2544.jar",
+      "sha1": "9a05a777a9132dd56791c0d92c1ff70e4d525d77",
+      "size": 1888177
     },
     {
       "name": "CreativeCore",
@@ -974,10 +981,10 @@
     },
     {
       "name": "Sable",
-      "file": "sable-neoforge-1.21.1-2.0.6.jar",
-      "url": "https://cdn.modrinth.com/data/T9PomCSv/versions/fg9dTRz9/sable-neoforge-1.21.1-2.0.6.jar",
-      "sha1": "cf46f7e8c1511f170abcdbee739944f0540549bf",
-      "size": 12986135
+      "file": "sable-neoforge-1.21.1-2.0.7.jar",
+      "url": "https://cdn.modrinth.com/data/T9PomCSv/versions/vmXpTRHT/sable-neoforge-1.21.1-2.0.7.jar",
+      "sha1": "862dac46490b223a6fa1b3034a4689161a02a44c",
+      "size": 13035732
     },
     {
       "name": "CodxLib",
@@ -994,11 +1001,11 @@
       "size": 96558
     },
     {
-      "name": "LibTooltips",
-      "file": "libtooltips-4.0-NEOFORGE-1.21.1.jar",
-      "url": "https://cdn.modrinth.com/data/L95W3cqk/versions/I0DS6GN6/libtooltips-4.0-NEOFORGE-1.21.1.jar",
-      "sha1": "a1234d5dc1b35fad9bfeea8b66b114d46825504d",
-      "size": 99033
+      "name": "Fancy Tab Sections",
+      "file": "fancytabsections-6.2.1-NEOFORGE-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/K0NYarUG/versions/Nfh3zmbE/fancytabsections-6.2.1-NEOFORGE-1.21.1.jar",
+      "sha1": "bdc9738d9ea84276569bbd6f7ae7f06143755194",
+      "size": 89474
     },
     {
       "name": "wd's Selling Bin",
@@ -1008,11 +1015,11 @@
       "size": 1101262
     },
     {
-      "name": "Fancy Tab Sections",
-      "file": "fancytabsections-6.2.1-NEOFORGE-1.21.1.jar",
-      "url": "https://cdn.modrinth.com/data/K0NYarUG/versions/Nfh3zmbE/fancytabsections-6.2.1-NEOFORGE-1.21.1.jar",
-      "sha1": "bdc9738d9ea84276569bbd6f7ae7f06143755194",
-      "size": 89474
+      "name": "LibTooltips",
+      "file": "libtooltips-4.0-NEOFORGE-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/L95W3cqk/versions/I0DS6GN6/libtooltips-4.0-NEOFORGE-1.21.1.jar",
+      "sha1": "a1234d5dc1b35fad9bfeea8b66b114d46825504d",
+      "size": 99033
     },
     {
       "name": "[NTGL] NukaTeam's Gun Lib",
