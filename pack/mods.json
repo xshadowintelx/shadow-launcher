@@ -500,6 +500,11 @@
     "optional": true
   },
   {
+    "title": "Lithium",
+    "slug": "lithium",
+    "optional": true
+  },
+  {
     "title": "Born in Chaos",
     "slug": "borninchaos",
     "optional": true
