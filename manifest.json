@@ -896,6 +896,13 @@
       "size": 774220
     },
     {
+      "name": "Sodium",
+      "file": "sodium-neoforge-0.8.15+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/npJ9iftz/sodium-neoforge-0.8.15%2Bmc1.21.1.jar",
+      "sha1": "68c5a80d9b4d9a11ff585862cc2ad4b5d44f1d2e",
+      "size": 1298426
+    },
+    {
       "name": "Born in Chaos",
       "file": "born_in_chaos_[Neoforge]_1.21.1_1.7.6.jar",
       "url": "https://cdn.modrinth.com/data/1kcHy4de/versions/ttcWWp3r/born_in_chaos_%5BNeoforge%5D_1.21.1_1.7.6.jar",
@@ -966,13 +973,6 @@
       "size": 1118651
     },
     {
-      "name": "Sodium",
-      "file": "sodium-neoforge-0.8.13+mc1.21.1.jar",
-      "url": "https://cdn.modrinth.com/data/AANobbMI/versions/uMOpc5uV/sodium-neoforge-0.8.13%2Bmc1.21.1.jar",
-      "sha1": "1757289be21ed18db5b0d90703fa3db1b2de5693",
-      "size": 1292934
-    },
-    {
       "name": "libIPN",
       "file": "libIPN-neoforge-1.21.1-6.6.3.jar",
       "url": "https://cdn.modrinth.com/data/onSQdWhM/versions/BGe4KMlE/libIPN-neoforge-1.21.1-6.6.3.jar",
@@ -1001,11 +1001,11 @@
       "size": 96558
     },
     {
-      "name": "Fancy Tab Sections",
-      "file": "fancytabsections-6.2.1-NEOFORGE-1.21.1.jar",
-      "url": "https://cdn.modrinth.com/data/K0NYarUG/versions/Nfh3zmbE/fancytabsections-6.2.1-NEOFORGE-1.21.1.jar",
-      "sha1": "bdc9738d9ea84276569bbd6f7ae7f06143755194",
-      "size": 89474
+      "name": "LibTooltips",
+      "file": "libtooltips-4.0-NEOFORGE-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/L95W3cqk/versions/I0DS6GN6/libtooltips-4.0-NEOFORGE-1.21.1.jar",
+      "sha1": "a1234d5dc1b35fad9bfeea8b66b114d46825504d",
+      "size": 99033
     },
     {
       "name": "wd's Selling Bin",
@@ -1015,11 +1015,11 @@
       "size": 1101262
     },
     {
-      "name": "LibTooltips",
-      "file": "libtooltips-4.0-NEOFORGE-1.21.1.jar",
-      "url": "https://cdn.modrinth.com/data/L95W3cqk/versions/I0DS6GN6/libtooltips-4.0-NEOFORGE-1.21.1.jar",
-      "sha1": "a1234d5dc1b35fad9bfeea8b66b114d46825504d",
-      "size": 99033
+      "name": "Fancy Tab Sections",
+      "file": "fancytabsections-6.2.1-NEOFORGE-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/K0NYarUG/versions/Nfh3zmbE/fancytabsections-6.2.1-NEOFORGE-1.21.1.jar",
+      "sha1": "bdc9738d9ea84276569bbd6f7ae7f06143755194",
+      "size": 89474
     },
     {
       "name": "[NTGL] NukaTeam's Gun Lib",
