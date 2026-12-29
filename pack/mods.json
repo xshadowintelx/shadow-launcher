@@ -513,6 +513,21 @@
     "optional": true
   },
   {
+    "title": "Create: Ultimate Factory",
+    "slug": "create-ultimate-factory",
+    "optional": true
+  },
+    {
+    "title": "Create: Alcohol Industry",
+    "slug": "create-alcohol-industry",
+    "optional": true
+  },
+    {
+    "title": "Create: Power Loader",
+    "slug": "create-power-loader",
+    "optional": true
+  },
+  {
     "title": "CGS",
     "slug": "cgs",
     "optional": true
