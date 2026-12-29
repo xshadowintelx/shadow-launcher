@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "minecraft": "1.21.1",
   "loader": "neoforge",
-  "loader_version": "21.1.268",
+  "loader_version": "21.1.269",
   "java": 21,
   "default_ram_mb": 6144,
   "news": [
@@ -78,10 +78,10 @@
     },
     {
       "name": "[Let's Do] Farm & Charm",
-      "file": "letsdo-farm_and_charm-neoforge-1.1.31.jar",
-      "url": "https://cdn.modrinth.com/data/HJetCzWo/versions/QP6C55fF/letsdo-farm_and_charm-neoforge-1.1.31.jar",
-      "sha1": "8538f45d72eb7d17107b06561eced5e6fee238a8",
-      "size": 2881634
+      "file": "letsdo-farm_and_charm-neoforge-1.1.32.jar",
+      "url": "https://cdn.modrinth.com/data/HJetCzWo/versions/1LSn2wdh/letsdo-farm_and_charm-neoforge-1.1.32.jar",
+      "sha1": "116d6984a0f881c66231e771bb369b076dd42221",
+      "size": 3140039
     },
     {
       "name": "Lithostitched",
@@ -113,10 +113,10 @@
     },
     {
       "name": "Supplementaries",
-      "file": "supplementaries-1.21.1-4.1.8-neoforge.jar",
-      "url": "https://cdn.modrinth.com/data/fFEIiSDQ/versions/MpRgZvM7/supplementaries-1.21.1-4.1.8-neoforge.jar",
-      "sha1": "3b52d6c563c7a46ba9abb047a12153cf809e848e",
-      "size": 13948218
+      "file": "supplementaries-1.21.1-4.1.10-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/fFEIiSDQ/versions/J8GtmkEY/supplementaries-1.21.1-4.1.10-neoforge.jar",
+      "sha1": "7bc1443114a509957e685eaddff7feef46961e29",
+      "size": 13949454
     },
     {
       "name": "Create",
@@ -162,10 +162,10 @@
     },
     {
       "name": "Biomes O' Plenty",
-      "file": "BiomesOPlenty-neoforge-1.21.1-21.1.0.14.jar",
-      "url": "https://cdn.modrinth.com/data/HXF82T3G/versions/BtZKRp69/BiomesOPlenty-neoforge-1.21.1-21.1.0.14.jar",
-      "sha1": "294ae397c011980623bf155f9dfce82bb81865a0",
-      "size": 22338156
+      "file": "BiomesOPlenty-neoforge-1.21.1-21.1.0.15.jar",
+      "url": "https://cdn.modrinth.com/data/HXF82T3G/versions/JNZAHK4D/BiomesOPlenty-neoforge-1.21.1-21.1.0.15.jar",
+      "sha1": "ed925c3d9cad3212747b283511534354f008a9a4",
+      "size": 22339488
     },
     {
       "name": "Create: Copycats+",
@@ -218,10 +218,10 @@
     },
     {
       "name": "Create Deco",
-      "file": "createdeco-2.1.3.jar",
-      "url": "https://cdn.modrinth.com/data/sMvUb4Rb/versions/qrcMVoBD/createdeco-2.1.3.jar",
-      "sha1": "93d9eff58b46c6953e907d071e6be4e3ce07be38",
-      "size": 3328498
+      "file": "createdeco-2.2.0.jar",
+      "url": "https://cdn.modrinth.com/data/sMvUb4Rb/versions/gpYsjYWc/createdeco-2.2.0.jar",
+      "sha1": "b03b4726b3348bcb2c70e9ef5d0a4661b065d895",
+      "size": 3397470
     },
     {
       "name": "Entity Culling",
@@ -344,10 +344,10 @@
     },
     {
       "name": "Moonlight Lib",
-      "file": "moonlight-1.21.1-3.9.6-neoforge.jar",
-      "url": "https://cdn.modrinth.com/data/twkfQtEc/versions/RPo9xKin/moonlight-1.21.1-3.9.6-neoforge.jar",
-      "sha1": "4b60db30bca9e3d032146256ba7553834997ec32",
-      "size": 2394413
+      "file": "moonlight-1.21.1-3.9.12-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/twkfQtEc/versions/KHSPaB1X/moonlight-1.21.1-3.9.12-neoforge.jar",
+      "sha1": "2460b0a85cd59d0e1c916c4864030b0b56b42747",
+      "size": 2397437
     },
     {
       "name": "[Let's Do] Bakery - Farm&Charm Compat",
@@ -379,10 +379,10 @@
     },
     {
       "name": "Kotlin for Forge",
-      "file": "kotlinforforge-5.13.0-all.jar",
-      "url": "https://cdn.modrinth.com/data/ordsPcFz/versions/9ZlVvei8/kotlinforforge-5.13.0-all.jar",
-      "sha1": "b1d5563f4e3db9ec4a4a2b371560aa171d6de237",
-      "size": 7364729
+      "file": "kotlinforforge-5.14.0-all.jar",
+      "url": "https://cdn.modrinth.com/data/ordsPcFz/versions/v0NdfFtE/kotlinforforge-5.14.0-all.jar",
+      "sha1": "85b436c4fcbb72515ead36e164afae7f92411216",
+      "size": 7545646
     },
     {
       "name": "Fzzy Config",
@@ -414,10 +414,10 @@
     },
     {
       "name": "SuperMartijn642's Config Lib",
-      "file": "supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
-      "url": "https://cdn.modrinth.com/data/LN9BxssP/versions/qKL9jM75/supermartijn642configlib-1.1.8-neoforge-mc1.21.jar",
-      "sha1": "07452242e389975e8a88b97066f4bae6a4ebe574",
-      "size": 207514
+      "file": "papyrus-1.1.0-neoforge-mc1.21.jar",
+      "url": "https://cdn.modrinth.com/data/LN9BxssP/versions/FPHrjOgD/papyrus-1.1.0-neoforge-mc1.21.jar",
+      "sha1": "a779402c0bb3b0cc09cec320b01b10a8fc475550",
+      "size": 1187194
     },
     {
       "name": "Macaw's Holidays",
@@ -491,10 +491,10 @@
     },
     {
       "name": "Amendments",
-      "file": "amendments-1.21-2.3.7-neoforge.jar",
-      "url": "https://cdn.modrinth.com/data/6iTJugQR/versions/f5AlVVcs/amendments-1.21-2.3.7-neoforge.jar",
-      "sha1": "33e4f9052ea1110c628a6b16cea73c9934b6a43e",
-      "size": 1257256
+      "file": "amendments-1.21-2.3.8-neoforge.jar",
+      "url": "https://cdn.modrinth.com/data/6iTJugQR/versions/wlX22zbF/amendments-1.21-2.3.8-neoforge.jar",
+      "sha1": "7331436cabbf4e99c769a5572b36f15a375b2589",
+      "size": 1261230
     },
     {
       "name": "Mouse Tweaks",
@@ -533,10 +533,10 @@
     },
     {
       "name": "SuperMartijn642's Core Lib",
-      "file": "supermartijn642corelib-1.1.29.1-neoforge-mc1.21.jar",
-      "url": "https://cdn.modrinth.com/data/rOUBggPv/versions/dHxKMItg/supermartijn642corelib-1.1.29.1-neoforge-mc1.21.jar",
-      "sha1": "9303fe24878856589660173e2696396494ec64a2",
-      "size": 595500
+      "file": "supermartijn642corelib-1.1.30-neoforge-mc1.21.jar",
+      "url": "https://cdn.modrinth.com/data/rOUBggPv/versions/obGIXpaM/supermartijn642corelib-1.1.30-neoforge-mc1.21.jar",
+      "sha1": "941f91ca66013b1d605b7968c455e1c76fe3e8ab",
+      "size": 595774
     },
     {
       "name": "Rechiseled",
@@ -554,10 +554,10 @@
     },
     {
       "name": "ModernFix",
-      "file": "modernfix-neoforge-5.28.0+mc1.21.1.jar",
-      "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/bxqTIGhS/modernfix-neoforge-5.28.0%2Bmc1.21.1.jar",
-      "sha1": "394ceee6751bb4139972337828d6b2fb61272a85",
-      "size": 643128
+      "file": "modernfix-neoforge-5.29.2+mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/nmDcB62a/versions/sKWZJdbL/modernfix-neoforge-5.29.2%2Bmc1.21.1.jar",
+      "sha1": "c67a981224ddb21df19b08a62e7c30352f1a87da",
+      "size": 633044
     },
     {
       "name": "Xaero's World Map",
@@ -568,10 +568,10 @@
     },
     {
       "name": "ImmediatelyFast",
-      "file": "ImmediatelyFast-NeoForge-1.6.15+1.21.1.jar",
-      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/EJzmEPZV/ImmediatelyFast-NeoForge-1.6.15%2B1.21.1.jar",
-      "sha1": "f991166f7c82b493481c876e3c83c9fac4159671",
-      "size": 368896
+      "file": "ImmediatelyFast-NeoForge-1.6.16+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/5ZwdcRci/versions/I578nxbz/ImmediatelyFast-NeoForge-1.6.16%2B1.21.1.jar",
+      "sha1": "a65c7290cfee7d3fab908130b1b4a40e90c1aa29",
+      "size": 367825
     },
     {
       "name": "Sit and Lay",
@@ -582,24 +582,24 @@
     },
     {
       "name": "Chat Heads",
-      "file": "chat_heads-0.15.7-neoforge-1.21.jar",
-      "url": "https://cdn.modrinth.com/data/Wb5oqrBJ/versions/ZPylso9i/chat_heads-0.15.7-neoforge-1.21.jar",
-      "sha1": "536b2af675229d2a33eb4cf5afbe7148a62d5f3f",
-      "size": 91948
+      "file": "chat_heads-0.15.9-neoforge-1.21.jar",
+      "url": "https://cdn.modrinth.com/data/Wb5oqrBJ/versions/xfM5BDSy/chat_heads-0.15.9-neoforge-1.21.jar",
+      "sha1": "4ae149bc0bd72bb1d3349d77ba4565da1cafa6d9",
+      "size": 91996
     },
     {
       "name": "Sophisticated Backpacks",
-      "file": "sophisticatedbackpacks-1.21.1-3.26.27.2292.jar",
-      "url": "https://cdn.modrinth.com/data/TyCTlI4b/versions/vhkbiwCN/sophisticatedbackpacks-1.21.1-3.26.27.2292.jar",
-      "sha1": "c255c4f2e6d1eb493a2d47e9d04430b94f9650fb",
-      "size": 1377347
+      "file": "sophisticatedbackpacks-1.21.1-3.26.28.2310.jar",
+      "url": "https://cdn.modrinth.com/data/TyCTlI4b/versions/EMF5GBdO/sophisticatedbackpacks-1.21.1-3.26.28.2310.jar",
+      "sha1": "4889626e54564c552aa1197f08b583e08f49fc9a",
+      "size": 1378452
     },
     {
       "name": "Sophisticated Storage",
-      "file": "sophisticatedstorage-1.21.1-1.6.31.2284.jar",
-      "url": "https://cdn.modrinth.com/data/hMlaZH8f/versions/UqI8RVOa/sophisticatedstorage-1.21.1-1.6.31.2284.jar",
-      "sha1": "84885e396d36b8629de5138baec2d1eb7dd3d3a7",
-      "size": 2120828
+      "file": "sophisticatedstorage-1.21.1-1.6.32.2295.jar",
+      "url": "https://cdn.modrinth.com/data/hMlaZH8f/versions/1HtGKCEU/sophisticatedstorage-1.21.1-1.6.32.2295.jar",
+      "sha1": "0e718904a183ae41aa2562137958d8752b1dcb06",
+      "size": 2136635
     },
     {
       "name": "Comforts",
@@ -610,10 +610,10 @@
     },
     {
       "name": "Carry On",
-      "file": "carryon-neoforge-1.21.1-2.2.7.jar",
-      "url": "https://cdn.modrinth.com/data/joEfVgkn/versions/K72useqg/carryon-neoforge-1.21.1-2.2.7.jar",
-      "sha1": "59bc44777b82f72915fa7649e7623f9a64746e17",
-      "size": 370951
+      "file": "carryon-neoforge-1.21.1-2.2.8.jar",
+      "url": "https://cdn.modrinth.com/data/joEfVgkn/versions/2Zp8DMwR/carryon-neoforge-1.21.1-2.2.8.jar",
+      "sha1": "8c82ba56cc0341633ecebde9480c69cc48d98ddf",
+      "size": 370879
     },
     {
       "name": "Aquaculture 2",
@@ -680,10 +680,10 @@
     },
     {
       "name": "Fusion (Connected Textures)",
-      "file": "fusion-1.3.18-neoforge-mc1.21.1.jar",
-      "url": "https://cdn.modrinth.com/data/p19vrgc2/versions/OrZdS3zr/fusion-1.3.18-neoforge-mc1.21.1.jar",
-      "sha1": "ffe20b476d65a70361e31f7a7972c395f9adfd3c",
-      "size": 950132
+      "file": "fusion-1.3.20-neoforge-mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/p19vrgc2/versions/YshEcCxT/fusion-1.3.20-neoforge-mc1.21.1.jar",
+      "sha1": "46c0b55ac3cae1a8355db18a4d319bb682388792",
+      "size": 951992
     },
     {
       "name": "CustomSkinLoader",
@@ -694,10 +694,10 @@
     },
     {
       "name": "BadOptimizations",
-      "file": "BadOptimizations-3.0.1-1.20.6-1.21.8.jar",
-      "url": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/vMfAKInY/BadOptimizations-3.0.1-1.20.6-1.21.8.jar",
-      "sha1": "80bcb46057b0f7b8c0e4995f5408d894af994257",
-      "size": 122050
+      "file": "BadOptimizations-3.0.3-1.20.6-1.21.8.jar",
+      "url": "https://cdn.modrinth.com/data/g96Z4WVZ/versions/W4WjnUi6/BadOptimizations-3.0.3-1.20.6-1.21.8.jar",
+      "sha1": "a0ed1398f7b6a276635bfdccdebc46789c28e9fb",
+      "size": 122628
     },
     {
       "name": "Noisium",
@@ -736,10 +736,10 @@
     },
     {
       "name": "Immersive Paintings",
-      "file": "immersive_paintings-neoforge-1.21.1-0.8.2.jar",
-      "url": "https://cdn.modrinth.com/data/6txNkua3/versions/8fksg6yl/immersive_paintings-neoforge-1.21.1-0.8.2.jar",
-      "sha1": "b3e38ffcba8c639c2ac08074b6ddf7698f26cba4",
-      "size": 5562421
+      "file": "immersive_paintings-neoforge-1.21.1-0.8.3.jar",
+      "url": "https://cdn.modrinth.com/data/6txNkua3/versions/lVLFoDNI/immersive_paintings-neoforge-1.21.1-0.8.3.jar",
+      "sha1": "59a45abd8eb61d6eb3588388be5fd8c7dddc13c9",
+      "size": 5572515
     },
     {
       "name": "Critters and Companions",
@@ -848,10 +848,10 @@
     },
     {
       "name": "Unusual Furniture",
-      "file": "unusual_furniture-2.0.7+1.21.1-neoforge.jar",
-      "url": "https://cdn.modrinth.com/data/MZFE37e3/versions/jfOpaViz/unusual_furniture-2.0.7%2B1.21.1-neoforge.jar",
-      "sha1": "a21b0e2f65b8c61b4c16e9275a0a9c5287f751f1",
-      "size": 1355467
+      "file": "unusual_furniture-neoforge-2.1.4+1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/MZFE37e3/versions/KV1IgpNk/unusual_furniture-neoforge-2.1.4%2B1.21.1.jar",
+      "sha1": "d67428f045882ea4a06b15685105d1530cf17169",
+      "size": 3027626
     },
     {
       "name": "Alex's Mobs Continued",
@@ -883,10 +883,10 @@
     },
     {
       "name": "Starcatcher",
-      "file": "starcatcher-5.4-NEOFORGE-1.21.1.jar",
-      "url": "https://cdn.modrinth.com/data/h2jXvxNR/versions/F3Muk6Sw/starcatcher-5.4-NEOFORGE-1.21.1.jar",
-      "sha1": "954f20a058b6da1eecae15b2bcdcec97cb702a6a",
-      "size": 6279169
+      "file": "starcatcher-6.4-NEOFORGE-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/h2jXvxNR/versions/gMi5dsok/starcatcher-6.4-NEOFORGE-1.21.1.jar",
+      "sha1": "b61076ce200307b2e543b68d3c640350a78bee53",
+      "size": 7241520
     },
     {
       "name": "Lithium",
@@ -910,6 +910,27 @@
       "size": 11842184
     },
     {
+      "name": "Create: Ultimate Factory",
+      "file": "create_ultimate_factory-2.2.4-neoforge-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/N9QToVpw/versions/AEMRNsNS/create_ultimate_factory-2.2.4-neoforge-1.21.1.jar",
+      "sha1": "ed0ff71df9bfe3b66b97c51a2834031084300a65",
+      "size": 235239
+    },
+    {
+      "name": "Create: Alcohol Industry",
+      "file": "alcohol_industry-3.0.jar",
+      "url": "https://cdn.modrinth.com/data/DK0udKSN/versions/QpbGeMoQ/alcohol_industry-3.0.jar",
+      "sha1": "84eb7f3b1573d75235f973538f74e928c4ff742f",
+      "size": 215451
+    },
+    {
+      "name": "Create: Power Loader",
+      "file": "create_power_loader-2.0.5-mc1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/wPQ6GgFE/versions/3Y4r0ItR/create_power_loader-2.0.5-mc1.21.1.jar",
+      "sha1": "5bd3ecef6fc66985e6fdf416706c98fb774ba03d",
+      "size": 442369
+    },
+    {
       "name": "CGS",
       "file": "create-gunsmithing-1.21.1-1.4.9.jar",
       "url": "https://cdn.modrinth.com/data/7KCNsGPM/versions/AmBZCjMo/create-gunsmithing-1.21.1-1.4.9.jar",
@@ -917,11 +938,18 @@
       "size": 1819221
     },
     {
+      "name": "Protection Pixel",
+      "file": "protection_pixel-2_2_1-neoforge-1_21_1.jar",
+      "url": "https://edge.forgecdn.net/files/7549/821/protection_pixel-2_2_1-neoforge-1_21_1.jar",
+      "sha1": "c35da610425f735eea4d027ad159c88de6ec6e3f",
+      "size": null
+    },
+    {
       "name": "[Let's Do] Foundation",
-      "file": "letsdo-foundation-neoforge-1.1.2.jar",
-      "url": "https://cdn.modrinth.com/data/fUmGbGfK/versions/WvZUjGxH/letsdo-foundation-neoforge-1.1.2.jar",
-      "sha1": "d2765cbc50c77200ea613e011b7461f48beab555",
-      "size": 1168130
+      "file": "letsdo-foundation-neoforge-1.1.5.jar",
+      "url": "https://cdn.modrinth.com/data/fUmGbGfK/versions/309Wpcdo/letsdo-foundation-neoforge-1.1.5.jar",
+      "sha1": "2cef2683d0d2459544029649a04297fed60061ef",
+      "size": 1442095
     },
     {
       "name": "GlitchCore",
@@ -932,10 +960,10 @@
     },
     {
       "name": "Create: Dragons Plus",
-      "file": "CreateDragonsPlus-1.11.9.jar",
-      "url": "https://cdn.modrinth.com/data/dzb1a5WV/versions/b0u9vk8C/CreateDragonsPlus-1.11.9.jar",
-      "sha1": "67ffcb61207a7dbc6b1e70f0473ddbacb19d44eb",
-      "size": 1085674
+      "file": "CreateDragonsPlus-1.11.10.jar",
+      "url": "https://cdn.modrinth.com/data/dzb1a5WV/versions/U3tvQkHl/CreateDragonsPlus-1.11.10.jar",
+      "sha1": "23b51613302186856432a1b95934eeeb844c5925",
+      "size": 1110283
     },
     {
       "name": "Prickle",
@@ -946,10 +974,10 @@
     },
     {
       "name": "Sophisticated Core",
-      "file": "sophisticatedcore-1.21.1-1.5.52.2544.jar",
-      "url": "https://cdn.modrinth.com/data/nmoqTijg/versions/1LO8b7wj/sophisticatedcore-1.21.1-1.5.52.2544.jar",
-      "sha1": "9a05a777a9132dd56791c0d92c1ff70e4d525d77",
-      "size": 1888177
+      "file": "sophisticatedcore-1.21.1-1.5.55.2561.jar",
+      "url": "https://cdn.modrinth.com/data/nmoqTijg/versions/k1nytLrS/sophisticatedcore-1.21.1-1.5.55.2561.jar",
+      "sha1": "ce6503cca1877742d00eae3b9fb816d93663c6b4",
+      "size": 1889770
     },
     {
       "name": "CreativeCore",
@@ -1001,25 +1029,25 @@
       "size": 96558
     },
     {
+      "name": "Fancy Tab Sections",
+      "file": "fancytabsections-7.0-NEOFORGE-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/K0NYarUG/versions/eYkZTDV9/fancytabsections-7.0-NEOFORGE-1.21.1.jar",
+      "sha1": "99add70c3e9ed7f245e3a78eb1d839a08893b490",
+      "size": 117791
+    },
+    {
+      "name": "wd's Selling Bin",
+      "file": "selling_bin-2.2-NEOFORGE-1.21.1.jar",
+      "url": "https://cdn.modrinth.com/data/niDbB1Li/versions/1lGZ05gz/selling_bin-2.2-NEOFORGE-1.21.1.jar",
+      "sha1": "4f404e33e8196519226fd07ff874a5013cec5f9d",
+      "size": 1154515
+    },
+    {
       "name": "LibTooltips",
       "file": "libtooltips-4.0-NEOFORGE-1.21.1.jar",
       "url": "https://cdn.modrinth.com/data/L95W3cqk/versions/I0DS6GN6/libtooltips-4.0-NEOFORGE-1.21.1.jar",
       "sha1": "a1234d5dc1b35fad9bfeea8b66b114d46825504d",
       "size": 99033
-    },
-    {
-      "name": "wd's Selling Bin",
-      "file": "selling_bin-2.0-NEOFORGE-1.21.1.jar",
-      "url": "https://cdn.modrinth.com/data/niDbB1Li/versions/lJNLVw8K/selling_bin-2.0-NEOFORGE-1.21.1.jar",
-      "sha1": "a704479c4cf8eed112bb8f6967da284300ef54f7",
-      "size": 1101262
-    },
-    {
-      "name": "Fancy Tab Sections",
-      "file": "fancytabsections-6.2.1-NEOFORGE-1.21.1.jar",
-      "url": "https://cdn.modrinth.com/data/K0NYarUG/versions/Nfh3zmbE/fancytabsections-6.2.1-NEOFORGE-1.21.1.jar",
-      "sha1": "bdc9738d9ea84276569bbd6f7ae7f06143755194",
-      "size": 89474
     },
     {
       "name": "[NTGL] NukaTeam's Gun Lib",
