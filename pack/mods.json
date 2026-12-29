@@ -531,5 +531,11 @@
     "title": "CGS",
     "slug": "cgs",
     "optional": true
+  },
+  {
+    "title": "Protection Pixel",
+    "file": "protection_pixel-2_2_1-neoforge-1_21_1.jar",
+    "url": "https://edge.forgecdn.net/files/7549/821/protection_pixel-2_2_1-neoforge-1_21_1.jar",
+    "sha1": "c35da610425f735eea4d027ad159c88de6ec6e3f"
   }
 ]
